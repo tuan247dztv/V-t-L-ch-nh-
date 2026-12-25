@@ -1,28 +1,36 @@
 /* =========================================================================
-   Vật Lý 11 / 6–12 — Seasonal Background Themes, Side Decorations & Particle FX
-   Chủ đề: Mặc định • Noel (Cây thông, Ông già Noel, đèn lồng, tuyết rơi)
-           Tết (Mai/Đào, đèn lồng đỏ, bánh chưng, bao lì xì, hoa rơi)
-           Ngân Hà (Sao Thổ, tên lửa, trăng lưỡi liềm, sao băng, bụi sao)
+   Vật Lý 11 / 6–12 — Seasonal Background Themes, Auto-Date Scheduler & FX
+   Chủ đề (10 lựa chọn):
+     • Tự động theo ngày (mặc định mở theo lịch lễ / mùa Việt Nam)
+     • Noel (01/12–31/12)       • Tết Nguyên Đán (01/01–20/02)
+     • Mùa Xuân / Sakura (21/02–24/04)
+     • Mùa Hè / Biển Xanh (25/04–14/08)
+     • Trung Thu / Đêm Trăng (15/08–30/09)
+     • Halloween (01/10–02/11)  • Tri Ân 20/11 (03/11–30/11)
+     • Ngân Hà / Vũ Trụ         • Mặc định (Vật Lý gốc)
    Hiệu ứng tương tác di chuột / chạm tay • Lưu localStorage • Nhẹ 60fps
    ========================================================================= */
 
 (function initSeasonalThemes() {
-  const STORAGE_KEY = 'vatly_seasonal_theme_v1';
+  const STORAGE_KEY = 'vatly_seasonal_theme_v2';
 
   const THEMES = {
-    default: {
-      id: 'default',
-      label: 'Mặc định',
-      icon: '⚛️',
-      desc: 'Phong cách Khoa học / Vật Lý gốc',
+    auto: {
+      id: 'auto',
+      label: 'Tự động theo ngày',
+      icon: '📅',
+      dateRange: 'Theo lịch thực tế',
+      desc: 'Tự đổi phông nền theo mùa & lễ hội Việt Nam',
       bgOverlay: 'none',
-      accent: '#0ea5e9',
-      particles: false
+      accent: '#38bdf8',
+      particles: false,
+      isAuto: true
     },
     noel: {
       id: 'noel',
       label: 'Noel',
       icon: '❄️',
+      dateRange: '01/12 – 31/12',
       desc: 'Cây thông, ông già Noel, tuyết rơi + vệt tuyết theo chuột',
       bgOverlay: 'radial-gradient(circle at 12% 15%, rgba(185, 28, 28, 0.24), transparent 44%), radial-gradient(circle at 88% 12%, rgba(14, 116, 144, 0.28), transparent 48%), linear-gradient(180deg, rgba(10, 25, 47, 0.50) 0%, rgba(15, 23, 42, 0.22) 100%)',
       accent: '#38bdf8',
@@ -31,25 +39,115 @@
     },
     tet: {
       id: 'tet',
-      label: 'Tết',
-      icon: '🌸',
+      label: 'Tết Nguyên Đán',
+      icon: '🧧',
+      dateRange: '01/01 – 20/02',
       desc: 'Hoa đào/mai, đèn lồng đỏ, bánh chưng + tia vàng lấp lánh',
       bgOverlay: 'radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.28), transparent 48%), radial-gradient(circle at 85% 12%, rgba(245, 158, 11, 0.26), transparent 48%), linear-gradient(180deg, rgba(69, 10, 10, 0.44) 0%, rgba(120, 53, 15, 0.18) 100%)',
       accent: '#f59e0b',
       particles: true,
       mode: 'blossom'
     },
+    sakura: {
+      id: 'sakura',
+      label: 'Mùa Xuân (Sakura)',
+      icon: '🌸',
+      dateRange: '21/02 – 24/04',
+      desc: 'Cành hoa anh đào, cánh hoa hồng bay nhẹ trong gió xuân',
+      bgOverlay: 'radial-gradient(circle at 18% 14%, rgba(244, 114, 182, 0.24), transparent 46%), radial-gradient(circle at 82% 18%, rgba(251, 207, 232, 0.22), transparent 45%), linear-gradient(180deg, rgba(80, 20, 52, 0.30) 0%, rgba(30, 27, 45, 0.14) 100%)',
+      accent: '#f472b6',
+      particles: true,
+      mode: 'sakura'
+    },
+    summer: {
+      id: 'summer',
+      label: 'Mùa Hè (Biển Xanh)',
+      icon: '☀️',
+      dateRange: '25/04 – 14/08',
+      desc: 'Nắng vàng, cây dừa, bong bóng biển lấp lánh tươi mát',
+      bgOverlay: 'radial-gradient(circle at 82% 12%, rgba(250, 204, 21, 0.22), transparent 40%), radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.24), transparent 48%), linear-gradient(180deg, rgba(12, 74, 110, 0.34) 0%, rgba(15, 23, 42, 0.14) 100%)',
+      accent: '#22d3ee',
+      particles: true,
+      mode: 'bubbles'
+    },
+    midautumn: {
+      id: 'midautumn',
+      label: 'Trung Thu (Đêm Trăng)',
+      icon: '🥮',
+      dateRange: '15/08 – 30/09',
+      desc: 'Trăng tròn, đèn ông sao, bánh trung thu + đom đóm vàng',
+      bgOverlay: 'radial-gradient(circle at 80% 14%, rgba(253, 224, 71, 0.24), transparent 40%), radial-gradient(circle at 20% 25%, rgba(234, 88, 12, 0.18), transparent 48%), linear-gradient(180deg, rgba(30, 27, 75, 0.48) 0%, rgba(15, 23, 42, 0.20) 100%)',
+      accent: '#facc15',
+      particles: true,
+      mode: 'fireflies'
+    },
+    halloween: {
+      id: 'halloween',
+      label: 'Halloween',
+      icon: '🎃',
+      dateRange: '01/10 – 02/11',
+      desc: 'Bí ngô phát sáng, dơi, mạng nhện + tia lửa tím cam',
+      bgOverlay: 'radial-gradient(circle at 16% 84%, rgba(234, 88, 12, 0.26), transparent 44%), radial-gradient(circle at 82% 16%, rgba(126, 34, 206, 0.28), transparent 46%), linear-gradient(180deg, rgba(24, 12, 40, 0.54) 0%, rgba(15, 23, 42, 0.28) 100%)',
+      accent: '#fb923c',
+      particles: true,
+      mode: 'embers'
+    },
+    teachers: {
+      id: 'teachers',
+      label: 'Tri Ân 20/11',
+      icon: '💐',
+      dateRange: '03/11 – 30/11',
+      desc: 'Bó hoa tươi, sách mở, tim bay & bụi vàng tri ân thầy cô',
+      bgOverlay: 'radial-gradient(circle at 15% 15%, rgba(244, 63, 94, 0.22), transparent 46%), radial-gradient(circle at 85% 82%, rgba(251, 191, 36, 0.22), transparent 46%), linear-gradient(180deg, rgba(76, 15, 36, 0.34) 0%, rgba(30, 27, 45, 0.16) 100%)',
+      accent: '#fb7185',
+      particles: true,
+      mode: 'hearts'
+    },
     galaxy: {
       id: 'galaxy',
-      label: 'Ngân Hà',
+      label: 'Ngân Hà (Vũ Trụ)',
       icon: '✨',
+      dateRange: 'Chọn bất cứ lúc nào',
       desc: 'Hành tinh, tên lửa, trăng lưỡi liềm + mưa sao băng',
       bgOverlay: 'radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.28), transparent 50%), radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.24), transparent 45%), linear-gradient(180deg, rgba(15, 10, 40, 0.54) 0%, rgba(2, 6, 23, 0.30) 100%)',
       accent: '#a78bfa',
       particles: true,
       mode: 'stars'
+    },
+    default: {
+      id: 'default',
+      label: 'Mặc định (Gốc)',
+      icon: '⚛️',
+      dateRange: 'Tắt hiệu ứng',
+      desc: 'Phong cách Khoa học / Vật Lý gốc gọn nhẹ',
+      bgOverlay: 'none',
+      accent: '#0ea5e9',
+      particles: false
     }
   };
+
+  // --- Calendar auto-resolver (MM*100 + DD for crisp range checks) ---
+  function resolveAutoTheme(month1to12, day1to31) {
+    const mmdd = month1to12 * 100 + day1to31;
+    if (mmdd >= 1201 && mmdd <= 1231) return 'noel';
+    if (mmdd >= 101 && mmdd <= 220) return 'tet';
+    if (mmdd >= 221 && mmdd <= 424) return 'sakura';
+    if (mmdd >= 425 && mmdd <= 814) return 'summer';
+    if (mmdd >= 815 && mmdd <= 930) return 'midautumn';
+    if (mmdd >= 1001 && mmdd <= 1102) return 'halloween';
+    if (mmdd >= 1103 && mmdd <= 1130) return 'teachers';
+    return 'default';
+  }
+
+  function getTodayAutoThemeId() {
+    const now = new Date();
+    return resolveAutoTheme(now.getMonth() + 1, now.getDate());
+  }
+
+  function getEffectiveThemeId(choiceId) {
+    if (choiceId === 'auto') return getTodayAutoThemeId();
+    return THEMES[choiceId] ? choiceId : getTodayAutoThemeId();
+  }
 
   // --- SVG Decorations (placed cleanly in outer margins, pointer-events: none) ---
   const DECOR_HTML = {
@@ -249,7 +347,115 @@
           </g>
         </svg>
       </div>
-    `
+    `,
+    sakura: `
+      <div class="vl-decor-tl vl-sway">
+        <svg width="130" height="110" viewBox="0 0 130 110" fill="none">
+          <path d="M-4 18 Q48 26 110 6" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+          <path d="M36 22 Q56 48 82 54" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="18" r="10" fill="#fbcfe8"/><circle cx="32" cy="18" r="4" fill="#f472b6"/>
+          <circle cx="66" cy="14" r="12" fill="#f9a8d4"/><circle cx="66" cy="14" r="4.5" fill="#ec4899"/>
+          <circle cx="96" cy="10" r="9" fill="#fce7f3"/><circle cx="96" cy="10" r="3.5" fill="#f472b6"/>
+          <circle cx="62" cy="44" r="10" fill="#fbcfe8"/><circle cx="62" cy="44" r="3.5" fill="#ec4899"/>
+          <circle cx="84" cy="54" r="8" fill="#f9a8d4"/><circle cx="84" cy="54" r="3" fill="#db2777"/>
+        </svg>
+      </div>
+      <div class="vl-decor-br vl-float">
+        <svg width="105" height="95" viewBox="0 0 105 95" fill="none">
+          <path d="M108 82 Q60 66 18 74" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="52" cy="68" r="11" fill="#f9a8d4"/><circle cx="52" cy="68" r="4" fill="#db2777"/>
+          <circle cx="28" cy="72" r="9" fill="#fbcfe8"/><circle cx="28" cy="72" r="3.5" fill="#ec4899"/>
+          <circle cx="78" cy="58" r="10" fill="#fce7f3"/><circle cx="78" cy="58" r="3.5" fill="#f472b6"/>
+        </svg>
+      </div>`,
+    summer: `
+      <div class="vl-decor-tr vl-float">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+          <circle cx="64" cy="46" r="24" fill="#fde047" opacity="0.92"/>
+          <circle cx="64" cy="46" r="32" stroke="#facc15" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+          <path d="M64 6 V16 M64 76 V86 M24 46 H34 M94 46 H104 M35 18 L42 25 M86 67 L93 74 M35 74 L42 67 M86 25 L93 18" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="vl-decor-bl vl-sway">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <path d="M12 118 Q24 72 52 38" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+          <path d="M52 38 Q16 26 2 52" stroke="#16a34a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M52 38 Q72 10 108 26" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/>
+          <path d="M52 38 Q84 44 102 74" stroke="#15803d" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="52" cy="44" r="6" fill="#92400e"/>
+          <circle cx="60" cy="48" r="5" fill="#78350f"/>
+        </svg>
+      </div>`,
+    midautumn: `
+      <div class="vl-decor-tr vl-float">
+        <svg width="115" height="115" viewBox="0 0 115 115" fill="none">
+          <circle cx="62" cy="52" r="34" fill="#fef08a" opacity="0.92"/>
+          <circle cx="62" cy="52" r="42" stroke="#fde047" stroke-width="1.5" opacity="0.35"/>
+          <circle cx="52" cy="42" r="5" fill="#eab308" opacity="0.35"/>
+          <circle cx="72" cy="60" r="7" fill="#eab308" opacity="0.28"/>
+          <circle cx="66" cy="36" r="3.5" fill="#eab308" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="vl-decor-tl vl-sway">
+        <svg width="95" height="125" viewBox="0 0 95 125" fill="none">
+          <line x1="48" y1="0" x2="48" y2="28" stroke="#facc15" stroke-width="2"/>
+          <polygon points="48,26 56,50 82,50 61,65 69,90 48,74 27,90 35,65 14,50 40,50" fill="#ef4444" stroke="#fde047" stroke-width="2.5"/>
+          <circle cx="48" cy="59" r="9" fill="#fef08a" opacity="0.85"/>
+          <line x1="48" y1="90" x2="48" y2="112" stroke="#facc15" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="vl-decor-br vl-float">
+        <svg width="95" height="90" viewBox="0 0 95 90" fill="none">
+          <ellipse cx="48" cy="58" rx="30" ry="20" fill="#d97706" stroke="#fbbf24" stroke-width="2.5"/>
+          <ellipse cx="48" cy="54" rx="22" ry="13" fill="#b45309" opacity="0.7"/>
+          <text x="48" y="59" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="bold">中秋</text>
+        </svg>
+      </div>`,
+    halloween: `
+      <div class="vl-decor-tl">
+        <svg width="110" height="110" viewBox="0 0 110 110" fill="none">
+          <path d="M0 0 L100 0 M0 0 L80 60 M0 0 L40 95 M0 0 L0 105" stroke="#cbd5e1" stroke-width="1.2" opacity="0.45"/>
+          <path d="M25 0 Q20 18 0 22 M55 0 Q42 32 0 48 M85 0 Q64 50 0 78" stroke="#cbd5e1" stroke-width="1.1" opacity="0.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="vl-decor-tr vl-float">
+        <svg width="105" height="80" viewBox="0 0 105 80" fill="none">
+          <path d="M52 38 Q35 16 12 26 Q24 38 18 46 Q34 40 46 46 Z" fill="#1e1b4b"/>
+          <path d="M52 38 Q70 16 93 26 Q81 38 87 46 Q71 40 59 46 Z" fill="#1e1b4b"/>
+          <circle cx="52" cy="40" r="6" fill="#0f172a"/>
+          <circle cx="50" cy="39" r="1.2" fill="#fb923c"/>
+          <circle cx="54" cy="39" r="1.2" fill="#fb923c"/>
+        </svg>
+      </div>
+      <div class="vl-decor-bl vl-sway">
+        <svg width="105" height="100" viewBox="0 0 105 100" fill="none">
+          <rect x="46" y="16" width="10" height="16" rx="3" fill="#15803d"/>
+          <ellipse cx="35" cy="60" rx="22" ry="28" fill="#ea580c"/>
+          <ellipse cx="67" cy="60" rx="22" ry="28" fill="#ea580c"/>
+          <ellipse cx="51" cy="60" rx="20" ry="30" fill="#f97316"/>
+          <polygon points="34,52 44,52 39,42" fill="#fef08a"/>
+          <polygon points="58,52 68,52 63,42" fill="#fef08a"/>
+          <path d="M32 68 L40 74 L46 68 L51 74 L56 68 L62 74 L70 68" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>`,
+    teachers: `
+      <div class="vl-decor-tl vl-sway">
+        <svg width="115" height="115" viewBox="0 0 115 115" fill="none">
+          <path d="M22 92 L58 26" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 94 L82 40" stroke="#15803d" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="58" cy="26" r="14" fill="#fb7185"/><circle cx="58" cy="26" r="5" fill="#fde047"/>
+          <circle cx="82" cy="40" r="12" fill="#f472b6"/><circle cx="82" cy="40" r="4.5" fill="#fef08a"/>
+          <circle cx="42" cy="46" r="10" fill="#fda4af"/><circle cx="42" cy="46" r="3.5" fill="#fde047"/>
+        </svg>
+      </div>
+      <div class="vl-decor-br vl-float">
+        <svg width="115" height="90" viewBox="0 0 115 90" fill="none">
+          <path d="M12 68 Q34 54 58 66 Q82 54 104 68 L104 34 Q82 22 58 34 Q34 22 12 34 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="58" y1="34" x2="58" y2="66" stroke="#b45309" stroke-width="2"/>
+          <path d="M58 14 L61 21 L68 21 L62 25 L64 32 L58 28 L52 32 L54 25 L48 21 L55 21 Z" fill="#facc15"/>
+          <text x="58" y="83" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="bold">20 / 11</text>
+        </svg>
+      </div>`
   };
 
   function injectDecorStyles() {
@@ -285,65 +491,61 @@
     document.head.appendChild(st);
   }
 
-  let currentThemeId = localStorage.getItem(STORAGE_KEY) || 'default';
-  if (!THEMES[currentThemeId]) currentThemeId = 'default';
+  let selectedChoiceId = localStorage.getItem(STORAGE_KEY) || 'auto';
+  if (!THEMES[selectedChoiceId]) selectedChoiceId = 'auto';
+  let activeThemeId = getEffectiveThemeId(selectedChoiceId);
 
-  let canvas = null;
-  let ctx = null;
   let bgLayer = null;
   let decorLayer = null;
+  let canvas = null;
+  let ctx = null;
   let rafId = null;
   let w = 0, h = 0;
   let flakes = [];
   let trails = [];
-  let lastTrailTs = 0;
-  let pointerBound = false;
 
   function ensureLayers() {
     injectDecorStyles();
     if (!bgLayer) {
       bgLayer = document.createElement('div');
-      bgLayer.id = 'vl-seasonal-bg';
-      bgLayer.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;transition:background 0.45s ease;opacity:0;';
+      bgLayer.id = 'vatlySeasonalBg';
+      bgLayer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:0;transition:opacity 0.55s ease,background 0.65s ease;opacity:0;';
       document.body.prepend(bgLayer);
     }
     if (!decorLayer) {
       decorLayer = document.createElement('div');
-      decorLayer.id = 'vl-seasonal-decor';
+      decorLayer.id = 'vatlySeasonalDecor';
+      decorLayer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;';
       document.body.appendChild(decorLayer);
     }
     if (!canvas) {
       canvas = document.createElement('canvas');
-      canvas.id = 'vl-seasonal-canvas';
-      canvas.style.cssText = 'position:fixed;inset:0;z-index:45;pointer-events:none;width:100vw;height:100vh;';
+      canvas.id = 'vatlySeasonalCanvas';
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
       document.body.appendChild(canvas);
       ctx = canvas.getContext('2d');
       resizeCanvas();
       window.addEventListener('resize', resizeCanvas);
-    }
-    if (!pointerBound) {
-      pointerBound = true;
-      const onMove = (x, y) => {
-        const theme = THEMES[currentThemeId];
+
+      let lastSpawn = 0;
+      const onPointerMove = (cx, cy) => {
+        const theme = THEMES[activeThemeId];
         if (!theme || !theme.particles) return;
         const now = performance.now();
-        if (now - lastTrailTs < 18) return;
-        lastTrailTs = now;
-        spawnTrail(x, y, theme.mode);
+        if (now - lastSpawn < 18) return;
+        lastSpawn = now;
+        spawnTrail(cx, cy, theme.mode);
       };
-      window.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('pointermove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
       window.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY);
+        const t = e.touches && e.touches[0];
+        if (t) onPointerMove(t.clientX, t.clientY);
       }, { passive: true });
-      window.addEventListener('pointerdown', (e) => {
-        const theme = THEMES[currentThemeId];
+      window.addEventListener('click', (e) => {
+        const theme = THEMES[activeThemeId];
         if (!theme || !theme.particles) return;
-        for (let i = 0; i < 6; i++) spawnTrail(e.clientX, e.clientY, theme.mode, true);
+        for (let i = 0; i < 8; i++) spawnTrail(e.clientX, e.clientY, theme.mode, true);
       }, { passive: true });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopLoop();
-        else if (THEMES[currentThemeId].particles) startLoop();
-      });
     }
   }
 
@@ -354,11 +556,11 @@
     h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function initFlakes(mode) {
-    const count = Math.min(w < 640 ? 45 : 85, 90);
+    const count = Math.min(w < 640 ? 42 : 80, 88);
     flakes = [];
     for (let i = 0; i < count; i++) flakes.push(makeFlake(mode, true));
   }
@@ -366,42 +568,71 @@
   function makeFlake(mode, randomY = false) {
     if (mode === 'snow') {
       return {
-        x: Math.random() * w,
-        y: randomY ? Math.random() * h : -12,
-        r: 1.5 + Math.random() * 3.8,
-        vy: 0.7 + Math.random() * 1.9,
-        vx: (Math.random() - 0.5) * 0.6,
-        swing: Math.random() * Math.PI * 2,
-        swingSpeed: 0.015 + Math.random() * 0.025,
-        alpha: 0.55 + Math.random() * 0.45,
-        shape: Math.random() > 0.78 ? 'star' : 'dot'
+        x: Math.random() * w, y: randomY ? Math.random() * h : -12,
+        r: 1.5 + Math.random() * 3.8, vy: 0.7 + Math.random() * 1.9, vx: (Math.random() - 0.5) * 0.6,
+        swing: Math.random() * Math.PI * 2, swingSpeed: 0.015 + Math.random() * 0.025,
+        alpha: 0.55 + Math.random() * 0.45, shape: Math.random() > 0.78 ? 'star' : 'dot'
       };
     }
     if (mode === 'blossom') {
       const palette = ['#fb7185', '#f43f5e', '#facc15', '#fde047', '#fda4af'];
       return {
-        x: Math.random() * w,
-        y: randomY ? Math.random() * h : -16,
-        r: 4 + Math.random() * 4.5,
-        vy: 0.8 + Math.random() * 1.4,
-        vx: 0.3 + Math.random() * 0.8,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.05,
-        swing: Math.random() * Math.PI * 2,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        alpha: 0.7 + Math.random() * 0.3
+        x: Math.random() * w, y: randomY ? Math.random() * h : -16,
+        r: 4 + Math.random() * 4.5, vy: 0.8 + Math.random() * 1.4, vx: 0.3 + Math.random() * 0.8,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.05,
+        swing: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: 0.72 + Math.random() * 0.28
       };
     }
+    if (mode === 'sakura') {
+      const palette = ['#fbcfe8', '#f9a8d4', '#f472b6', '#fce7f3', '#fda4af'];
+      return {
+        x: Math.random() * w, y: randomY ? Math.random() * h : -16,
+        r: 4.5 + Math.random() * 4.5, vy: 0.65 + Math.random() * 1.15, vx: 0.45 + Math.random() * 0.9,
+        rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.045,
+        swing: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: 0.75 + Math.random() * 0.25
+      };
+    }
+    if (mode === 'bubbles') {
+      return {
+        x: Math.random() * w, y: randomY ? Math.random() * h : h + 14,
+        r: 3 + Math.random() * 9, vy: -(0.45 + Math.random() * 1.05), vx: (Math.random() - 0.5) * 0.4,
+        swing: Math.random() * Math.PI * 2, swingSpeed: 0.015 + Math.random() * 0.02,
+        alpha: 0.25 + Math.random() * 0.45, color: Math.random() > 0.35 ? '#7dd3fc' : '#fef08a'
+      };
+    }
+    if (mode === 'fireflies') {
+      return {
+        x: Math.random() * w, y: randomY ? Math.random() * h : h + 10,
+        r: 1.8 + Math.random() * 2.8, vy: -(0.2 + Math.random() * 0.6), vx: (Math.random() - 0.5) * 0.6,
+        twinkle: Math.random() * Math.PI * 2, color: Math.random() > 0.3 ? '#fde047' : '#fb923c',
+        alpha: 0.4 + Math.random() * 0.6
+      };
+    }
+    if (mode === 'embers') {
+      return {
+        x: Math.random() * w, y: randomY ? Math.random() * h : h + 10,
+        r: 2 + Math.random() * 3.5, vy: -(0.55 + Math.random() * 1.4), vx: (Math.random() - 0.5) * 0.7,
+        swing: Math.random() * Math.PI * 2, color: Math.random() > 0.45 ? '#fb923c' : '#c084fc',
+        alpha: 0.5 + Math.random() * 0.5
+      };
+    }
+    if (mode === 'hearts') {
+      const palette = ['#fb7185', '#f472b6', '#fde047', '#fda4af'];
+      return {
+        x: Math.random() * w, y: randomY ? Math.random() * h : -14,
+        r: 4 + Math.random() * 4.5, vy: 0.6 + Math.random() * 1.1, vx: (Math.random() - 0.5) * 0.5,
+        swing: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)],
+        alpha: 0.65 + Math.random() * 0.35, isHeart: Math.random() > 0.4
+      };
+    }
+    // stars / galaxy
     return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : Math.random() * h * 0.3,
-      r: 0.9 + Math.random() * 2.1,
-      vy: 0.15 + Math.random() * 0.4,
-      vx: -0.15 + Math.random() * 0.3,
-      twinkle: Math.random() * Math.PI * 2,
-      color: Math.random() > 0.5 ? '#c4b5fd' : '#7dd3fc',
-      alpha: 0.4 + Math.random() * 0.6,
-      shooting: Math.random() > 0.965
+      x: Math.random() * w, y: randomY ? Math.random() * h : Math.random() * h * 0.3,
+      r: 0.9 + Math.random() * 2.1, vy: 0.15 + Math.random() * 0.4, vx: -0.15 + Math.random() * 0.3,
+      twinkle: Math.random() * Math.PI * 2, color: Math.random() > 0.5 ? '#c4b5fd' : '#7dd3fc',
+      alpha: 0.4 + Math.random() * 0.6, shooting: Math.random() > 0.965
     };
   }
 
@@ -409,20 +640,26 @@
     if (trails.length > 140) trails.splice(0, 12);
     const speedMult = burst ? 2.4 : 1.0;
     const count = burst ? 1 : 2;
+    const colorMap = {
+      snow: () => '#e0f2fe',
+      blossom: () => (Math.random() > 0.4 ? '#fde047' : '#fb7185'),
+      sakura: () => (Math.random() > 0.4 ? '#f9a8d4' : '#ffffff'),
+      bubbles: () => (Math.random() > 0.4 ? '#7dd3fc' : '#fde047'),
+      fireflies: () => (Math.random() > 0.3 ? '#fde047' : '#fb923c'),
+      embers: () => (Math.random() > 0.45 ? '#fb923c' : '#c084fc'),
+      hearts: () => (Math.random() > 0.4 ? '#fb7185' : '#fde047'),
+      stars: () => (Math.random() > 0.5 ? '#a78bfa' : '#38bdf8')
+    };
+    const pickColor = colorMap[mode] || colorMap.snow;
     for (let i = 0; i < count; i++) {
-      let color = '#e0f2fe';
-      if (mode === 'blossom') color = Math.random() > 0.4 ? '#fde047' : '#fb7185';
-      else if (mode === 'stars') color = Math.random() > 0.5 ? '#a78bfa' : '#38bdf8';
       trails.push({
         x: x + (Math.random() - 0.5) * 10,
         y: y + (Math.random() - 0.5) * 10,
         vx: (Math.random() - 0.5) * 1.4 * speedMult,
-        vy: (0.6 + Math.random() * 1.8) * (burst ? 0.9 : 1),
+        vy: (mode === 'bubbles' || mode === 'embers' || mode === 'fireflies' ? -(0.6 + Math.random() * 1.6) : (0.6 + Math.random() * 1.8)) * (burst ? 0.9 : 1),
         r: mode === 'snow' ? 2.5 + Math.random() * 3.2 : 2.2 + Math.random() * 3,
-        life: 1.0,
-        decay: 0.018 + Math.random() * 0.016,
-        color,
-        mode
+        life: 1.0, decay: 0.018 + Math.random() * 0.016,
+        color: pickColor(), mode
       });
     }
   }
@@ -454,8 +691,21 @@
     ctx.restore();
   }
 
+  function drawHeart(x, y, size, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.35);
+    ctx.bezierCurveTo(-size, -size * 0.35, -size * 0.5, -size, 0, -size * 0.3);
+    ctx.bezierCurveTo(size * 0.5, -size, size, -size * 0.35, 0, size * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function tick() {
-    const theme = THEMES[currentThemeId];
+    const theme = THEMES[activeThemeId];
     if (!theme || !theme.particles || !ctx) { stopLoop(); return; }
     ctx.clearRect(0, 0, w, h);
 
@@ -466,69 +716,136 @@
         f.swing += f.swingSpeed;
         f.x += f.vx + Math.sin(f.swing) * 0.45;
         f.y += f.vy;
-        if (f.y > h + 14) flakes[i] = makeFlake('snow', false);
-        if (f.x > w + 10) f.x = -10;
-        if (f.x < -10) f.x = w + 10;
+        if (f.y > h + 14) { flakes[i] = makeFlake('snow', false); continue; }
+        if (f.x < -14) f.x = w + 10;
+        if (f.x > w + 14) f.x = -10;
         if (f.shape === 'star') drawSnowflake(f.x, f.y, f.r, f.alpha);
         else {
-          ctx.fillStyle = `rgba(248, 250, 252, ${f.alpha})`;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 249, 255, ${f.alpha})`;
           ctx.fill();
         }
-      } else if (mode === 'blossom') {
-        f.swing += 0.025;
-        f.x += f.vx + Math.sin(f.swing) * 0.7;
+      } else if (mode === 'blossom' || mode === 'sakura') {
+        f.swing += 0.02;
+        f.x += f.vx + Math.sin(f.swing) * 0.6;
         f.y += f.vy;
         f.rot += f.vrot;
-        if (f.y > h + 18 || f.x > w + 20) flakes[i] = makeFlake('blossom', false);
+        if (f.y > h + 18 || f.x > w + 18) { flakes[i] = makeFlake(mode, false); continue; }
         drawPetal(f);
+      } else if (mode === 'bubbles') {
+        f.swing += f.swingSpeed;
+        f.x += f.vx + Math.sin(f.swing) * 0.45;
+        f.y += f.vy;
+        if (f.y < -20) { flakes[i] = makeFlake('bubbles', false); continue; }
+        ctx.save();
+        ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(f.x - f.r * 0.3, f.y - f.r * 0.3, f.r * 0.25, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.fill();
+        ctx.restore();
+      } else if (mode === 'fireflies') {
+        f.twinkle += 0.05;
+        f.x += f.vx + Math.sin(f.twinkle * 0.5) * 0.35;
+        f.y += f.vy;
+        if (f.y < -15) { flakes[i] = makeFlake('fireflies', false); continue; }
+        const a = f.alpha * (0.45 + 0.55 * Math.abs(Math.sin(f.twinkle)));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(253,224,71,0.18)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        ctx.restore();
+      } else if (mode === 'embers') {
+        f.swing += 0.04;
+        f.x += f.vx + Math.sin(f.swing) * 0.6;
+        f.y += f.vy;
+        if (f.y < -15) { flakes[i] = makeFlake('embers', false); continue; }
+        ctx.save();
+        ctx.globalAlpha = f.alpha;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        ctx.restore();
+      } else if (mode === 'hearts') {
+        f.swing += 0.025;
+        f.x += f.vx + Math.sin(f.swing) * 0.5;
+        f.y += f.vy;
+        if (f.y > h + 18) { flakes[i] = makeFlake('hearts', false); continue; }
+        if (f.isHeart) drawHeart(f.x, f.y, f.r, f.color, f.alpha);
+        else {
+          ctx.save();
+          ctx.globalAlpha = f.alpha;
+          ctx.fillStyle = f.color;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
       } else {
-        f.twinkle += 0.04;
+        // stars / galaxy
+        f.twinkle += 0.045;
+        const a = f.alpha * (0.45 + 0.55 * Math.sin(f.twinkle));
         if (f.shooting) {
           f.x += 5.5;
           f.y += 3.2;
-          ctx.strokeStyle = 'rgba(186, 230, 253, 0.8)';
+          ctx.save();
+          ctx.strokeStyle = `rgba(186, 230, 253, ${a})`;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(f.x, f.y);
-          ctx.lineTo(f.x - 28, f.y - 16);
+          ctx.lineTo(f.x - 24, f.y - 14);
           ctx.stroke();
+          ctx.restore();
           if (f.x > w + 40 || f.y > h + 40) flakes[i] = makeFlake('stars', false);
         } else {
           f.x += f.vx;
           f.y += f.vy;
-          if (f.y > h + 8) f.y = -6;
-          if (f.x < -8) f.x = w + 6;
-          if (f.x > w + 8) f.x = -6;
-          const a = f.alpha * (0.45 + 0.55 * Math.abs(Math.sin(f.twinkle)));
-          ctx.save();
-          ctx.globalAlpha = a;
-          ctx.fillStyle = f.color;
+          if (f.y > h + 10) f.y = -5;
+          if (f.x < -10) f.x = w + 5;
+          if (f.x > w + 10) f.x = -5;
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.color;
+          ctx.globalAlpha = Math.max(0.1, a);
           ctx.fill();
-          ctx.restore();
+          ctx.globalAlpha = 1;
         }
       }
     }
 
+    // Mouse / touch trails
     for (let i = trails.length - 1; i >= 0; i--) {
       const p = trails[i];
       p.x += p.vx;
       p.y += p.vy;
       p.life -= p.decay;
       if (p.life <= 0) { trails.splice(i, 1); continue; }
-      if (p.mode === 'snow') drawSnowflake(p.x, p.y, p.r * p.life, p.life);
-      else {
-        ctx.save();
-        ctx.globalAlpha = p.life;
-        ctx.fillStyle = p.color;
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      if (p.mode === 'snow') {
+        drawSnowflake(p.x, p.y, p.r * 0.75 * p.life + 1, p.life);
+      } else if (p.mode === 'hearts') {
+        drawHeart(p.x, p.y, p.r * 0.9 * p.life + 1.5, p.color, p.life);
+      } else {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * p.life + 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
         ctx.fill();
-        ctx.restore();
       }
+      ctx.restore();
     }
 
     rafId = requestAnimationFrame(tick);
@@ -540,19 +857,20 @@
     if (ctx) ctx.clearRect(0, 0, w, h);
   }
 
-  function applySeasonalTheme(themeId, silent = false) {
-    if (!THEMES[themeId]) themeId = 'default';
-    currentThemeId = themeId;
-    localStorage.setItem(STORAGE_KEY, themeId);
+  function applySeasonalTheme(choiceId, silent = false) {
+    if (!THEMES[choiceId]) choiceId = 'auto';
+    selectedChoiceId = choiceId;
+    activeThemeId = getEffectiveThemeId(choiceId);
+    localStorage.setItem(STORAGE_KEY, choiceId);
     ensureLayers();
 
-    const t = THEMES[themeId];
-    document.body.dataset.seasonalTheme = themeId;
+    const t = THEMES[activeThemeId];
+    document.body.dataset.seasonalTheme = activeThemeId;
 
     if (t.particles) {
       bgLayer.style.background = t.bgOverlay;
       bgLayer.style.opacity = '1';
-      decorLayer.innerHTML = DECOR_HTML[themeId] || '';
+      decorLayer.innerHTML = DECOR_HTML[activeThemeId] || '';
       initFlakes(t.mode);
       startLoop();
     } else {
@@ -563,10 +881,17 @@
     }
 
     const triggerBtn = document.getElementById('openSeasonalBtn');
-    if (triggerBtn) triggerBtn.innerHTML = `${t.icon} Chủ đề: ${t.label}`;
+    if (triggerBtn) {
+      triggerBtn.innerHTML = choiceId === 'auto'
+        ? `${t.icon} Chủ đề: ${t.label} (Tự động)`
+        : `${t.icon} Chủ đề: ${t.label}`;
+    }
 
     if (!silent && typeof window.showToast === 'function') {
-      window.showToast(`Đã chuyển sang phông nền: ${t.icon} ${t.label}`, 'success', 2400);
+      const msg = choiceId === 'auto'
+        ? `Chế độ Tự động theo ngày → Đang dùng: ${t.icon} ${t.label} (${t.dateRange})`
+        : `Đã chuyển sang phông nền: ${t.icon} ${t.label}`;
+      window.showToast(msg, 'success', 2600);
     }
   }
 
@@ -577,15 +902,15 @@
       modal.id = 'seasonalThemeModal';
       modal.className = 'hidden fixed inset-0 z-[60] bg-slate-950/80 flex items-center justify-center p-4';
       modal.innerHTML = `
-        <div class="glass-card rounded-3xl w-full max-w-md p-5 pop-in border border-sky-400/35">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+        <div class="glass-card rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col p-5 pop-in border border-sky-400/35">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800 shrink-0">
             <div>
-              <h3 class="text-base font-black text-white">🎨 Đổi Phông Nền &amp; Trang Trí</h3>
-              <p class="text-xs text-slate-400">Kèm hình trang trí theo mùa và hiệu ứng rơi theo chuột</p>
+              <h3 class="text-base font-black text-white">🎨 Đổi Phông Nền &amp; Lịch Tự Động</h3>
+              <p class="text-xs text-slate-400">Mặc định tự chuyển theo mốc thời gian &amp; lễ hội trong năm</p>
             </div>
             <button type="button" id="closeSeasonalBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
           </div>
-          <div id="seasonalOptions" class="grid grid-cols-1 gap-2.5"></div>
+          <div id="seasonalOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto pr-1"></div>
         </div>
       `;
       document.body.appendChild(modal);
@@ -593,18 +918,24 @@
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
     }
 
+    const todayAuto = THEMES[getTodayAutoThemeId()];
     const list = document.getElementById('seasonalOptions');
     list.innerHTML = Object.values(THEMES).map(t => {
-      const active = currentThemeId === t.id;
-      return `<button type="button" data-theme-id="${t.id}" class="text-left flex items-center gap-3 p-3.5 rounded-2xl border transition ${
-        active
+      const isSelected = selectedChoiceId === t.id;
+      const isFullRow = t.id === 'auto' || t.id === 'default';
+      const subLabel = t.id === 'auto'
+        ? `Hôm nay → <b>${todayAuto.icon} ${todayAuto.label}</b> (${todayAuto.dateRange})`
+        : t.dateRange;
+      return `<button type="button" data-theme-id="${t.id}" class="${isFullRow ? 'sm:col-span-2' : ''} text-left flex items-start gap-2.5 p-3 rounded-2xl border transition ${
+        isSelected
           ? 'bg-sky-900/50 border-sky-400 text-white shadow-lg'
           : 'bg-slate-900/80 border-slate-700 text-slate-200 hover:border-slate-500'
       }">
-        <span class="text-2xl shrink-0">${t.icon}</span>
+        <span class="text-2xl shrink-0 leading-none mt-0.5">${t.icon}</span>
         <div class="flex-1 min-w-0">
-          <div class="text-sm font-extrabold flex items-center gap-2">${t.label} ${active ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200">Đang dùng</span>' : ''}</div>
-          <div class="text-[11.5px] text-slate-400">${t.desc}</div>
+          <div class="text-xs sm:text-sm font-extrabold flex flex-wrap items-center gap-1.5">${t.label} ${isSelected ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200">Đang dùng</span>' : ''}</div>
+          <div class="text-[10.5px] font-bold text-amber-300/90 mt-0.5">${subLabel}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">${t.desc}</div>
         </div>
       </button>`;
     }).join('');
@@ -626,17 +957,20 @@
     btn.id = 'openSeasonalBtn';
     btn.type = 'button';
     btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 border border-pink-400/35 transition';
-    const cur = THEMES[currentThemeId];
-    btn.innerHTML = `${cur.icon} Chủ đề: ${cur.label}`;
+    const cur = THEMES[activeThemeId];
+    btn.innerHTML = selectedChoiceId === 'auto'
+      ? `${cur.icon} Chủ đề: ${cur.label} (Tự động)`
+      : `${cur.icon} Chủ đề: ${cur.label}`;
     btn.addEventListener('click', openSeasonalPicker);
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
   }
 
   window.applySeasonalTheme = applySeasonalTheme;
   window.openSeasonalPicker = openSeasonalPicker;
+  window.resolveSeasonalAutoTheme = resolveAutoTheme;
 
   document.addEventListener('DOMContentLoaded', () => {
     injectToolbarButton();
-    applySeasonalTheme(currentThemeId, true);
+    applySeasonalTheme(selectedChoiceId, true);
   });
 })();
