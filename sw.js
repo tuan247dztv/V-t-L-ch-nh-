@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v16';
+const CACHE_VERSION = 'v17';
 const CACHE_NAME = `vatly-11-6-12-pwa-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -14,6 +14,7 @@ const APP_SHELL = [
   '/data-extra-6-12.js',
   '/data-handbook.js',
   '/app.js',
+  '/experiments.js',
   '/stage-3d.js'
 ];
 
