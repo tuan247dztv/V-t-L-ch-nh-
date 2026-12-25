@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v15';
+const CACHE_VERSION = 'v16';
 const CACHE_NAME = `vatly-11-6-12-pwa-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -8,13 +8,13 @@ const APP_SHELL = [
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
-  '/css/styles.css',
-  '/js/config.js',
-  '/js/data-grade11.js',
-  '/js/data-extra-6-12.js',
-  '/js/data-handbook.js',
-  '/js/app.js',
-  '/js/stage-3d.js'
+  '/styles.css',
+  '/config.js',
+  '/data-grade11.js',
+  '/data-extra-6-12.js',
+  '/data-handbook.js',
+  '/app.js',
+  '/stage-3d.js'
 ];
 
 // Install: precache static app shell & activate immediately
