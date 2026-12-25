@@ -730,10 +730,28 @@ body.modalOpen{overflow:hidden}
 .labHeader h3#labName{gap:12px;font-size:clamp(1.2rem,1.7vw,1.55rem);letter-spacing:-.035em;line-height:1.15}
 #labName span{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#ffdc59;border:2px solid var(--stroke);color:var(--stroke);transform:rotate(-7deg)}
 #labName .ic{width:23px;height:23px;stroke-width:2.2}
-#vlabGradeTabs{position:relative;gap:3px;flex-wrap:nowrap;padding:3px;background:var(--soft);border-radius:12px;overflow-x:auto;scrollbar-width:none}
-#vlabGradeTabs button{min-width:0;padding:7px clamp(8px,.9vw,16px);white-space:nowrap;font-weight:650;font-size:.87rem;color:var(--muted)}
-#vlabGradeTabs button:hover{color:var(--blue)}
-#vlabGradeTabs button[aria-pressed=true],#vlabTabs button[aria-pressed=true]{background:var(--cta);color:#fff}
+/* Keep chapter headings plain. Only actionable controls have a frame. */
+.labWindow{--lab-border:#777699}
+body.light-theme .labWindow{--lab-border:#b2b1ce}
+#vlabGradeTabs{position:relative;gap:6px;flex-wrap:nowrap;padding:3px;overflow-x:auto;scrollbar-width:none}
+#vlabGradeTabs button,#vlabTabs button,#virtualLabModal #labPicker{
+  cursor:pointer;border:1px solid var(--lab-border);background-color:var(--surface);color:var(--ink)
+}
+#vlabGradeTabs button:focus-visible,#vlabTabs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#vlabTabs button::after{
+  content:"";width:7px;height:7px;margin:0 3px 0 auto;flex:none;
+  border-right:1.7px solid currentColor;border-top:1.7px solid currentColor;
+  transform:rotate(45deg);color:var(--blue)
+}
+#vlabTabs button[aria-pressed=true]::after{
+  width:6px;height:11px;border-width:0 2px 2px 0;border-style:solid;color:inherit;margin-top:-3px
+}
+#vlabGradeTabs button{min-width:0;padding:7px clamp(8px,.85vw,15px);white-space:nowrap;font-weight:650;font-size:.87rem;color:var(--body)}
+
+#vlabGradeTabs button[aria-pressed=true],#vlabTabs button[aria-pressed=true]{background:var(--cta);color:#fff;border-color:var(--cta)}
+#vlabGradeTabs button[aria-pressed=false]:hover,#vlabTabs button[aria-pressed=false]:hover,#virtualLabModal #labPicker:hover{
+  background-color:var(--active);border-color:var(--blue);color:var(--blue)
+}
 .labTools{gap:8px}
 #virtualLabModal :is(.labTools,.labTopic) button{display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid var(--line);border-radius:11px;color:var(--body)}
 #virtualLabModal :is(.labTools,.labTopic) button:hover{color:var(--blue);border-color:var(--blue)}
@@ -745,11 +763,10 @@ body.modalOpen{overflow:hidden}
 .labLibrary h4{gap:9px;font:900 1.16rem var(--round);padding:0 20px 10px}
 .labLibrary h4 span{color:var(--blue);background:var(--active);font:700 .8rem var(--mono);padding:2px 7px;border-radius:7px}
 #vlabTabs,.labConsole,.labContent,.labDesk{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-#vlabTabs{position:relative;overflow-y:auto;max-height:none;padding:2px 11px 16px}
+#vlabTabs{position:relative;overflow-y:auto;max-height:none;padding:4px 11px 16px}
 #vlabTabs p{margin:17px 9px 5px;font-size:.75rem;color:var(--muted);font-weight:650}
 #vlabTabs p:first-child{margin-top:6px}
-#vlabTabs button{width:100%;min-height:41px;display:flex;align-items:center;text-align:left;gap:10px;padding:9px 10px;font-size:.865rem;font-weight:600;color:var(--body);margin-bottom:3px}
-#vlabTabs button:hover{background:var(--active)}
+#vlabTabs button{width:100%;min-height:44px;display:flex;align-items:center;text-align:left;gap:8px;padding:9px 10px;font-size:.865rem;font-weight:600;color:var(--body);margin-bottom:7px}
 #vlabTabs button span{font:600 .74rem var(--mono);opacity:.8}
 .labDesk{padding:0 var(--pad) var(--pad);display:flex;flex-direction:column}
 .labTopic{gap:8px;padding:17px 0}
@@ -820,8 +837,8 @@ body.modalOpen{overflow:hidden}
  #vlabControls .forceGrid button{font-size:.88rem}
  .labHeader{padding:9px 12px;gap:8px}
  .labTopic{padding:12px 0;gap:7px}
- #vlabGradeTabs button{min-height:32px}
- #vlabGradeTabs{background:transparent;padding:0}
+ #vlabGradeTabs button{min-height:36px}
+ #vlabGradeTabs{gap:4px;padding:3px}
  #vlabTitle{font-size:1.1rem}
 }
 @media(max-height:545px) and (min-width:741px){
@@ -831,6 +848,8 @@ body.modalOpen{overflow:hidden}
  .labTools{order:3}
 }
 @media(max-width:355px){
+ #vlabGradeTabs{gap:3px}
+ #vlabGradeTabs button{font-size:.76rem}
  .labHeader h3#labName{font-size:1rem}
  .labHeader #labName span{display:none}
 }
@@ -838,11 +857,10 @@ body.modalOpen{overflow:hidden}
 html:has(body.modalOpen){overflow:hidden}
 #virtualLabModal .labScreen{background-color:#0e1830;background-image:linear-gradient(#a0bbff0b 1px,transparent 1px),linear-gradient(90deg,#a0bbff0b 1px,transparent 1px);background-size:26px 26px;background-position:center}
 #vlabTabs button[aria-pressed=true]:hover{background:var(--cta);color:white}
-#vlabGradeTabs button[aria-pressed=false]:hover{background:var(--active);color:var(--blue)}
-#vlabGradeTabs button,#vlabTabs button{transition:none}
+#vlabGradeTabs button,#vlabTabs button{transition:border-color .14s,background-color .14s}
 #vlabGradeTabs button{flex-shrink:0}
 @media(max-width:580px){
- #vlabGradeTabs button{padding-inline:6px;min-width:max-content;flex:1 0 auto}
+ #vlabGradeTabs button{padding-inline:4px;min-width:32px;flex:1 0 auto}
  #vlabGradeTabs button span{display:none}
  #vlabGradeTabs button[aria-pressed=true] span{display:inline}
  #vlabReadouts small{font-size:.75rem}
@@ -851,4 +869,8 @@ html:has(body.modalOpen){overflow:hidden}
  #vlabDesc{margin:5px 0 12px}
  .labStage{gap:9px}
  #vlabControls .forceGrid button{min-height:42px}
+}
+@media(max-width:340px){
+ #vlabGradeTabs button[aria-pressed=true] span{display:none}
+ #vlabGradeTabs button{min-width:29px;padding-inline:3px}
 }
