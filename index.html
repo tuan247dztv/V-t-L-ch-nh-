@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vật Lý 11 &amp; 6–12 • Ôn Tập &amp; Thí Nghiệm Ảo | vatly.thanhtuan.click</title>
-  <meta name="description" content="Hệ thống học tập Vật Lý 11 &amp; 6–12 bám sát CT GDPT 2018: ngân hàng câu hỏi kèm lời giải, 26 thí nghiệm ảo tương tác trực quan, sổ tay công thức và ôn tập offline PWA." />
+  <meta name="description" content="Hệ thống học tập Vật Lý 11 &amp; 6–12 bám sát CT GDPT 2018: ngân hàng câu hỏi kèm lời giải, các thí nghiệm ảo tương tác trực quan, sổ tay công thức và ôn tập offline PWA." />
   <meta name="keywords" content="Vật Lý 11, Vật Lý 6-12, CT GDPT 2018, thí nghiệm ảo, trắc nghiệm vật lý, ôn thi vật lý" />
   <meta name="author" content="vatly.thanhtuan.click" />
   <link rel="canonical" href="https://vatly.thanhtuan.click/" />
@@ -13,215 +13,283 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vatly.thanhtuan.click/" />
   <meta property="og:title" content="Vật Lý 11 &amp; 6–12 • Ôn Tập &amp; Thí Nghiệm Ảo" />
-  <meta property="og:description" content="Học Vật Lý trực quan với 26 thí nghiệm ảo, ngân hàng câu hỏi kèm lời giải và sổ tay công thức bám sát CT GDPT 2018." />
+  <meta property="og:description" content="Học Vật Lý trực quan với các thí nghiệm ảo, ngân hàng câu hỏi kèm lời giải và sổ tay công thức bám sát CT GDPT 2018." />
   <meta property="og:image" content="https://vatly.thanhtuan.click/icon-512.png" />
   <meta property="og:locale" content="vi_VN" />
 
   <!-- PWA & Icons -->
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="theme-color" content="#7355ee" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Vật Lý 11" />
+  <meta name="apple-mobile-web-app-title" content="Vật Lý 6–12" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <!-- Consolidated Google Fonts (Reduced from 6 families / 3 blocks -> 2 families) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-
-  <!-- Styles -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="stylesheet" href="./styles.css" />
-
-  <!-- 3D Engine (deferred to avoid blocking initial paint) -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css?v=22.2">
+  <link rel="stylesheet" href="utilities.css?v=22.2">
+  <link rel="stylesheet" href="styles.css?v=22.2">
 </head>
-<body class="light-theme relative antialiased selection:bg-sky-500/30 selection:text-sky-900">
-  <!-- Interactive Physics Background Canvas -->
-  <canvas id="waveBg" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-  <!-- Particle Burst Celebration Canvas -->
-  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
-
-  <div class="relative z-10 max-w-5xl mx-auto px-4 py-5 sm:py-7">
-    <!-- Top Bar -->
-    <header class="flex flex-col gap-3 mb-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 w-full">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-[#d9411e] text-white border-[1.5px] border-[#111827] flex items-center justify-center text-xl font-black" style="font-family:'Fraunces',serif;box-shadow:3px 3px 0 #111827;">
-            Φ
-          </div>
-          <div>
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight">Vật Lý Toàn Cấp 6–12</h1>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-500">GDPT 2018 • KẾT NỐI TRI THỨC</p>
-          </div>
-        </div>
-
-        <!-- Website Name & Domain Signature (Top-Right Highlighted Slot) -->
-        <a href="https://vatly.thanhtuan.click" target="_blank" rel="noopener noreferrer" class="web-domain-signature">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" style="box-shadow:0 0 8px rgba(16,185,129,0.7);"></span>
-          <div class="text-right leading-tight">
-            <div class="text-sm sm:text-base font-black tracking-tight" style="font-family:'Fraunces',Georgia,serif;color:#111827;">
-              <span style="color:#d9411e;">vatly</span>.thanhtuan.click
-            </div>
-            <div class="text-[10px] font-mono uppercase tracking-widest text-slate-500">
-              CỔNG HỌC VẬT LÝ TRỰC TUYẾN
-            </div>
-          </div>
-        </a>
+<body class="light-theme">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol><symbol id="i-atom" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="1" />
+  <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
+  <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
+</symbol><symbol id="i-bell" viewBox="0 0 24 24">
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</symbol><symbol id="i-book-open" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</symbol><symbol id="i-box" viewBox="0 0 24 24">
+  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+</symbol><symbol id="i-circuit-board" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M11 9h4a2 2 0 0 0 2-2V3" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="M7 21v-4a2 2 0 0 1 2-2h4" />
+  <circle cx="15" cy="15" r="2" />
+</symbol><symbol id="i-download" viewBox="0 0 24 24">
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</symbol><symbol id="i-file-text" viewBox="0 0 24 24">
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</symbol><symbol id="i-flask-conical" viewBox="0 0 24 24">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24">
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</symbol><symbol id="i-layout-grid" viewBox="0 0 24 24">
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</symbol><symbol id="i-lock-keyhole" viewBox="0 0 24 24">
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</symbol><symbol id="i-log-out" viewBox="0 0 24 24">
+  <path d="m16 17 5-5-5-5" />
+  <path d="M21 12H9" />
+  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+</symbol><symbol id="i-menu" viewBox="0 0 24 24">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24">
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</symbol><symbol id="i-orbit" viewBox="0 0 24 24">
+  <path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+  <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+  <circle cx="12" cy="12" r="3" />
+  <circle cx="19" cy="5" r="2" />
+  <circle cx="5" cy="19" r="2" />
+</symbol><symbol id="i-play" viewBox="0 0 24 24">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24">
+  <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
+  <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
+  <path d="M21.798 11A10 5 0 1 0 19 15.57" />
+</symbol><symbol id="i-search" viewBox="0 0 24 24">
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</symbol><symbol id="i-settings-2" viewBox="0 0 24 24">
+  <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</symbol><symbol id="i-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-thermometer" viewBox="0 0 24 24">
+  <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" />
+</symbol><symbol id="i-trophy" viewBox="0 0 24 24">
+  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+</symbol><symbol id="i-user-round" viewBox="0 0 24 24">
+  <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</symbol><symbol id="i-volume-2" viewBox="0 0 24 24">
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</symbol><symbol id="i-volume-off" viewBox="0 0 24 24">
+  <path d="M16 9a5 5 0 0 1 .95 2.293" />
+  <path d="M19.364 5.636a9 9 0 0 1 1.889 9.96" />
+  <path d="m2 2 20 20" />
+  <path d="m7 7-.587.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298V11" />
+  <path d="M9.828 4.172A.686.686 0 0 1 11 4.657v.686" />
+</symbol><symbol id="i-waves" viewBox="0 0 24 24">
+  <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-zap" viewBox="0 0 24 24">
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</symbol><symbol id="i-maximize" viewBox="0 0 24 24">
+  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+</symbol><symbol id="i-chevron-left" viewBox="0 0 24 24">
+  <path d="m15 18-6-6 6-6" />
+</symbol><symbol id="i-palette" viewBox="0 0 24 24">
+  <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</symbol><symbol id="i-chevron-right" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol id="i-pause" viewBox="0 0 24 24">
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</symbol><symbol id="i-chevron-down" viewBox="0 0 24 24">
+  <path d="m6 9 6 6 6-6" />
+</symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24">
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</symbol><symbol id="i-minimize" viewBox="0 0 24 24">
+  <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+</symbol><symbol id="i-settings" viewBox="0 0 24 24">
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</symbol></svg>
+<canvas aria-hidden="true" id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+<header class="mast">
+ <div class="shell bar">
+  <button class="brand" id="brand" aria-label="Vật Lý 6–12, trang chủ">
+    <svg class="logotype" viewBox="0 0 58 58" aria-hidden="true">
+     <g transform="rotate(-10 29 29)" stroke="#191833" stroke-width="2.8"><rect x="6" y="6" width="46" height="46" rx="14" fill="#191833"/><rect x="4" y="3" width="46" height="46" rx="14" fill="#ffda4a"/>
+     <g transform="rotate(15 27 26)" fill="none" stroke-width="2.2">
+     <ellipse cx="27" cy="26" rx="7" ry="18"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(60 27 26)"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(-60 27 26)"/>
+     <circle cx="27" cy="26" r="2.6" fill="#191833"/></g></g>
+    </svg>
+    <span>Vật Lý <b>6–12</b></span>
+  </button>
+  <nav id="primary" aria-label="Điều hướng chính">
+    <button class="nav-current" id="practiceNav">Luyện tập</button>
+    <button id="openExam764Btn">Đề chuẩn 764</button>
+    <button id="openLabBtn">Thí nghiệm</button>
+    <button id="openHandbookBtn">Cẩm nang</button>
+    <button id="openHomeworkBtn">Bài tập</button>
+    <button id="openWrongBookBtn">Câu hay sai <span id="wrongCountBadge" hidden>0</span></button>
+  </nav>
+  <div class="actions">
+    <button id="openSeasonalBtn" aria-label="Đổi phông nền" title="Đổi phông nền" class="iconBtn"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></button>
+    <div class="settings">
+      <button id="optionsToggle" class="iconBtn" aria-controls="settingsPanel" aria-expanded="false" title="Cài đặt" aria-label="Cài đặt"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      <div id="settingsPanel" hidden>
+        <button id="themeToggleBtn" title="Đổi giao diện"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Nền tối</button>
+        <button id="muteBtn"><svg class="ic" aria-hidden="true"><use href="#i-volume-2"/></svg> Âm thanh đang bật</button>
+        <button id="notifToggleBtn"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg> Bật thông báo</button>
+        <button id="openDownloadAppBtn" onclick="openDownloadAppModal()"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Cài ứng dụng</button>
+        <button class="hidden" id="logoutBtn"><svg class="ic" aria-hidden="true"><use href="#i-log-out"/></svg> Đăng xuất</button>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="homeNavBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          ← Chọn phần
-        </button>
-        <button id="openProfileBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/35 transition flex items-center gap-1.5">
-          <span id="navAvatar" class="w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] font-black flex items-center justify-center">U</span>
-          <span id="navUserName">Học sinh</span>
-          <span class="text-sky-300">• 📊</span>
-        </button>
-        <button id="openWrongBookBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 transition inline-flex items-center gap-1.5">
-          📕 Câu hay sai
-          <span id="wrongCountBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white">0</span>
-        </button>
-        <button id="openDownloadAppBtn" type="button" onclick="openDownloadAppModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-600 text-white border border-sky-400/50 shadow-sm transition">
-          📲 Tải App
-        </button>
-        <button id="openExam764Btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 transition">📝 Đề chuẩn 764</button>
-            <button id="openLabBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-400/35 transition">
-          🔬 Mô phỏng TN
-        </button>
-        <button id="openHandbookBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/35 transition">
-          📖 Cẩm nang & Công thức
-        </button>
-        <button id="openHomeworkBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 transition">
-          📷 Nộp bài tập
-        </button>
-        <button id="openAuthBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35 transition">
-          👤 Đăng nhập / Tạo TK
-        </button>
-        <button id="logoutBtn" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-200 text-slate-300 border border-slate-700 transition">
-          Đăng xuất
-        </button>
-        <button id="notifToggleBtn" title="Bật thông báo về máy khi giáo viên giao bài mới" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 transition">
-          🔔 Bật thông báo
-        </button>
-        <button id="themeToggleBtn" title="Đổi giao diện Sáng / Tối" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          🌙 Nền tối
-        </button>
-        <button id="muteBtn" title="Bật/Tắt âm thanh" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          🔊 Âm thanh
-        </button>
-      </div>
-    </header>
-
-    <!-- START SCREEN -->
-    <section id="startScreen" class="glass-card rounded-3xl p-5 sm:p-7 pop-in">
-      
-                  <!-- EXACT SWISS SCIENTIFIC EDITORIAL HERO + 3D APPARATUS STAGE -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-2">
-        <div class="lg:col-span-6 text-left">
-          <div class="mono-kicker">NỀN TẢNG THỰC NGHIỆM &amp; TRẮC NGHIỆM SỐ</div>
-          <h2 class="mono-hero-h1">
-            Học Vật Lý bằng <em>trực quan sống</em>, không học thuộc lòng công thức.
-          </h2>
-          <p class="mono-hero-lead">
-            Trọn bộ chương trình Vật Lý từ <strong>Lớp 6 đến Lớp 12</strong> theo chuẩn GDPT 2018:
-            kết hợp ngân hàng <strong>1.010 câu trắc nghiệm</strong> phân tầng độ khó, <strong>26 thí nghiệm ảo</strong> xếp theo đúng bài học và Gia sư AI phân tích lỗi sai bắt buộc 5 giây.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <button type="button" onclick="document.getElementById('gradeTabs')?.scrollIntoView({behavior:'smooth', block:'center'})" class="mono-btn-ink">
-              ⚡ Bắt đầu luyện tập miễn phí
-            </button>
-            <button type="button" onclick="document.getElementById('openLabBtn')?.click()" class="mono-btn-outline">
-              🔬 Mở 26 Thí nghiệm ảo ↓
-            </button>
-          </div>
-          <div class="mono-stats-bar">
-            <div class="mono-stat-cell">
-              <div class="mono-stat-num">1.010+</div>
-              <div class="mono-stat-lbl">Câu hỏi chuẩn GDPT 2018</div>
-            </div>
-            <div class="mono-stat-cell">
-              <div class="mono-stat-num">26</div>
-              <div class="mono-stat-lbl">Thí nghiệm ảo theo bài học</div>
-            </div>
-            <div class="mono-stat-cell">
-              <div class="mono-stat-num">5 giây</div>
-              <div class="mono-stat-lbl">AI phân tích sâu mỗi lỗi sai</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div id="hero3dStage" class="mono-apparatus-card">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/15 font-mono text-[11px] uppercase tracking-wider text-sky-300">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span id="hero3dChapterBadge">MÔ PHỎNG 3D • CHƯƠNG 1</span>
-              </span>
-              <span>FIG. 01 / 3D LAB</span>
-            </div>
-            <div class="relative border border-sky-300/25 bg-[#0b1422]">
-              <canvas id="hero3dCanvas" style="width:100%;height:230px;display:block;cursor:grab;touch-action:pan-y;"></canvas>
-              <span class="pointer-events-none absolute bottom-2 right-2 px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-950/80 text-amber-200 border border-amber-400/35">
-                🖱️ Kéo xoay 360°
-              </span>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button type="button" class="hero-3d-pill active" data-scene3d="spring">🌀 Con lắc 3D</button>
-              <button type="button" class="hero-3d-pill" data-scene3d="wave">🌊 Mặt sóng 3D</button>
-              <button type="button" class="hero-3d-pill" data-scene3d="dipole">⚡ Điện-Từ 3D</button>
-              <button type="button" class="hero-3d-pill" data-scene3d="gas">💨 Khí 3D</button>
-              <button type="button" class="hero-3d-pill" data-scene3d="atom">⚛️ Hạt nhân 3D</button>
-              <button type="button" class="hero-3d-pill" data-scene3d="solar">🪐 Thiên văn 3D</button>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-dashed border-white/20 flex flex-wrap items-center justify-between gap-2 font-mono text-[11.5px]">
-              <span id="hero3dTitle" class="text-white font-bold">Con lắc lò xo &amp; Cơ học 3D</span>
-              <span id="hero3dFormulaBadge" class="text-amber-300 font-bold">x = A·cos(ωt + φ)</span>
-            </div>
-            <p id="hero3dDesc" class="mt-1 text-[11px] text-slate-300 leading-relaxed">
-              Bấm chọn bất kỳ Chương hoặc Phần nào bên dưới để mô hình 3D tự chuyển theo đúng bài học.
-            </p>
-          </div>
+    </div>
+    <button id="openAuthBtn" class="btn filled"><svg class="ic" aria-hidden="true"><use href="#i-user-round"/></svg>Đăng nhập</button>
+    <button id="openProfileBtn" class="hidden"><span id="navAvatar"></span><span id="navUserName"></span></button>
+    <button class="iconBtn" id="navToggle" aria-controls="primary" aria-expanded="false" aria-label="Mở điều hướng"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="shell">
+  <button id="homeNavBtn" class="hidden compact"><svg class="ic" aria-hidden="true"><use href="#i-layout-grid"/></svg>Chọn bài khác</button>
+  <section id="startScreen">
+    <div class="hero">
+      <div class="heroCopy">
+        <div class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>GDPT 2018 <span>•</span> KẾT NỐI TRI THỨC</div>
+        <h1>Học Vật lý<br><em>thật thú vị!</em>
+          <svg class="bolt" viewBox="0 0 80 94" aria-hidden="true">
+            <path d="M33 7 8 55l26-2-9 35 47-55-27 2L61 7Z" fill="#191833" stroke="#191833" stroke-linejoin="round" stroke-width="5"/>
+            <path d="M30 3 5 51l26-2-9 35 47-55-27 2L58 3Z" fill="#ffda42" stroke="#191833" stroke-linejoin="round" stroke-width="4"/>
+            <path d="M33 11 19 37" stroke="white" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </h1>
+        <p>Khám phá <strong id="totalQuestions"></strong> câu hỏi và <strong id="totalLabs"></strong> thí nghiệm ảo từ lớp 6 đến lớp 12. Tự tay xoay mô hình 3D, quan sát và thử sức với từng bài học.</p>
+        <div class="heroActions">
+          <button class="btn filled" id="practiceNow"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Luyện tập ngay</button>
+          <button class="btn heroSecondary" id="heroLab"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>Thí nghiệm ảo</button>
         </div>
       </div>
-
-      <!-- Scientific Formula Marquee Ticker -->
-      <div class="mono-ticker" aria-hidden="true">
-        <div class="mono-ticker-track">
-          <span><b>Lớp 6:</b> P = 10·m</span>
-          <span><b>Lớp 7:</b> v = s / t • i' = i</span>
-          <span><b>Lớp 8:</b> F_A = d·V • M = F·d</span>
-          <span><b>Lớp 9:</b> 1/f = 1/d + 1/d' • I = U / R</span>
-          <span><b>Lớp 10:</b> F = m·a • p = m·v • W_đ = ½mv²</span>
-          <span><b>Lớp 11:</b> T = 2π√(m/k) • i = λD / a • I = E/(R+r)</span>
-          <span><b>Lớp 12:</b> ΔU = A + Q • pV = nRT • F = BIl·sinα • E = Δm·c²</span>
-          <span><b>Lớp 6:</b> P = 10·m</span>
-          <span><b>Lớp 7:</b> v = s / t • i' = i</span>
-          <span><b>Lớp 8:</b> F_A = d·V • M = F·d</span>
-          <span><b>Lớp 9:</b> 1/f = 1/d + 1/d' • I = U / R</span>
-          <span><b>Lớp 10:</b> F = m·a • p = m·v • W_đ = ½mv²</span>
-          <span><b>Lớp 11:</b> T = 2π√(m/k) • i = λD / a • I = E/(R+r)</span>
-          <span><b>Lớp 12:</b> ΔU = A + Q • pV = nRT • F = BIl·sinα • E = Δm·c²</span>
+      <div id="modelHome">
+       <section id="hero3dStage" aria-label="Mô hình Vật lý 3D">
+        <div class="modelView">
+          <svg class="scribbles" viewBox="0 0 620 400" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-dasharray="7 10" d="M44 266C10 224 81 200 90 241S21 278 37 201Q48 158 99 145" stroke-width="2.4"/>
+              <path d="m86 139 19 5-10 17" stroke-width="2.5"/>
+              <path fill="#ffda47" d="m509 45 14 17 22-2-12 20 9 21-23-5-16 15-2-23-20-11 21-9Z"/>
+              <path fill="#ff90b8" d="m92 290 6 14 15 2-11 11 2 15-14-8-14 6 4-15-10-12 16 1Z"/>
+              <path stroke="#8966ff" d="m169 33 14 16m2-15-18 14M543 260l16-18m-17 1 17 15" stroke-width="5.2"/>
+              <path d="M505 336c14 12 26 15 38 11 27-8 26-33 4-26-24 8 6 56 50 11" stroke-dasharray="6 8" stroke-width="2.5"/>
+              <circle cx="553" cy="156" r="7" fill="#78ddc5"/>
+              <circle cx="140" cy="365" r="6" fill="#ffde57"/>
+            </g>
+          </svg>
+          <span id="formulaDoodle" aria-hidden="true">E = mc²</span>
+          <canvas id="hero3dCanvas" tabindex="0" aria-label="Kéo hoặc dùng các phím mũi tên để xoay mô hình 3D"></canvas>
+          <div class="dragTip"><svg class="ic" aria-hidden="true"><use href="#i-rotate-3d"/></svg> Kéo để xoay</div>
         </div>
-      </div>
-
-      <!-- Login Required Gate Banner (Shown when not logged in) -->
-      <div id="loginGateBanner" class="mb-5 rounded-2xl bg-gradient-to-r from-rose-950/75 via-slate-900/90 to-indigo-950/75 border border-rose-400/35 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-rose-500/20 border border-rose-400/35 flex items-center justify-center text-lg">🔒</div>
-          <div>
-            <div class="text-sm font-extrabold text-white">Yêu cầu đăng nhập tài khoản để làm bài & nộp bài tập</div>
-            <p class="text-xs text-slate-300">Đăng nhập 1 lần (tự động ghi nhớ) để hệ thống ghi nhận điểm và báo cáo tiến độ chính xác cho giáo viên.</p>
-          </div>
+        <div class="modelControls">
+          <button id="modelPause" aria-label="Tạm dừng chuyển động"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button id="modelPrev" aria-label="Mô hình trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <label class="chooseModel"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><select aria-label="Chọn mô hình 3D" id="modelChoice">
+            <option value="atom">Nguyên tử</option><option value="solar">Hệ Mặt Trời</option>
+            <option value="spring">Con lắc lò xo</option><option value="wave">Giao thoa sóng</option>
+            <option value="dipole">Điện trường</option><option value="gas">Khí lí tưởng</option>
+          </select><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></label>
+          <button id="modelNext" aria-label="Mô hình tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <button id="showModels" title="Phóng to và xem công thức" aria-label="Phóng to mô hình 3D"><svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg></button>
         </div>
-        <button id="gateLoginBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg transition">
-          🔐 Đăng nhập / Tạo tài khoản
-        </button>
+        <div class="modelNotes"><h3 id="hero3dTitle"></h3><p id="hero3dFormulaBadge"></p><p id="hero3dDesc"></p></div>
+       </section>
       </div>
-
-      <!-- Logged-in Student Progress Banner -->
+    </div>
+    <div class="ticker" aria-label="Công thức tiêu biểu từ lớp 6 đến lớp 12">
+      <div class="formulaLoop"><div><span><b>Lớp 6</b> P = 10·m <svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><b>Lớp 7</b> v = s/t <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>Lớp 8</b> Fₐ = d·V <svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg></span><span><b>Lớp 9</b> I = U/R <svg class="ic" aria-hidden="true"><use href="#i-circuit-board"/></svg></span><span><b>Lớp 10</b> F = m·a <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span><span><b>Lớp 11</b> T = 2π√(m/k) <svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg></span><span><b>Lớp 12</b> E = Δm·c² <svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span></div><div aria-hidden="true"><span><b>Lớp 6</b> P = 10·m <svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><b>Lớp 7</b> v = s/t <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>Lớp 8</b> Fₐ = d·V <svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg></span><span><b>Lớp 9</b> I = U/R <svg class="ic" aria-hidden="true"><use href="#i-circuit-board"/></svg></span><span><b>Lớp 10</b> F = m·a <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span><span><b>Lớp 11</b> T = 2π√(m/k) <svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg></span><span><b>Lớp 12</b> E = Δm·c² <svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span></div></div>
+    </div>
+<!-- Logged-in Student Progress Banner -->
       <div id="userProgressBanner" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-sky-950/90 via-indigo-950/80 to-slate-900/90 border border-sky-400/30 p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -244,7 +312,7 @@
             </div>
           </div>
           <button id="bannerDetailBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
-            📊 Xem sổ theo dõi chi tiết
+            Xem tiến độ
           </button>
         </div>
       </div>
@@ -259,87 +327,56 @@
           </div>
         </div>
         <button id="gateEnableNotifBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white font-extrabold text-xs shadow-lg transition">
-          🔔 Bật thông báo ngay (Bắt buộc)
+          Bật thông báo
         </button>
       </div>
-
-      <div class="text-center max-w-2xl mx-auto mb-5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25 mb-3">
-          ⚡ 4 Chương Vật Lý 11 • 5 Nhà Bác Học • Thí Nghiệm Động Trực Quan
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
-          Chọn Chương & Bài Luyện Tập
-        </h2>
-        <p class="text-sm text-slate-300">
-          Mỗi câu hỏi đi kèm chân dung nhà bác học và mô phỏng thí nghiệm vật lý trực tiếp. Tạo tài khoản để tự động giữ đăng nhập và lưu lịch sử điểm số.
-        </p>
+      <div id="practice">
+      <div class="sectionHead">
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-notebook-pen"/></svg>Góc luyện tập</h2>
+        <button id="showAssignments" class="hidden" aria-expanded="false" aria-controls="assignmentDetails"><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span id="assignLabel">Bài được giao</span></button>
+        <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="findLesson" type="search" placeholder="Tìm bài học..." aria-label="Tìm bài học trong lớp"></label>
       </div>
-
-      <!-- Scientist Gallery Strip -->
-      <div id="scientistStrip" class="grid grid-cols-5 gap-2 sm:gap-3 mb-5"></div>
-
-      <!-- Teacher Assigned Homework & Tests -->
+      <div id="assignmentDetails" hidden><!-- Teacher Assigned Homework & Tests -->
       <div id="teacherAssignmentsBox" class="hidden mb-6 rounded-2xl bg-gradient-to-r from-amber-950/50 via-slate-900/90 to-indigo-950/50 border border-amber-400/30 p-4">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <h3 class="text-xs sm:text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
-            📌 Bài Tập & Bài Kiểm Tra Giáo Viên Giao
+            Bài tập và bài kiểm tra được giao
           </h3>
-          <button id="refreshAssignBtn" type="button" class="text-[11px] font-bold text-sky-300 hover:underline">↻ Làm mới</button>
+          <button id="refreshAssignBtn" type="button" class="text-[11px] font-bold text-sky-300 hover:underline">Làm mới</button>
         </div>
         <div id="teacherAssignmentsList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Player Name Input -->
-      <div class="max-w-md mx-auto mb-6">
-        <label for="playerNameInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
-          Tên người chơi (tự điền khi đăng nhập tài khoản):
-        </label>
-        <div class="flex gap-2">
-          <input id="playerNameInput" type="text" maxlength="28" placeholder="Nhập tên của bạn hoặc đăng nhập..."
-            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 text-sm font-medium focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-500/25" />
-          <button id="startBtn"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg shadow-sky-500/25 transition active:scale-95 whitespace-nowrap">
-            Bắt đầu →
-          </button>
+    </div><div id="gradeTabs" role="group" aria-label="Khối lớp"></div>
+      <div class="curriculum">
+        <aside>
+          <h3>Danh mục chương</h3>
+          <div id="chapterTabs" role="group" aria-label="Lọc chương"></div>
+        </aside>
+        <div class="lessonList">
+          <div id="chaptersContainer" aria-live="polite"></div>
+          <div id="loginGateBanner"><svg class="ic" aria-hidden="true"><use href="#i-lock-keyhole"/></svg><span><button id="gateLoginBtn">Đăng nhập</button> để làm bài, lưu điểm và theo dõi tiến độ.</span></div>
+          <div hidden><input id="playerNameInput" readonly><button id="startBtn">Làm bài</button><span id="nameError"></span><div id="partsGridMain"></div><div id="partsGridLight"></div></div>
         </div>
-        <p id="nameError" class="hidden text-xs text-rose-400 mt-1.5 font-medium">Vui lòng nhập tên hoặc đăng nhập tài khoản trước khi bắt đầu!</p>
       </div>
-
-      <!-- Chapter Filter Tabs -->
-      <!-- Grade Level Switcher (Lớp 6 - 12) -->
-      <div class="mb-4">
-        <div class="text-center text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">🎓 Chọn Khối Lớp (Chương trình GDPT 2018)</div>
-        <div id="gradeTabs" class="flex flex-wrap justify-center gap-2"></div>
-      </div>
-
-      <!-- Chapter Filter Tabs -->
-      <div id="chapterTabs" class="flex flex-wrap justify-center gap-2 mb-6"></div>
-
-      <!-- Grouped Chapters Container -->
-      <div id="chaptersContainer" class="space-y-6 mb-6"></div>
-
-      <!-- Hidden legacy containers kept for compatibility -->
-      <div id="partsGridMain" class="hidden"></div>
-      <div id="partsGridLight" class="hidden"></div>
-
-      <!-- Selected Part Leaderboard Preview -->
-      <div class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              🏆 Top 10 Bảng Xếp Hạng: <span id="lbSelectedTitle" class="text-sky-300"></span>
-            </h3>
-            <p class="text-[11px] text-slate-400" id="lbSyncStatus">Đang đồng bộ từ Google Sheets...</p>
-          </div>
-          <button id="refreshLbBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-            ↻ Làm mới
-          </button>
-        </div>
-        <div id="startLeaderboard" class="overflow-x-auto"></div>
-      </div>
+    </div>
+    <section class="leader">
+      <div class="sectionHead"><h2><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> Bảng xếp hạng</h2><button class="compact" id="refreshLbBtn"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Làm mới</button></div>
+      <h3 id="lbSelectedTitle"></h3>
+      <div id="startLeaderboard" class="overflow-x-auto"></div>
+      <p id="lbSyncStatus"></p>
     </section>
-
-    <!-- QUIZ SCREEN -->
+    <section class="gallery">
+      <h2>Các nhà vật lý</h2>
+      <div id="scientistStrip"></div>
+    </section>
+    <footer>
+      <a href="https://vatly.thanhtuan.click" rel="noopener noreferrer" target="_blank">vatly.thanhtuan.click</a>
+      <span>Vật Lý 6–12 · Kết nối tri thức</span>
+      <button id="pwa-install-fab" onclick="openDownloadAppModal()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Cài ứng dụng</button>
+    </footer>
+  </section>
+      <!-- QUIZ SCREEN -->
     <section id="quizScreen" class="hidden glass-card rounded-3xl p-5 sm:p-7 pop-in">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-800">
         <div>
@@ -410,7 +447,7 @@
             <p id="feedbackExplain" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
           </div>
           <button id="nextBtn" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition shrink-0">
-            Câu tiếp (Enter) →
+            Câu tiếp (Enter)
           </button>
         </div>
 
@@ -459,10 +496,10 @@
 
         <div class="flex flex-wrap justify-center gap-3">
           <button id="retryBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg transition">
-            🔀 Đảo câu & Chơi lại
+            Đảo câu và làm lại
           </button>
           <button id="backHomeBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-sm border border-slate-700 transition">
-            ← Chọn phần khác
+            Chọn bài khác
           </button>
         </div>
       </div>
@@ -480,7 +517,7 @@
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/80  flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl w-full max-w-md p-6 pop-in border border-sky-400/25">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-black text-white">👤 Tài Khoản Học Tập</h3>
+        <h3 class="text-lg font-black text-white">Tài khoản học tập</h3>
         <button id="closeAuthBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
       </div>
 
@@ -503,11 +540,11 @@
         </div>
         <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
           <input id="rememberMeCheckbox" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-sky-500" />
-          Ghi nhớ đăng nhập (lần sau vào web không cần đăng nhập lại)
+          Ghi nhớ đăng nhập
         </label>
         <p id="loginError" class="hidden text-xs text-rose-400 font-medium"></p>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-sm shadow-lg transition">
-          Đăng nhập ngay
+          Đăng nhập
         </button>
       </form>
 
@@ -598,7 +635,7 @@
 
       <!-- Chapter Progress Bars -->
       <div class="mb-5">
-        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-2.5">Tiến độ hoàn thành 4 Chương</h4>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-2.5">Tiến độ theo chương</h4>
         <div id="profChapterBars" class="space-y-2.5"></div>
       </div>
 
@@ -621,7 +658,7 @@
     <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6 pop-in border border-emerald-400/30">
       <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
         <div>
-          <h3 class="text-lg font-black text-white">📷 Nộp & Xem Bài Tập Chụp Ảnh</h3>
+          <h3 class="text-lg font-black text-white">Bài tập của bạn</h3>
           <p class="text-xs text-slate-400">Học sinh chụp/chọn ảnh bài làm (tối đa 5 ảnh) gửi thẳng lên Google Drive & Sheet</p>
         </div>
         <button id="closeHomeworkBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
@@ -629,8 +666,8 @@
 
       <!-- Tabs -->
       <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800 mb-4">
-        <button id="hwTabUploadBtn" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">📤 Chụp & Gửi bài làm</button>
-        <button id="hwTabListBtn" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">👨‍🏫 Xem bài đã nộp</button>
+        <button id="hwTabUploadBtn" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Nộp bài</button>
+        <button id="hwTabListBtn" class="py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Bài đã nộp</button>
       </div>
 
       <!-- TAB 1: UPLOAD FORM -->
@@ -711,15 +748,15 @@
     <div class="glass-card rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col p-5 sm:p-6 pop-in border border-amber-400/30">
       <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800 shrink-0">
         <div>
-          <h3 class="text-lg font-black text-white">📖 Cẩm Nang Kiến Thức & Công Thức Vật Lý (Lớp 6 – 12)</h3>
-          <p class="text-xs text-slate-400">Chọn khối lớp (6 – 12) để tra cứu nhanh toàn bộ công thức & mẹo làm trắc nghiệm</p>
+          <h3 class="text-lg font-black text-white">Cẩm nang và công thức</h3>
+          <p class="text-xs text-slate-400">Chọn lớp và chương để tra cứu kiến thức.</p>
         </div>
         <button id="closeHandbookBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold shrink-0">✕</button>
       </div>
 
       <!-- Search + Chapter Tabs -->
       <div class="space-y-2.5 mb-3 shrink-0">
-        <input id="hbSearchInput" type="text" placeholder="🔍 Tìm nhanh công thức, từ khóa (VD: Y-âng, Cu-lông, Ôm, tụ điện, con lắc, đồ thị)..."
+        <input id="hbSearchInput" type="text" placeholder="Tìm công thức, từ khóa..."
           class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
         <div id="hbGradeTabs" class="flex flex-wrap gap-1.5 pb-1 border-b border-slate-800/60"></div>
         <div id="hbChapterTabs" class="flex flex-wrap gap-1.5"></div>
@@ -730,9 +767,9 @@
       <section id="hbRecall" class="shrink-0 mt-3 rounded-2xl border border-indigo-400/25 bg-indigo-950/30 p-3" aria-live="polite"></section>
 
       <div class="pt-3 mt-3 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <span class="text-[11px] text-slate-400">💡 Ôn kỹ công thức trước khi bấm làm bài để đạt trên 80%!</span>
+        <span class="text-[11px] text-slate-400">Mục tiêu hoàn thành từ 80% số câu hỏi.</span>
         <button id="hbPracticeChapterBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow transition">
-          ⚡ Luyện Quiz chương này →
+          Luyện tập chương này
         </button>
       </div>
     </div>
@@ -743,8 +780,8 @@
     <div class="glass-card rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col p-5 sm:p-6 pop-in border border-violet-400/35">
       <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800 shrink-0">
         <div>
-          <h3 class="text-lg font-black text-white">🔬 Phòng Thí Nghiệm Ảo Vật Lý 6 – 12 (27 Mô Phỏng Tương Tác)</h3>
-          <p class="text-xs text-slate-400">Kéo thanh trượt để thay đổi thông số và quan sát hiện tượng + công thức thay đổi theo thời gian thực</p>
+          <h3 class="text-lg font-black text-white">Phòng thí nghiệm ảo</h3>
+          <p class="text-xs text-slate-400">Điều chỉnh thông số để quan sát hiện tượng và đối chiếu với công thức.</p>
         </div>
         <button id="closeLabBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold shrink-0">✕</button>
       </div>
@@ -779,7 +816,7 @@
     <div class="glass-card rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col p-5 sm:p-6 pop-in border border-rose-400/35">
       <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800 shrink-0">
         <div>
-          <h3 class="text-lg font-black text-white">📕 Sổ Tay Câu Hay Sai (Ôn Đúng Lỗ Hổng)</h3>
+          <h3 class="text-lg font-black text-white">Sổ tay câu hay sai</h3>
           <p class="text-xs text-slate-400">Câu sai được lưu tại đây. Trả lời đúng khi ôn sẽ hẹn lần ôn tiếp theo xa hơn để giúp bạn nhớ lâu.</p>
         </div>
         <button id="closeWrongBookBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold shrink-0">✕</button>
@@ -865,7 +902,7 @@
       <div class="flex items-center gap-2">
         <span class="text-xl">🤖</span>
         <div>
-          <h3 class="text-sm sm:text-base font-black text-rose-400">Gia Sư AI Giải Thích Lỗi Sai</h3>
+          <h3 class="text-sm sm:text-base font-black text-rose-400">Giải thích câu trả lời</h3>
           <p class="text-[11px] text-slate-400">Đọc kỹ lời giải trong 5 giây để ghi nhớ, tránh sai lại nhé!</p>
         </div>
       </div>
@@ -909,60 +946,49 @@
   </div>
 </div>
 
-<!-- Download App (APK + PWA + iOS) Floating Button & Modal -->
-<button id="pwa-install-fab" type="button" onclick="openDownloadAppModal()" style="display:none;position:fixed;right:16px;bottom:16px;z-index:9990;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 22px rgba(2,132,199,0.38);cursor:pointer;align-items:center;gap:6px;">
-  📲 Tải App
-</button>
-<div id="download-app-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.62);align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)closeDownloadAppModal()">
-  <div style="background:#ffffff;color:#0f172a;max-width:420px;width:100%;border-radius:20px;padding:22px;box-shadow:0 24px 50px rgba(15,23,42,0.3);font-family:inherit;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="/icon-192.png" alt="Vật Lý 11" style="width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 2px 8px rgba(2,132,199,0.25);" onerror="this.style.display='none'">
-        <div>
-          <div style="font-size:16px;font-weight:800;color:#0f172a;">Tải App Vật Lý 11</div>
-          <div style="font-size:12px;color:#64748b;">Chạy toàn màn hình • Nhận thông báo bài tập</div>
-        </div>
-      </div>
-      <button type="button" onclick="closeDownloadAppModal()" style="background:#f1f5f9;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;color:#475569;font-weight:700;">✕</button>
-    </div>
-
-    <!-- Android APK Section -->
-    <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;padding:14px;margin-bottom:12px;">
-      <div style="font-size:13px;font-weight:800;color:#0369a1;margin-bottom:8px;">🤖 Dành cho điện thoại Android</div>
-      <a href="/VatLy11.apk" download="VatLy11.apk" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:10px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 4px 12px rgba(2,132,199,0.28);">
-        ⬇️ Tải file cài đặt (.APK)
-      </a>
-      <button id="pwa-quick-install-btn" type="button" onclick="triggerNativePwaInstall()" style="display:none;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;background:#ffffff;color:#0284c7;border:1.5px solid #38bdf8;font-weight:700;font-size:13px;cursor:pointer;">
-        ⚡ Cài nhanh trực tiếp (không cần tải APK)
-      </button>
-      <p style="font-size:12px;line-height:1.45;color:#475569;margin:8px 0 0;">
-        Tải xong bấm mở <b>VatLy11.apk</b> → chọn <b>Cài đặt</b> (nếu máy hỏi, bật <i>Cho phép cài đặt từ nguồn này</i>).
-      </p>
-    </div>
-
-    <!-- iOS Section -->
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px;">
-      <div style="font-size:13px;font-weight:800;color:#334155;margin-bottom:6px;">🍎 Dành cho iPhone / iPad (Safari)</div>
-      <ol style="font-size:12.5px;line-height:1.55;color:#475569;margin:0;padding-left:18px;">
-        <li>Bấm nút <b>Chia sẻ</b> (ô vuông mũi tên lên ⬆️) ở thanh dưới Safari.</li>
-        <li>Kéo xuống chọn <b>Thêm vào MH chính (Add to Home Screen)</b>.</li>
-        <li>Bấm <b>Thêm</b> để tạo biểu tượng App toàn màn hình.</li>
-      </ol>
-    </div>
-
-    <button type="button" onclick="closeDownloadAppModal()" style="width:100%;padding:10px;border:none;border-radius:10px;background:#e2e8f0;color:#334155;font-weight:700;font-size:13px;cursor:pointer;">Đóng</button>
+<dialog id="zoomModel" aria-label="Quan sát mô hình 3D"><div class="modelTop"><h2 id="hero3dChapterBadge"></h2><button class="iconBtn" aria-label="Đóng" id="closeStage"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div></dialog>
+<div id="download-app-modal" style="display:none" class="fixed inset-0 z-[9999] items-center justify-center p-4" onclick="if(event.target===this)closeDownloadAppModal()">
+  <div class="glass-card w-full max-w-md p-6">
+    <div class="sectionHead"><h3 class="text-lg">Cài Vật Lý 6–12</h3><button aria-label="Đóng" class="iconBtn" onclick="closeDownloadAppModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <button id="pwa-quick-install-btn" class="btn filled w-full" style="display:none" onclick="triggerNativePwaInstall()">Cài ứng dụng trên thiết bị</button>
+    <h4>Android và máy tính</h4>
+    <p>Mở trình đơn của Chrome, chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</p>
+    <a id="apk" class="compact" href="./VatLy11.apk" download="VatLy11.apk" hidden><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Tải bản Android (.apk)</a>
+    <h4>iPhone và iPad</h4>
+    <p>Trong Safari, chạm vào “Chia sẻ”, chọn “Thêm vào MH chính” rồi chạm vào “Thêm”.</p>
   </div>
 </div>
-
   <!-- Modular Application Scripts (ordered by dependency) -->
-  <script defer src="./config.js"></script>
-  <script defer src="./data-grade11.js"></script>
-  <script defer src="./data-extra-6-12.js"></script>
-  <script defer src="./data-handbook.js"></script>
-  <script defer src="./app.js"></script>
-  <script defer src="./experiments.js"></script>
-  <script defer src="./exam-764.js"></script>
-  <script defer src="./seasonal-fx.js"></script>
-  <script defer src="./stage-3d.js"></script>
+  <script defer src="./config.js?v=22.2"></script>
+  <script defer src="./data-grade11.js?v=22.2"></script>
+  <script defer src="./data-extra-6-12.js?v=22.2"></script>
+  <script defer src="./data-handbook.js?v=22.2"></script>
+  <script defer src="./app.js?v=22.2"></script>
+  <script defer src="./experiments.js?v=22.2"></script>
+  <script defer src="./exam-764.js?v=22.2"></script>
+  <script defer src="./seasonal-fx.js?v=22.2"></script>
+  <script defer src="./interface.js?v=22.2"></script>
+  <script defer src="./stage-3d.js?v=22.2"></script>
+  <aside id="loadIssue" role="alert" hidden>Chưa tải đủ dữ liệu học tập. Hãy kiểm tra kết nối và thử lại.
+    <button class="btn filled" onclick="location.reload()">Tải lại</button>
+  </aside>
+  <script>
+    // Recover once if a tab was opened during a service worker update.
+    document.addEventListener('DOMContentLoaded', () => {
+      const ready = document.getElementById('totalQuestions').textContent.trim()
+        && document.getElementById('gradeTabs').childElementCount
+        && typeof window.setHero3dScene === 'function';
+      const key = 'vatly-reload-22';
+      try {
+        if (ready) { sessionStorage.removeItem(key); return; }
+        if (navigator.onLine && !sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key,'1');
+          setTimeout(() => location.reload(), 750);
+          return;
+        }
+      } catch (_) {}
+      if (!ready) document.getElementById('loadIssue').hidden = false;
+    });
+  </script>
 </body>
 </html>

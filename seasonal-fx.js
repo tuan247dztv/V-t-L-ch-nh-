@@ -530,7 +530,7 @@
       let lastSpawn = 0;
       const onPointerMove = (cx, cy) => {
         const theme = THEMES[activeThemeId];
-        if (!theme || !theme.particles) return;
+        if (!theme || !theme.particles || !canPlay()) return;
         const now = performance.now();
         if (now - lastSpawn < 18) return;
         lastSpawn = now;
@@ -543,7 +543,7 @@
       }, { passive: true });
       window.addEventListener('click', (e) => {
         const theme = THEMES[activeThemeId];
-        if (!theme || !theme.particles) return;
+        if (!theme || !theme.particles || !canPlay()) return;
         for (let i = 0; i < 8; i++) spawnTrail(e.clientX, e.clientY, theme.mode, true);
       }, { passive: true });
     }
@@ -551,7 +551,7 @@
 
   function resizeCanvas() {
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = Math.floor(w * dpr);
@@ -560,7 +560,7 @@
   }
 
   function initFlakes(mode) {
-    const count = Math.min(w < 640 ? 42 : 80, 88);
+    const count = w < 640 ? 15 : 36;
     flakes = [];
     for (let i = 0; i < count; i++) flakes.push(makeFlake(mode, true));
   }
@@ -704,7 +704,24 @@
     ctx.restore();
   }
 
-  function tick() {
+  const gentle=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lastTick=0;
+  function canPlay(){
+    return !gentle.matches && !document.hidden && !document.body.classList.contains('modalOpen')
+      && !document.getElementById('startScreen').classList.contains('hidden')
+      && !document.getElementById('zoomModel').open;
+  }
+  function syncFX(){if(canPlay() && THEMES[activeThemeId].particles)startLoop();else stopLoop()}
+  document.addEventListener('visibilitychange',syncFX);
+  gentle.addEventListener('change',syncFX);
+  const syncObserver=new MutationObserver(syncFX);
+  for(const elem of [document.body,document.getElementById('startScreen'),document.getElementById('zoomModel')]){
+    syncObserver.observe(elem,{attributes:true,attributeFilter:['class','open']});
+  }
+  function tick(now) {
+    if(!canPlay()){stopLoop();return;}
+    if(now-lastTick<32){rafId=requestAnimationFrame(tick);return}
+    lastTick=now;
     const theme = THEMES[activeThemeId];
     if (!theme || !theme.particles || !ctx) { stopLoop(); return; }
     ctx.clearRect(0, 0, w, h);
@@ -882,15 +899,14 @@
 
     const triggerBtn = document.getElementById('openSeasonalBtn');
     if (triggerBtn) {
-      triggerBtn.innerHTML = choiceId === 'auto'
-        ? `${t.icon} Chủ đề: ${t.label} (Tự động)`
-        : `${t.icon} Chủ đề: ${t.label}`;
+      triggerBtn.title='Đổi phông nền · '+t.label+(choiceId==='auto'?' (Tự động)':'');
+      triggerBtn.setAttribute('aria-label',triggerBtn.title);
     }
 
     if (!silent && typeof window.showToast === 'function') {
       const msg = choiceId === 'auto'
-        ? `Chế độ Tự động theo ngày → Đang dùng: ${t.icon} ${t.label} (${t.dateRange})`
-        : `Đã chuyển sang phông nền: ${t.icon} ${t.label}`;
+        ? `Tự động theo ngày · ${t.icon} ${t.label} (${t.dateRange})`
+        : `Phông nền mới · ${t.icon} ${t.label}`;
       window.showToast(msg, 'success', 2600);
     }
   }
@@ -905,8 +921,8 @@
         <div class="glass-card rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col p-5 pop-in border border-sky-400/35">
           <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800 shrink-0">
             <div>
-              <h3 class="text-base font-black text-white">🎨 Đổi Phông Nền &amp; Lịch Tự Động</h3>
-              <p class="text-xs text-slate-400">Mặc định tự chuyển theo mốc thời gian &amp; lễ hội trong năm</p>
+              <h3 class="text-base font-black text-white">Phông nền theo mùa</h3>
+              <p class="text-xs text-slate-400">Chọn một phông yêu thích hoặc để hệ thống tự đổi theo ngày.</p>
             </div>
             <button type="button" id="closeSeasonalBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
           </div>
@@ -950,27 +966,12 @@
     modal.classList.remove('hidden');
   }
 
-  function injectToolbarButton() {
-    if (document.getElementById('openSeasonalBtn')) return;
-    const anchor = document.getElementById('openExam764Btn') || document.getElementById('openLabBtn');
-    const btn = document.createElement('button');
-    btn.id = 'openSeasonalBtn';
-    btn.type = 'button';
-    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 border border-pink-400/35 transition';
-    const cur = THEMES[activeThemeId];
-    btn.innerHTML = selectedChoiceId === 'auto'
-      ? `${cur.icon} Chủ đề: ${cur.label} (Tự động)`
-      : `${cur.icon} Chủ đề: ${cur.label}`;
-    btn.addEventListener('click', openSeasonalPicker);
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
-  }
-
   window.applySeasonalTheme = applySeasonalTheme;
   window.openSeasonalPicker = openSeasonalPicker;
   window.resolveSeasonalAutoTheme = resolveAutoTheme;
 
   document.addEventListener('DOMContentLoaded', () => {
-    injectToolbarButton();
+    document.getElementById('openSeasonalBtn').addEventListener('click',openSeasonalPicker);
     applySeasonalTheme(selectedChoiceId, true);
   });
 })();

@@ -204,7 +204,7 @@
           btn.className = isActive
             ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#164e87] text-white shadow transition'
             : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-violet-400/50 transition';
-          btn.textContent = exp.label;
+          btn.textContent = exp.label.replace(/^[^\p{L}\d]+/u,'');
           btn.addEventListener('click', () => {
             activeVlabId = exp.id;
             renderVlabTabs();
@@ -230,7 +230,7 @@
             btn.className = isActive
               ? 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#164e87] text-white shadow transition'
               : 'px-3 py-1 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50 transition';
-            btn.textContent = item.lbl;
+            btn.textContent = item.lbl.replace(/^[^\p{L}]+/u,'');
             btn.addEventListener('click', () => {
               activeVlabId = item.id;
               renderVlabTabs();
