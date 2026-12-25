@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "click.thanhtuan.vatly.twa",
+        "sha256_cert_fingerprints": ["69:E3:68:07:EF:21:17:DF:07:04:AB:C6:CD:0D:DC:42:2E:AB:4D:AB:70:2E:74:30:69:AF:0D:A0:4F:3C:44:9B"]
+      }
+    }]

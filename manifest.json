@@ -1,0 +1,26 @@
+{
+  "name": "Vật Lý 11 & 6–12 - Ôn Tập & Thí Nghiệm Ảo",
+  "short_name": "Vật Lý 11",
+  "description": "Nền tảng học tập Vật Lý 11 & 6–12 bám sát CT GDPT 2018: ngân hàng câu hỏi kèm lời giải, 26 thí nghiệm ảo tương tác và sổ tay công thức.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060b19",
+  "theme_color": "#0ea5e9",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
