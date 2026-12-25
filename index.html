@@ -29,9 +29,9 @@
   <link rel="icon" href="./logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/nunito-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=22.2">
-  <link rel="stylesheet" href="utilities.css?v=22.2">
-  <link rel="stylesheet" href="styles.css?v=22.2">
+  <link rel="stylesheet" href="fonts.css?v=23.1">
+  <link rel="stylesheet" href="utilities.css?v=23.1">
+  <link rel="stylesheet" href="styles.css?v=23.1">
 </head>
 <body class="light-theme">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-activity" viewBox="0 0 24 24">
@@ -511,7 +511,7 @@
         <div id="resultLeaderboard" class="overflow-x-auto"></div>
       </div>
     </section>
-  </div>
+  </main>
 
   <!-- AUTH MODAL (ĐĂNG NHẬP / TẠO TÀI KHOẢN) -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/80  flex items-center justify-center p-4">
@@ -776,36 +776,43 @@
   </div>
 
   <!-- INTERACTIVE VIRTUAL PHYSICS LAB MODAL -->
-  <div id="virtualLabModal" class="hidden fixed inset-0 z-50 bg-slate-950/90  flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col p-5 sm:p-6 pop-in border border-violet-400/35">
-      <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800 shrink-0">
-        <div>
-          <h3 class="text-lg font-black text-white">Phòng thí nghiệm ảo</h3>
-          <p class="text-xs text-slate-400">Điều chỉnh thông số để quan sát hiện tượng và đối chiếu với công thức.</p>
+  <div id="virtualLabModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-labelledby="labName">
+    <div class="glass-card labWindow">
+      <div class="labHeader">
+        <h3 id="labName"><span><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span>Phòng thí nghiệm ảo</h3>
+        <div id="vlabGradeTabs" aria-label="Chọn lớp" role="group"></div>
+        <div class="labTools">
+          <button id="labExpand" title="Mở rộng" aria-label="Mở rộng" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg></button>
+          <button id="closeLabBtn" title="Đóng" aria-label="Đóng"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
-        <button id="closeLabBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold shrink-0">✕</button>
       </div>
-
-      <!-- 5 Lab Experiment Tabs -->
-      <div id="vlabGradeTabs" class="flex flex-wrap gap-1.5 mb-2.5 pb-2.5 border-b border-slate-800/70 shrink-0"></div>
-      <div id="vlabTabs" class="flex flex-wrap gap-1.5 mb-4 shrink-0"></div>
-
-      <!-- Lab Stage + Controls -->
-      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-4 pr-1">
-        <div class="lg:col-span-7 flex flex-col gap-3">
-          <div class="rounded-2xl bg-slate-950 border border-slate-800 p-3 relative">
-            <canvas id="vlabCanvas" width="520" height="270" class="w-full h-auto block rounded-xl"></canvas>
+      <div class="labBody">
+        <aside class="labLibrary">
+          <h4>Thí nghiệm <span id="labCount"></span></h4>
+          <div id="vlabTabs" role="group" aria-label="Danh sách thí nghiệm"></div>
+        </aside>
+        <div class="labDesk">
+          <div class="labTopic">
+            <select id="labPicker" aria-label="Chọn thí nghiệm"></select>
+            <h4 id="vlabTitle"></h4>
+            <button id="labPrev" aria-label="Thí nghiệm trước" title="Thí nghiệm trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button id="labNext" aria-label="Thí nghiệm tiếp theo" title="Thí nghiệm tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
           </div>
-          <div id="vlabReadouts" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-        </div>
-        <div class="lg:col-span-5 flex flex-col justify-between gap-3 rounded-2xl bg-slate-900/85 border border-slate-800 p-4">
-          <div>
-            <h4 id="vlabTitle" class="text-sm font-extrabold text-white mb-1"></h4>
-            <p id="vlabDesc" class="text-xs text-slate-400 mb-4 leading-relaxed"></p>
-            <div id="vlabControls" class="space-y-3.5"></div>
+          <div class="labContent">
+            <div class="labStage">
+              <div class="labScreen">
+                <canvas id="vlabCanvas" width="1040" height="540" aria-labelledby="vlabTitle" aria-describedby="vlabDesc" role="img"></canvas>
+              </div>
+              <div id="vlabReadouts"></div>
+            </div>
+            <section class="labConsole">
+              <h4><svg class="ic" aria-hidden="true"><use href="#i-settings-2"/></svg> Điều chỉnh</h4>
+              <p id="vlabDesc"></p>
+              <div id="vlabControls"></div>
+              <div id="vlabFormulaBox"></div>
+              <div id="vlabGuideBox" class="hidden"></div>
+            </section>
           </div>
-          <div id="vlabFormulaBox" class="rounded-xl bg-slate-950/90 border border-amber-400/25 p-3 text-center"></div>
-          <div id="vlabGuideBox" class="hidden rounded-xl bg-sky-950/45 border border-sky-400/30 p-3"></div>
         </div>
       </div>
     </div>
@@ -959,16 +966,16 @@
   </div>
 </div>
   <!-- Modular Application Scripts (ordered by dependency) -->
-  <script defer src="./config.js?v=22.2"></script>
-  <script defer src="./data-grade11.js?v=22.2"></script>
-  <script defer src="./data-extra-6-12.js?v=22.2"></script>
-  <script defer src="./data-handbook.js?v=22.2"></script>
-  <script defer src="./app.js?v=22.2"></script>
-  <script defer src="./experiments.js?v=22.2"></script>
-  <script defer src="./exam-764.js?v=22.2"></script>
-  <script defer src="./seasonal-fx.js?v=22.2"></script>
-  <script defer src="./interface.js?v=22.2"></script>
-  <script defer src="./stage-3d.js?v=22.2"></script>
+  <script defer src="./config.js?v=23.1"></script>
+  <script defer src="./data-grade11.js?v=23.1"></script>
+  <script defer src="./data-extra-6-12.js?v=23.1"></script>
+  <script defer src="./data-handbook.js?v=23.1"></script>
+  <script defer src="./app.js?v=23.1"></script>
+  <script defer src="./experiments.js?v=23.1"></script>
+  <script defer src="./exam-764.js?v=23.1"></script>
+  <script defer src="./seasonal-fx.js?v=23.1"></script>
+  <script defer src="./interface.js?v=23.1"></script>
+  <script defer src="./stage-3d.js?v=23.1"></script>
   <aside id="loadIssue" role="alert" hidden>Chưa tải đủ dữ liệu học tập. Hãy kiểm tra kết nối và thử lại.
     <button class="btn filled" onclick="location.reload()">Tải lại</button>
   </aside>
@@ -978,7 +985,7 @@
       const ready = document.getElementById('totalQuestions').textContent.trim()
         && document.getElementById('gradeTabs').childElementCount
         && typeof window.setHero3dScene === 'function';
-      const key = 'vatly-reload-22';
+      const key = 'vatly-reload-23';
       try {
         if (ready) { sessionStorage.removeItem(key); return; }
         if (navigator.onLine && !sessionStorage.getItem(key)) {

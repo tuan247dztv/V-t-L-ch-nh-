@@ -1,16 +1,16 @@
-const CACHE_VERSION = 'v22.2';
+const CACHE_VERSION = 'v23.1';
 const CACHE_NAME = `vatly-11-6-12-pwa-${CACHE_VERSION}`;
 
 const APP_SHELL = [
   "./",
-  "./app.js?v=22.2",
+  "./app.js?v=23.1",
   "./apple-touch-icon.png",
-  "./config.js?v=22.2",
-  "./data-extra-6-12.js?v=22.2",
-  "./data-grade11.js?v=22.2",
-  "./data-handbook.js?v=22.2",
-  "./exam-764.js?v=22.2",
-  "./experiments.js?v=22.2",
+  "./config.js?v=23.1",
+  "./data-extra-6-12.js?v=23.1",
+  "./data-grade11.js?v=23.1",
+  "./data-handbook.js?v=23.1",
+  "./exam-764.js?v=23.1",
+  "./experiments.js?v=23.1",
   "./fonts/be-vietnam-pro-latin-400-normal.woff2",
   "./fonts/be-vietnam-pro-latin-500-normal.woff2",
   "./fonts/be-vietnam-pro-latin-600-normal.woff2",
@@ -34,17 +34,17 @@ const APP_SHELL = [
   "./fonts/nunito-latin-ext-wght-normal.woff2",
   "./fonts/nunito-latin-wght-normal.woff2",
   "./fonts/nunito-vietnamese-wght-normal.woff2",
-  "./fonts.css?v=22.2",
+  "./fonts.css?v=23.1",
   "./icon-192.png",
   "./icon-512.png",
   "./index.html",
-  "./interface.js?v=22.2",
+  "./interface.js?v=23.1",
   "./logo.svg",
   "./manifest.json",
-  "./seasonal-fx.js?v=22.2",
-  "./stage-3d.js?v=22.2",
-  "./styles.css?v=22.2",
-  "./utilities.css?v=22.2"
+  "./seasonal-fx.js?v=23.1",
+  "./stage-3d.js?v=23.1",
+  "./styles.css?v=23.1",
+  "./utilities.css?v=23.1"
 ];
 
 const paths=new Set(APP_SHELL.map(path=>new URL(path,self.registration.scope).pathname));

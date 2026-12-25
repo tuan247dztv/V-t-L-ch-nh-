@@ -712,3 +712,143 @@ main.shell{position:relative;z-index:4}
   .part-card{transition:transform .17s ease-out}
   .part-card:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(8px)}
 }
+
+/* Virtual lab. Keep the heading outside all scroll regions. */
+body.modalOpen{overflow:hidden}
+#virtualLabModal{padding:clamp(10px,2.4vh,28px);background:rgb(10 11 35 / 66%)}
+#virtualLabModal>.labWindow{
+  --pad:clamp(16px,1.65vw,27px);
+  display:flex;flex-direction:column;overflow:hidden;
+  width:min(1380px,100%);height:min(790px,100%);max-height:100%;padding:0;
+  border:2px solid var(--rule);border-radius:23px;box-shadow:none;line-height:1.45
+}
+#virtualLabModal.labWide{padding:0}
+#virtualLabModal.labWide .labWindow{width:100%;height:100%;border:0;border-radius:0}
+.labWindow :is(button,select,input):focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.labHeader,.labHeader h3,.labTools,.labTopic,.labConsole h4,.labLibrary h4,#vlabGradeTabs{display:flex;align-items:center}
+.labHeader{padding:15px var(--pad);gap:20px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.labHeader h3#labName{gap:12px;font-size:clamp(1.2rem,1.7vw,1.55rem);letter-spacing:-.035em;line-height:1.15}
+#labName span{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#ffdc59;border:2px solid var(--stroke);color:var(--stroke);transform:rotate(-7deg)}
+#labName .ic{width:23px;height:23px;stroke-width:2.2}
+#vlabGradeTabs{position:relative;gap:3px;flex-wrap:nowrap;padding:3px;background:var(--soft);border-radius:12px;overflow-x:auto;scrollbar-width:none}
+#vlabGradeTabs button{min-width:0;padding:7px clamp(8px,.9vw,16px);white-space:nowrap;font-weight:650;font-size:.87rem;color:var(--muted)}
+#vlabGradeTabs button:hover{color:var(--blue)}
+#vlabGradeTabs button[aria-pressed=true],#vlabTabs button[aria-pressed=true]{background:var(--cta);color:#fff}
+.labTools{gap:8px}
+#virtualLabModal :is(.labTools,.labTopic) button{display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid var(--line);border-radius:11px;color:var(--body)}
+#virtualLabModal :is(.labTools,.labTopic) button:hover{color:var(--blue);border-color:var(--blue)}
+#virtualLabModal #closeLabBtn{background:var(--soft);color:var(--ink)}
+#virtualLabModal #closeLabBtn:hover{background:#ffdae3;color:#81162e;border-color:#ed92a4}
+.labBody,.labDesk,.labContent,.labStage,.labScreen,.labConsole,.labLibrary{min-height:0;min-width:0}
+.labBody{flex:1;display:grid;grid-template-columns:clamp(213px,18.5vw,260px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.labLibrary{display:flex;flex-direction:column;border-right:1px solid var(--line);background:color-mix(in srgb,var(--soft) 68%,var(--surface));padding:19px 0 0}
+.labLibrary h4{gap:9px;font:900 1.16rem var(--round);padding:0 20px 10px}
+.labLibrary h4 span{color:var(--blue);background:var(--active);font:700 .8rem var(--mono);padding:2px 7px;border-radius:7px}
+#vlabTabs,.labConsole,.labContent,.labDesk{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#vlabTabs{position:relative;overflow-y:auto;max-height:none;padding:2px 11px 16px}
+#vlabTabs p{margin:17px 9px 5px;font-size:.75rem;color:var(--muted);font-weight:650}
+#vlabTabs p:first-child{margin-top:6px}
+#vlabTabs button{width:100%;min-height:41px;display:flex;align-items:center;text-align:left;gap:10px;padding:9px 10px;font-size:.865rem;font-weight:600;color:var(--body);margin-bottom:3px}
+#vlabTabs button:hover{background:var(--active)}
+#vlabTabs button span{font:600 .74rem var(--mono);opacity:.8}
+.labDesk{padding:0 var(--pad) var(--pad);display:flex;flex-direction:column}
+.labTopic{gap:8px;padding:17px 0}
+#vlabTitle{font:900 clamp(1.19rem,1.65vw,1.55rem)/1.25 var(--round);margin-right:auto}
+#labPicker{display:none}
+.labContent{flex:1;display:grid;grid-template-columns:minmax(0,1.87fr) minmax(285px,1fr);grid-template-rows:minmax(0,1fr);gap:var(--pad)}
+.labStage{display:flex;flex-direction:column;gap:12px}
+.labScreen{display:grid;flex:1;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);border-radius:18px;overflow:hidden;background-color:#0e1830;background-image:linear-gradient(#a0bbff0c 1px,transparent 1px),linear-gradient(90deg,#a0bbff0c 1px,transparent 1px);background-size:26px 26px;background-position:center}
+#virtualLabModal .labScreen #vlabCanvas{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+#vlabReadouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:0;background:var(--soft);border-radius:14px;padding:16px 0}
+#vlabReadouts:empty{display:none}
+#vlabReadouts>div{padding:1px 9px;text-align:center;overflow-wrap:anywhere}
+#vlabReadouts>div+div{border-left:1px solid var(--line)}
+#vlabReadouts small{font-size:.765rem;color:var(--muted);display:block;margin-bottom:6px}
+#vlabReadouts strong{display:block;font-size:.92rem;font-weight:700;line-height:1.4;color:var(--ink)}
+#vlabReadouts>div:first-child strong{color:var(--blue)}
+.labConsole{overflow-y:auto;padding:3px 4px 10px 1px}
+.labConsole h4{font:900 1.15rem var(--round);gap:8px}
+.labConsole h4 .ic{color:var(--blue)}
+#vlabDesc{color:var(--muted);font-size:.885rem;line-height:1.58;margin:7px 0 19px}
+#vlabControls>*+*{margin-top:15px}
+#vlabControls label,#vlabControls .text-xs{font-size:.87rem}
+#vlabControls input[type=range]{width:100%;accent-color:var(--cta);height:22px;cursor:pointer}
+#vlabControls select{width:100%;min-height:44px;padding-left:11px;font-size:.91rem}
+#vlabControls .forceGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vlabControls .forceGrid button{position:relative;display:flex;align-items:center;padding:9px;gap:6px;font-weight:600;color:var(--muted);font-size:clamp(.76rem,.94vw,.88rem);border:1px solid var(--line);min-height:44px}
+.forceGrid button span{width:10px;height:10px;border:1.6px solid var(--muted);border-radius:50%;flex:none}
+.forceGrid button[aria-pressed=true] span{background:var(--force);border-color:#15153530}
+#vlabControls .forceGrid button[aria-pressed=true]{background:color-mix(in srgb,var(--force) 15%,var(--surface));color:var(--ink);border-color:color-mix(in srgb,var(--force) 61%,var(--line))}
+#vlabControls .forceGrid button:hover{border-color:var(--blue)}
+.forceGrid em{font:bold italic 1rem Georgia,serif;margin-left:auto}
+#vlabFormulaBox,#vlabGuideBox{padding:14px;margin-top:18px;border-radius:13px;line-height:1.6;overflow-wrap:anywhere}
+#vlabFormulaBox{background:var(--soft);text-align:center;color:var(--blue)}
+#vlabFormulaBox:empty{display:none}
+.vectorLaw{font:1.4rem Georgia,serif;padding-top:4px}
+.vectorLaw i{position:relative;display:inline-block}
+.vectorLaw i:before{content:'→';font:14px sans-serif;position:absolute;left:0;top:-10px}
+#vlabGuideBox li{font-size:.84rem}
+#vlabGuideBox ul{padding-left:17px;list-style:disc}
+#vlabGuideBox li+li{margin-top:8px}
+#vlabGuideBox>div{font-size:.9rem;font-weight:700;margin-bottom:7px;color:var(--blue)}
+@media(max-width:1120px){
+ .labHeader{gap:10px}.labHeader h3#labName{font-size:1.1rem;gap:8px}
+ #vlabGradeTabs button{font-size:.8rem;padding-inline:8px}
+ #vlabReadouts{grid-template-columns:1fr 1fr;row-gap:14px;padding:10px 0}#vlabReadouts>div:nth-child(3){border:none}
+}
+@media(max-width:999px),(max-height:545px){
+ .labBody{grid-template-columns:minmax(0,1fr)}
+ .labLibrary{display:none}
+ #labPicker{display:block;min-width:0;flex:1;font-size:.93rem;font-weight:650;min-height:40px;padding-left:10px}
+ .labTopic{flex-wrap:wrap;padding:11px 0}
+ #vlabTitle{width:100%;order:3;font-size:1.12rem}
+ .labHeader{flex-wrap:wrap;padding:10px 16px}
+ #vlabGradeTabs{order:3;width:100%}#vlabGradeTabs button{flex:1}
+ .labTools{margin-left:auto}
+ #labName span{width:32px;height:32px;border-radius:10px}
+}
+@media(max-width:740px),(max-height:545px){
+ #virtualLabModal{padding:0}
+ #virtualLabModal>.labWindow{height:100%;width:100%;border:0;border-radius:0;--pad:14px}
+ .labDesk{overflow-y:auto}
+ .labContent{display:flex;flex-direction:column;flex:none}
+ .labScreen{flex:none;aspect-ratio:52/27;border-radius:14px;width:100%}
+ .labConsole{overflow:visible;padding:3px 0 22px}
+ #virtualLabModal #labExpand{display:none}
+ #vlabReadouts{row-gap:10px}
+ #vlabReadouts small{margin-bottom:2px}
+ #vlabControls .forceGrid button{font-size:.88rem}
+ .labHeader{padding:9px 12px;gap:8px}
+ .labTopic{padding:12px 0;gap:7px}
+ #vlabGradeTabs button{min-height:32px}
+ #vlabGradeTabs{background:transparent;padding:0}
+ #vlabTitle{font-size:1.1rem}
+}
+@media(max-height:545px) and (min-width:741px){
+ .labContent{display:grid;grid-template-rows:auto}
+ .labHeader{flex-wrap:nowrap}
+ #vlabGradeTabs{order:0;width:auto}
+ .labTools{order:3}
+}
+@media(max-width:355px){
+ .labHeader h3#labName{font-size:1rem}
+ .labHeader #labName span{display:none}
+}
+
+html:has(body.modalOpen){overflow:hidden}
+#virtualLabModal .labScreen{background-color:#0e1830;background-image:linear-gradient(#a0bbff0b 1px,transparent 1px),linear-gradient(90deg,#a0bbff0b 1px,transparent 1px);background-size:26px 26px;background-position:center}
+#vlabTabs button[aria-pressed=true]:hover{background:var(--cta);color:white}
+#vlabGradeTabs button[aria-pressed=false]:hover{background:var(--active);color:var(--blue)}
+#vlabGradeTabs button,#vlabTabs button{transition:none}
+#vlabGradeTabs button{flex-shrink:0}
+@media(max-width:580px){
+ #vlabGradeTabs button{padding-inline:6px;min-width:max-content;flex:1 0 auto}
+ #vlabGradeTabs button span{display:none}
+ #vlabGradeTabs button[aria-pressed=true] span{display:inline}
+ #vlabReadouts small{font-size:.75rem}
+ #vlabReadouts strong{font-size:.85rem}
+ #vlabReadouts{padding-block:9px}
+ #vlabDesc{margin:5px 0 12px}
+ .labStage{gap:9px}
+ #vlabControls .forceGrid button{min-height:42px}
+}

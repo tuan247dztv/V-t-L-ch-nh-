@@ -6,7 +6,7 @@
       { id: 'optics', label: '🔭 Quang hình', title: 'Quang hình tương tác (Thấu kính, Gương phẳng, Khúc xạ)', desc: 'Chọn Thấu kính hội tụ, phân kì, Gương phẳng hoặc Khúc xạ ánh sáng để kéo vị trí vật, tiêu cự và góc tới.' },
       { id: 'vector_circle', label: '🎯 Vectơ quay', title: 'Vòng tròn lượng giác & Vectơ quay dao động điều hòa', desc: 'Kéo biên độ A và pha φ để thấy vectơ quay và hình chiếu li độ x = A·cos(φ) xuống trục Ox.' },
       { id: 'ch3_coulomb', label: '🧲 Đường sức điện-từ', title: 'Mô phỏng Đường sức điện trường & Từ trường', desc: 'Chọn cấu hình điện tích đơn, trái dấu, cùng dấu, 2 bản phẳng hoặc nam châm thẳng và thay đổi số đường sức.' },
-      { id: 'free_body', label: '📦 Sơ đồ lực', title: 'Sơ đồ phân tích lực tác dụng lên vật', desc: 'Chọn tình huống vật trên mặt phẳng ngang, nghiêng hoặc treo dây và bật/tắt các vectơ lực P, N, Fms, T, F.' },
+      { id: 'free_body', label: '📦 Sơ đồ lực', title: 'Sơ đồ lực tác dụng lên vật', desc: 'Chọn cách đặt vật, sau đó bật hoặc tắt từng lực để xem hướng của vectơ tương ứng.' },
       { id: 'ch1_spring', label: '🌀 Con lắc lò xo', title: 'Mô phỏng Con lắc lò xo & Đồ thị x − t', desc: 'Thay đổi A, k, m để xem chu kì, vận tốc cực đại và cơ năng thay đổi theo thời gian thực.' },
       { id: 'ch2_wave', label: '🌊 Sóng trên dây', title: 'Sóng truyền trên dây (Đồ thị u − x)', desc: 'Đổi chiều truyền sóng và quan sát mũi tên vận tốc lên/xuống của phần tử dây tại điểm M.' },
       { id: 'ch2_young', label: '🌈 Khe Y-âng', title: 'Thí nghiệm giao thoa ánh sáng khe Y-âng', desc: 'Kéo bước sóng λ (380–760 nm), a và D để quan sát vân giao thoa đổi màu và co giãn trực tiếp.' },
@@ -29,7 +29,7 @@
       { id: 'v_newton2', label: '🚗 Định luật II Newton (L10)', title: 'Lớp 10 • Khảo sát định luật II Newton', desc: 'Thay đổi lực kéo và khối lượng xe để quan sát gia tốc, kiểm nghiệm a = F/m trong điều kiện bỏ qua ma sát.' },
       { id: 'v_doppler', label: '🚑 Hiệu ứng Doppler (L11)', title: 'Lớp 11 • Hiệu ứng Doppler của sóng âm', desc: 'Điều chỉnh tần số nguồn và tốc độ chuyển động tương đối để so sánh âm nghe được phía trước và phía sau nguồn.' },
       { id: 'v_photoelectric', label: '☀️ Quang điện (L12)', title: 'Lớp 12 • Khảo sát hiện tượng quang điện', desc: 'Thay đổi bước sóng và công thoát để xác định điều kiện bật electron, động năng cực đại và hiệu điện thế hãm.' },
-      { id: 'g11_shm_graphs', label: '📊 Đồ thị x–v–a & W (L11)', title: 'Lớp 11 • Dao động điều hòa: Đồ thị x–t, v–t, a–t & Năng lượng', desc: 'Quan sát đồng thời ba đồ thị li độ x(t), vận tốc v(t), gia tốc a(t) và sự chuyển hóa liên tục giữa động năng Wđ và thế năng Wt.' },
+      { id: 'g11_shm_graphs', label: '📊 Đồ thị x–v–a & W (L11)', title: 'Đồ thị dao động và năng lượng', desc: 'Quan sát đồng thời ba đồ thị li độ x(t), vận tốc v(t), gia tốc a(t) và sự chuyển hóa liên tục giữa động năng Wđ và thế năng Wt.' },
     ];
 
     const vlabParams = {
@@ -163,88 +163,177 @@
       return groups.flatMap(grp => grp.items.map(it => it.id));
     }
 
-    function renderVlabTabs() {
-      const gEl = document.getElementById('vlabGradeTabs');
-      if (gEl) {
-        gEl.innerHTML = '';
-        VLAB_GRADE_GROUPS.forEach(g => {
-          const cnt = getVlabFlatIdsForGrade(g.id).length;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const isAct = activeVlabGrade === g.id;
-          btn.className = isAct
-            ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-[#d9411e] text-white border border-[#101828] shadow transition'
-            : 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/60 transition';
-          btn.textContent = `${g.label} (${cnt})`;
-          btn.addEventListener('click', () => {
-            activeVlabGrade = g.id;
-            const ids = getVlabFlatIdsForGrade(activeVlabGrade);
-            if (ids.length && !ids.includes(activeVlabId)) activeVlabId = ids[0];
-            renderVlabTabs();
-            renderVlabControls();
-          });
-          gEl.appendChild(btn);
-        });
+    const lab = document.getElementById('virtualLabModal');
+    const labPicker = document.getElementById('labPicker');
+    const labExpand = document.getElementById('labExpand');
+    const cleanLabName = label => label.replace(/^[^\p{L}]+/u,'').replace(/\s*\(Mới\)/,'');
+    function selectLab(id, grade=activeVlabGrade, source=null) {
+      activeVlabGrade=grade;
+      const ids=getVlabFlatIdsForGrade(grade);
+      activeVlabId=ids.includes(id)?id:ids[0];
+      if(activeVlabId==='optics' && grade==='6-7')vlabParams.opticsMode='mirror';
+      if(activeVlabId==='optics' && grade==='9' && vlabParams.opticsMode==='mirror')vlabParams.opticsMode='converging';
+      if(activeVlabId==='ch3_coulomb' && grade!=='all'){
+        if(grade==='6-7'||grade==='12')vlabParams.fieldMode='magnet';
+        else if(vlabParams.fieldMode==='magnet')vlabParams.fieldMode='dipole';
       }
-
-      const el = document.getElementById('vlabTabs');
-      el.innerHTML = '';
-      el.className = 'space-y-2 mb-3.5 shrink-0';
-
-      const validIds = getVlabFlatIdsForGrade(activeVlabGrade);
-      if (validIds.length && !validIds.includes(activeVlabId)) activeVlabId = validIds[0];
-
-      if (activeVlabGrade === 'all') {
-        const wrap = document.createElement('div');
-        wrap.className = 'flex flex-wrap gap-1.5';
-        VLAB_EXPS.forEach(exp => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const isActive = activeVlabId === exp.id;
-          btn.className = isActive
-            ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#164e87] text-white shadow transition'
-            : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-violet-400/50 transition';
-          btn.textContent = exp.label.replace(/^[^\p{L}\d]+/u,'');
-          btn.addEventListener('click', () => {
-            activeVlabId = exp.id;
-            renderVlabTabs();
-            renderVlabControls();
-          });
-          wrap.appendChild(btn);
-        });
-        el.appendChild(wrap);
-      } else {
-        const chapters = VLAB_CURRICULUM_TREE[activeVlabGrade] || [];
-        chapters.forEach(group => {
-          const row = document.createElement('div');
-          row.className = 'flex flex-wrap items-center gap-1.5';
-          const chTag = document.createElement('span');
-          chTag.className = 'px-2 py-1 rounded-md text-[10.5px] font-extrabold uppercase tracking-wide bg-slate-800/90 text-amber-300 border border-slate-700 shrink-0';
-          chTag.textContent = group.ch;
-          row.appendChild(chTag);
-
-          group.items.forEach(item => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            const isActive = activeVlabId === item.id;
-            btn.className = isActive
-              ? 'px-3 py-1 rounded-xl text-xs font-extrabold bg-[#164e87] text-white shadow transition'
-              : 'px-3 py-1 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50 transition';
-            btn.textContent = item.lbl.replace(/^[^\p{L}]+/u,'');
-            btn.addEventListener('click', () => {
-              activeVlabId = item.id;
-              renderVlabTabs();
-              renderVlabControls();
-            });
-            row.appendChild(btn);
-          });
-          el.appendChild(row);
-        });
+      renderVlabTabs(source);
+      renderVlabControls();
+      for(const node of lab.querySelectorAll('.labConsole,.labContent,.labDesk'))node.scrollTop=0;
+      startVlabLoop();
+    }
+    function renderVlabTabs(source) {
+      const grades = ui('vlabGradeTabs'), list=ui('vlabTabs');
+      if (!grades.childElementCount){
+        for(const g of VLAB_GRADE_GROUPS){
+          const btn=document.createElement('button');
+          btn.dataset.grade=g.id;
+          btn.setAttribute('aria-label',g.label);
+          if(g.id==='all')btn.textContent=g.label;
+          else{const prefix=document.createElement('span');prefix.textContent='Lớp ';btn.append(prefix,g.label.slice(4))}
+          btn.onclick=()=>selectLab(activeVlabId,g.id,'grade');
+          grades.append(btn);
+        }
       }
+      for(const btn of grades.children)btn.setAttribute('aria-pressed',btn.dataset.grade===activeVlabGrade);
+      const activeGrade=grades.querySelector('[aria-pressed=true]');
+      grades.scrollLeft=activeGrade.offsetLeft-(grades.clientWidth-activeGrade.offsetWidth)/2;
+      const ids=getVlabFlatIdsForGrade(activeVlabGrade);
+      ui('labCount').textContent=ids.length;
+      if(list.dataset.grade!==activeVlabGrade){
+        list.dataset.grade=activeVlabGrade;
+        list.replaceChildren();
+        labPicker.replaceChildren();
+        const groups=activeVlabGrade==='all'?[{ch:'',items:VLAB_EXPS.map(e=>({id:e.id,lbl:e.label}))}]:VLAB_CURRICULUM_TREE[activeVlabGrade];
+        let last='',group=labPicker;
+        for(const {ch,items} of groups){
+          if(ch!==last){
+            const header=document.createElement('p');
+            header.textContent=ch.replace(/^L(\d) • Ch.\d+:/,'Lớp $1 ·').replace(/^Ch\.(\d+):/,'Chương $1 ·');
+            list.append(header);
+            group=document.createElement('optgroup');group.label=header.textContent;labPicker.append(group);
+            last=ch;
+          }
+          for(const item of items){
+            const btn=document.createElement('button');
+            btn.dataset.exp=item.id;
+            const title=cleanLabName(item.lbl);
+            const num=String(ids.indexOf(item.id)+1).padStart(2,'0');
+            btn.innerHTML='<span aria-hidden="true">'+num+'</span>';
+            btn.append(title);
+            btn.onclick=()=>selectLab(item.id,activeVlabGrade,'list');
+            list.append(btn);
+            group.append(new Option(title,item.id));
+          }
+        }
+      }
+      labPicker.value=activeVlabId;
+      for(const btn of list.querySelectorAll('button'))btn.setAttribute('aria-pressed',btn.dataset.exp===activeVlabId);
+      const active=list.querySelector('[aria-pressed=true]');
+      if(source==='grade'||!source)list.scrollTop=0;
+      if(active.offsetTop<list.scrollTop||active.offsetTop+active.offsetHeight>list.scrollTop+list.clientHeight){
+        list.scrollTop=active.offsetTop-list.clientHeight/2;
+      }
+    }
+    labPicker.onchange=()=>selectLab(labPicker.value,activeVlabGrade,'picker');
+    function advanceLab(by){
+      const ids=getVlabFlatIdsForGrade(activeVlabGrade);
+      selectLab(ids[(ids.indexOf(activeVlabId)+by+ids.length)%ids.length],activeVlabGrade,'step');
+    }
+    ui('labPrev').onclick=()=>advanceLab(-1);
+    ui('labNext').onclick=()=>advanceLab(1);
+    function expandLab(expanded){
+      lab.classList.toggle('labWide',expanded);
+      labExpand.setAttribute('aria-pressed',expanded);
+      labExpand.title=expanded?'Thu nhỏ':'Mở rộng';
+      labExpand.setAttribute('aria-label',labExpand.title);
+      labExpand.innerHTML=ico(expanded?'minimize':'maximize');
+    }
+    labExpand.onclick=()=>expandLab(!lab.classList.contains('labWide'));
 
-      const cur = VLAB_EXPS.find(e => e.id === activeVlabId) || VLAB_EXPS[0];
-      document.getElementById('vlabTitle').textContent = cur.title;
-      document.getElementById('vlabDesc').textContent = cur.desc;
+    const forceTypes=[
+      ['P','Trọng lực','P','#ff647e'],['N','Phản lực','N','#64acff'],
+      ['Fms','Ma sát','F<sub>ms</sub>','#41e4b1'],['F','Lực kéo','F','#ffd150'],
+      ['T','Căng dây','T','#bf98ff'],['Fdh','Đàn hồi','F<sub>đh</sub>','#ff92d7']
+    ];
+    function forceControls(box,fBox) {
+      const select=makeSelectRow('Tình huống', 'fbScene', [
+        ['horizontal','Mặt phẳng ngang'],['inclined','Mặt phẳng nghiêng'],['hanging','Treo vật bằng dây']
+      ]);
+      box.append(select);
+      const grid=document.createElement('div');
+      grid.className='forceGrid';
+      const refresh=(draw=true)=>{
+        for(const btn of grid.children)btn.setAttribute('aria-pressed',vlabParams.fbForces[btn.dataset.force]);
+        fBox.innerHTML='<div class="vectorLaw"><b>Σ</b> <i>F</i> = m <i>a</i></div>';
+        if(draw){updateVlabReadouts();startVlabLoop();}
+      };
+      for(const [k,label,symbol,color] of forceTypes){
+        const b=document.createElement('button');
+        b.dataset.force=k;
+        b.style.setProperty('--force',color);
+        b.innerHTML='<span></span>'+label+' <em>'+symbol+'</em>';
+        b.onclick=()=>{vlabParams.fbForces[k]=!vlabParams.fbForces[k];refresh()};
+        grid.append(b);
+      }
+      box.append(grid);
+      select.querySelector('select').onchange=()=>{
+        const hanging=vlabParams.fbScene==='hanging';
+        Object.assign(vlabParams.fbForces,{P:true,N:!hanging,Fms:!hanging,F:!hanging,T:hanging,Fdh:false});
+        refresh();
+      };
+      refresh(false);
+    }
+    function drawFreeBody(ctx,W,H){
+      const scene=vlabParams.fbScene, suspended=scene==='hanging';
+      const angle=scene==='inclined'?-.34:0;
+      const cx=W/2,cy=H/2+1;
+      const path=(points,color,fill=false,width=1)=>{
+        ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);
+        if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+        else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+      };
+      ctx.save();ctx.translate(cx,cy);
+      ctx.lineJoin='round';ctx.lineCap='round';
+      if(suspended){
+        path([[-61,-115],[61,-115]],'#a6b9db',false,4);
+        for(let i=-60;i<60;i+=10)path([[i,-117],[i+6,-124]],'#798cb0',false,1.2);
+        path([[0,-115],[0,-29]],'#c4d1e5',false,2);
+      }
+      ctx.save();ctx.rotate(angle);
+      if(!suspended){
+        const len=217;
+        path([[-len,30],[len,30],[len-10,44],[-len+10,44]],'#233652',true);
+        for(let i=-len+4;i<len-12;i+=12)path([[i,41],[i+8,31]],'#485a78');
+        path([[-len,30],[len,30]],'#abc2df',false,2);
+      }
+      // Chamfered block, with the arrow origins on the centre of the front face.
+      path([[-36,-27],[-26,-37],[46,-37],[36,-27]],'#c8cdff',true);
+      path([[36,-27],[46,-37],[46,19],[36,29]],'#686aba',true);
+      ctx.fillStyle='#484884';ctx.strokeStyle='#b6c3ff';ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.roundRect(-36,-27,72,56,3);ctx.fill();ctx.stroke();
+      ctx.restore();
+      function vector(key,theta,length,dx,dy){
+        if(!vlabParams.fbForces[key])return;
+        const col=forceTypes.find(v=>v[0]===key)[3];
+        const x=length*Math.cos(theta),y=length*Math.sin(theta);
+        drawArrow(ctx,0,0,x,y,col,3.2,11);
+        const tx=x+dx,ty=y+dy;
+        ctx.fillStyle=col;ctx.font='italic bold 17px Georgia, serif';
+        ctx.fillText(key[0],tx,ty);
+        if(key.length>1){ctx.font='bold 11px sans-serif';ctx.fillText(key==='Fms'?'ms':'đh',tx+12,ty+3)}
+      }
+      const half=Math.PI/2;
+      vector('P',half,96,9,-1);
+      vector('N',angle-half,92,9,6);
+      vector('Fms',angle+Math.PI,120,-24,-10);
+      vector('F',angle-.35,135,7,5);
+      if(vlabParams.fbForces.N && angle===0)ctx.translate(-6,0);
+      vector('T',-half,101,-23,3);
+      if(vlabParams.fbForces.N && angle===0)ctx.translate(6,0);
+      vector('Fdh',angle,108,7,13);
+      ctx.beginPath();ctx.arc(0,0,4.4,0,2*Math.PI);ctx.fillStyle='#fff';ctx.fill();
+      ctx.restore();
     }
 
     function makeSliderRow(label, key, min, max, step, unit) {
@@ -259,6 +348,7 @@
           class="w-full accent-violet-400 cursor-pointer" />
       `;
       const inp = div.querySelector('input');
+      inp.setAttribute('aria-label',label);
       const out = div.querySelector('.val-out');
       inp.addEventListener('input', () => {
         vlabParams[key] = Number(inp.value);
@@ -276,6 +366,8 @@
           ${options.map(([v, t]) => `<option value="${v}" ${vlabParams[key] === v ? 'selected' : ''}>${t}</option>`).join('')}
         </select>
       `;
+      div.querySelector('label').htmlFor='lab-'+key;
+      div.querySelector('select').id='lab-'+key;
       div.querySelector('select').addEventListener('change', (e) => {
         vlabParams[key] = e.target.value;
         if (onChangeExtra) onChangeExtra();
@@ -292,21 +384,7 @@
       const fBox = document.getElementById('vlabFormulaBox');
       box.innerHTML = '';
 
-      if (activeVlabId === 'g11_shm_graphs') {
-        const A_m = vlabParams.shmA / 100;
-        const w = vlabParams.shmOmega;
-        const m = vlabParams.shmM;
-        const T = (2 * Math.PI) / w;
-        const vmax = w * vlabParams.shmA; // cm/s
-        const amax = w * w * A_m; // m/s^2
-        const W = 0.5 * m * w * w * A_m * A_m; // J
-        cards = [
-          ['Chu kì T', `${T.toFixed(2)} s`, 'text-sky-300'],
-          ['v_max = ωA', `${vmax.toFixed(1)} cm/s`, 'text-emerald-400'],
-          ['a_max = ω²A', `${amax.toFixed(2)} m/s²`, 'text-rose-400'],
-          ['Cơ năng W', `${(W * 1000).toFixed(1)} mJ`, 'text-amber-300']
-        ];
-      } else if (activeVlabId === 'optics') {
+      if (activeVlabId === 'optics') {
         box.appendChild(makeSelectRow('Tình huống quang hình', 'opticsMode', [
           ['converging', 'Thấu kính hội tụ'],
           ['diverging', 'Thấu kính phân kì'],
@@ -361,26 +439,7 @@
         box.appendChild(makeSliderRow('Số đường sức', 'fieldCount', 6, 20, 2, 'đường'));
         fBox.innerHTML = `<div class="math-expr justify-center"><i>E</i> = <i>k</i><span class="math-frac"><span class="math-num">|<i>Q</i>|</span><span class="math-den"><i>εr</i><sup>2</sup></span></span></div>`;
       } else if (activeVlabId === 'free_body') {
-        box.appendChild(makeSelectRow('Tình huống vật lý', 'fbScene', [
-          ['horizontal', 'Vật trên mặt phẳng ngang'],
-          ['inclined', 'Vật trên mặt phẳng nghiêng'],
-          ['hanging', 'Vật treo bằng dây']
-        ]));
-        const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-3 gap-1.5';
-        [['P', 'Trọng lực P'], ['N', 'Phản lực N'], ['Fms', 'Ma sát Fms'], ['F', 'Lực kéo F'], ['T', 'Căng dây T'], ['Fdh', 'Đàn hồi Fđh']].forEach(([k, lbl]) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          const on = !!vlabParams.fbForces[k];
-          b.className = on
-            ? 'px-2 py-1.5 rounded-lg bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold'
-            : 'px-2 py-1.5 rounded-lg bg-slate-950 text-slate-400 border border-slate-700 text-[11px] font-semibold';
-          b.textContent = (on ? '✓ ' : '+ ') + lbl;
-          b.addEventListener('click', () => { vlabParams.fbForces[k] = !vlabParams.fbForces[k]; renderVlabControls(); });
-          grid.appendChild(b);
-        });
-        box.appendChild(grid);
-        fBox.innerHTML = `<div class="math-expr justify-center"><i>F⃗</i><sub>hl</sub> = <i>P⃗</i> + <i>N⃗</i> + <i>F⃗</i><sub>ms</sub> + <i>F⃗</i> = <i>m</i>·<i>a⃗</i></div>`;
+        forceControls(box,fBox);
       } else if (activeVlabId === 'g11_shm_graphs') {
         box.appendChild(makeSliderRow('Biên độ A', 'shmA', 2, 12, 0.5, 'cm'));
         box.appendChild(makeSliderRow('Tần số góc ω', 'shmOmega', 1, 10, 0.5, 'rad/s'));
@@ -537,7 +596,21 @@
     function updateVlabReadouts() {
       const box = document.getElementById('vlabReadouts');
       let cards = [];
-      if (activeVlabId === 'optics') {
+      if (activeVlabId === 'g11_shm_graphs') {
+        const A_m = vlabParams.shmA / 100;
+        const w = vlabParams.shmOmega;
+        const m = vlabParams.shmM;
+        const T = (2 * Math.PI) / w;
+        const vmax = w * vlabParams.shmA; // cm/s
+        const amax = w * w * A_m; // m/s^2
+        const W = 0.5 * m * w * w * A_m * A_m; // J
+        cards = [
+          ['Chu kì T', `${T.toFixed(2)} s`, 'text-sky-300'],
+          ['v_max = ωA', `${vmax.toFixed(1)} cm/s`, 'text-emerald-400'],
+          ['a_max = ω²A', `${amax.toFixed(2)} m/s²`, 'text-rose-400'],
+          ['Cơ năng W', `${(W * 1000).toFixed(1)} mJ`, 'text-amber-300']
+        ];
+      } else if (activeVlabId === 'optics') {
         if (vlabParams.opticsMode === 'refraction') {
           const sinR = (vlabParams.refN1 / vlabParams.refN2) * Math.sin(vlabParams.refI * Math.PI / 180);
           const tir = Math.abs(sinR) > 1;
@@ -585,12 +658,12 @@
           ['Chiều đường sức', vlabParams.fieldMode === 'magnet' ? 'Ra Bắc vào Nam' : 'Ra (+) vào (−)', 'text-violet-300']
         ];
       } else if (activeVlabId === 'free_body') {
-        const activeList = Object.keys(vlabParams.fbForces).filter(k => vlabParams.fbForces[k]);
+        const activeList = forceTypes.filter(([key])=>vlabParams.fbForces[key]).map(row=>row[2]);
         cards = [
           ['Số lực đang vẽ', `${activeList.length} lực`, 'text-emerald-400'],
           ['Các lực', activeList.join(', ') || 'Chưa chọn', 'text-sky-300'],
-          ['Định luật II Newton', 'F⃗_hl = m·a⃗', 'text-amber-300'],
-          ['Cân bằng', 'ΣF⃗ = 0⃗', 'text-violet-300']
+          ['Định luật II Newton', '<b>F</b><sub>hl</sub> = m<b>a</b>', 'text-amber-300'],
+          ['Cân bằng', 'Σ<b>F</b> = <b>0</b>', 'text-violet-300']
         ];
       } else if (activeVlabId === 'ch1_spring') {
         const w = Math.sqrt(vlabParams.k / vlabParams.m);
@@ -820,23 +893,26 @@
           ['Wđ max / U_h', emitted ? `${kineticEnergy.toFixed(2)} eV / ${kineticEnergy.toFixed(2)} V` : '0 eV / 0 V', 'text-violet-300']
         ];
       }
-      box.innerHTML = cards.map(([k, v, cls]) => `
-        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 text-center">
-          <div class="text-[10px] text-slate-400">${k}</div>
-          <div class="text-xs sm:text-sm font-black ${cls} mt-0.5">${v}</div>
-        </div>
-      `).join('');
+      const markup=cards.map(([name,value])=>'<div><small>'+name+'</small><strong>'+value+'</strong></div>').join('');
+      if (markup!==box.lastMarkup) { box.innerHTML=markup;box.lastMarkup=markup; }
     }
 
     function startVlabLoop() {
       stopVlabAnim();
       const canvas = document.getElementById('vlabCanvas');
       const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-
-      function tick() {
+      const W = 520, H = 270;
+      ctx.setTransform(2,0,0,2,0,0);
+      let previous=0;
+      function tick(now=performance.now()) {
+        if (lab.classList.contains('hidden'))return;
+        const elapsed=previous?Math.min(50,now-previous):1000/60;
+        if(elapsed<15.7){vlabAnimId=requestAnimationFrame(tick);return;}
+        previous=now;
+        const dt=elapsed*.06;
         ctx.clearRect(0, 0, W, H);
-        vlabTime += 0.03;
+        ctx.save();
+        vlabTime += 0.03*dt;
 
         if (activeVlabId === 'g11_shm_graphs') {
           const A_cm = vlabParams.shmA;
@@ -951,9 +1027,9 @@
             } else {
               // Total internal reflection
               drawArrow(ctx, ox, cy, ox + len * Math.sin(iRad), sy, '#fb7185', 3, 9);
-              ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px Inter'; ctx.fillText('Phản xạ toàn phần!', ox + 16, cy - 20);
+              ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('Phản xạ toàn phần!', ox + 16, cy - 20);
             }
-            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
             ctx.fillText(`n₁ = ${vlabParams.refN1.toFixed(2)}`, W - 82, cy - 12);
             ctx.fillText(`n₂ = ${vlabParams.refN2.toFixed(2)}`, W - 82, cy + 20);
             ctx.fillText('N', ox + 6, 26); ctx.fillText('I', ox - 14, cy + 15);
@@ -981,7 +1057,7 @@
             ctx.beginPath(); ctx.moveTo(ax, cy - hPx); ctx.lineTo(mx, cy); ctx.lineTo(ax, cy + hPx); ctx.stroke();
             ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(244,63,94,0.5)';
             ctx.beginPath(); ctx.moveTo(mx, cy); ctx.lineTo(apx, cy - hPx); ctx.stroke(); ctx.setLineDash([]);
-            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
             ctx.fillText('A', ax - 4, cy + 16); ctx.fillText('B', ax - 4, cy - hPx - 8);
             ctx.fillText("A'", apx - 4, cy + 16); ctx.fillText("B'", apx - 4, cy - hPx - 8);
           } else {
@@ -1009,14 +1085,14 @@
             const fx1 = ox - fPx, fx2 = ox + fPx;
             [fx1, fx2].forEach((fx, idx) => {
               ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(fx, cy, 4, 0, Math.PI * 2); ctx.fill();
-              ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px Inter';
+              ctx.fillStyle = '#fde68a'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
               const lbl = isConv ? (idx === 0 ? 'F' : "F'") : (idx === 0 ? "F'" : 'F');
               ctx.fillText(lbl, fx - 5, cy + 18);
             });
             // Object AB
             const ax = ox - d * scale, hPx = vlabParams.optH * 10;
             drawArrow(ctx, ax, cy, ax, cy - hPx, '#38bdf8', 3, 8);
-            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
             ctx.fillText('A', ax - 4, cy + 16); ctx.fillText('B', ax - 4, cy - hPx - 8);
             // Image A'B'
             if (Math.abs(dp) < 120) {
@@ -1046,7 +1122,7 @@
           }
         } else if (activeVlabId === 'vector_circle') {
           if (vlabParams.vcAutoSpin) {
-            vlabParams.vcPhiDeg = ((vlabParams.vcPhiDeg + 1.5 + 180) % 360) - 180;
+            vlabParams.vcPhiDeg = ((vlabParams.vcPhiDeg + 1.5*dt + 180) % 360) - 180;
             updateVlabReadouts();
           }
           const cx = W * 0.44, cy = H * 0.52, R = vlabParams.vcA * 12;
@@ -1063,7 +1139,7 @@
           ctx.setLineDash([4, 4]); ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8;
           ctx.beginPath(); ctx.moveTo(vx, vy); ctx.lineTo(vx, cy); ctx.stroke(); ctx.setLineDash([]);
           ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(vx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`+A (${vlabParams.vcA})`, cx + R + 6, cy + 16);
           ctx.fillText(`−A`, cx - R - 22, cy + 16);
           ctx.fillText(`x = ${(vlabParams.vcA * Math.cos(rad)).toFixed(2)}`, vx - 18, cy + 20);
@@ -1076,12 +1152,12 @@
               const y = 46 + (i * (H - 92)) / Math.max(1, nL - 1);
               drawArrow(ctx, 130, y, W - 130, y, '#fb923c', 1.8, 7);
             }
-            ctx.fillStyle = '#fda4af'; ctx.font = 'bold 14px Inter'; ctx.fillText('+Q', 80, cy + 5);
+            ctx.fillStyle = '#fda4af'; ctx.font = 'bold 14px "Be Vietnam Pro", sans-serif'; ctx.fillText('+Q', 80, cy + 5);
             ctx.fillStyle = '#7dd3fc'; ctx.fillText('−Q', W - 102, cy + 5);
           } else if (mode === 'magnet') {
             ctx.fillStyle = '#ef4444'; ctx.fillRect(W / 2 - 75, cy - 22, 75, 44);
             ctx.fillStyle = '#3b82f6'; ctx.fillRect(W / 2, cy - 22, 75, 44);
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Inter';
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 18px "Be Vietnam Pro", sans-serif';
             ctx.fillText('N', W / 2 - 46, cy + 6); ctx.fillText('S', W / 2 + 32, cy + 6);
             const rings = Math.max(2, Math.floor(nL / 3));
             for (let i = 1; i <= rings; i++) {
@@ -1102,7 +1178,7 @@
             }
             ctx.fillStyle = mode === 'pos' ? '#ef4444' : '#3b82f6';
             ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Inter';
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 20px "Be Vietnam Pro", sans-serif';
             ctx.fillText(mode === 'pos' ? '+' : '−', cx - 6, cy + 7);
           } else {
             const x1 = W * 0.34, x2 = W * 0.66;
@@ -1122,35 +1198,11 @@
             }
             ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(x1, cy, 16, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = isDipole ? '#3b82f6' : '#ef4444'; ctx.beginPath(); ctx.arc(x2, cy, 16, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Inter';
+            ctx.fillStyle = '#fff'; ctx.font = 'bold 18px "Be Vietnam Pro", sans-serif';
             ctx.fillText('+', x1 - 5, cy + 6); ctx.fillText(isDipole ? '−' : '+', x2 - 5, cy + 6);
           }
         } else if (activeVlabId === 'free_body') {
-          const cx = W / 2, cy = H / 2 + 10;
-          if (vlabParams.fbScene === 'horizontal') {
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(50, cy + 32); ctx.lineTo(W - 50, cy + 32); ctx.stroke();
-          } else if (vlabParams.fbScene === 'inclined') {
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(80, H - 30); ctx.lineTo(W - 70, 60); ctx.stroke();
-          } else {
-            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(cx - 50, 24); ctx.lineTo(cx + 50, 24); ctx.stroke();
-            ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(cx, 24); ctx.lineTo(cx, cy - 30); ctx.stroke();
-          }
-          // Box
-          ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.5;
-          ctx.fillRect(cx - 38, cy - 28, 76, 58); ctx.strokeRect(cx - 38, cy - 28, 76, 58);
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
-          const ff = vlabParams.fbForces;
-          ctx.font = 'bold 13px Inter';
-          if (ff.P) { drawArrow(ctx, cx, cy, cx, cy + 84, '#ef4444', 3, 9); ctx.fillStyle = '#fca5a5'; ctx.fillText('P⃗', cx + 8, cy + 80); }
-          if (ff.N) { drawArrow(ctx, cx, cy, cx, cy - 82, '#3b82f6', 3, 9); ctx.fillStyle = '#93c5fd'; ctx.fillText('N⃗', cx + 8, cy - 72); }
-          if (ff.Fms) { drawArrow(ctx, cx, cy, cx - 86, cy, '#22c55e', 3, 9); ctx.fillStyle = '#86efac'; ctx.fillText('F⃗ms', cx - 102, cy - 10); }
-          if (ff.F) { drawArrow(ctx, cx, cy, cx + 92, cy - 26, '#fbbf24', 3, 9); ctx.fillStyle = '#fde68a'; ctx.fillText('F⃗', cx + 96, cy - 22); }
-          if (ff.T) { drawArrow(ctx, cx, cy, cx, cy - 92, '#c084fc', 3, 9); ctx.fillStyle = '#e9d5ff'; ctx.fillText('T⃗', cx - 22, cy - 84); }
-          if (ff.Fdh) { drawArrow(ctx, cx, cy, cx + 80, cy, '#f472b6', 3, 9); ctx.fillStyle = '#fbcfe8'; ctx.fillText('F⃗đh', cx + 84, cy + 16); }
+          drawFreeBody(ctx,W,H);
         } else if (activeVlabId === 'ch1_spring') {
           const w = Math.sqrt(vlabParams.k / vlabParams.m) * 0.28;
           const pxAmp = vlabParams.amp * 6.2;
@@ -1167,7 +1219,7 @@
           }
           ctx.stroke();
           ctx.fillStyle = '#10b981'; ctx.fillRect(bx - 18, cy - 18, 36, 36);
-          ctx.fillStyle = '#052e16'; ctx.font = 'bold 13px Inter'; ctx.fillText('m', bx - 5, cy + 5);
+          ctx.fillStyle = '#052e16'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif'; ctx.fillText('m', bx - 5, cy + 5);
           const gy = 200;
           ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(30, gy); ctx.lineTo(W - 24, gy); ctx.stroke();
@@ -1186,10 +1238,10 @@
           drawArrow(ctx, 36, H - 24, 36, 36, '#64748b', 1.5, 7);
           if (vlabParams.wDir === 1) {
             drawArrow(ctx, W * 0.36, 22, W * 0.64, 22, '#fbbf24', 3, 9);
-            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter'; ctx.fillText('Chiều truyền sóng v', W * 0.66, 26);
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('Chiều truyền sóng v', W * 0.66, 26);
           } else {
             drawArrow(ctx, W * 0.64, 22, W * 0.36, 22, '#fbbf24', 3, 9);
-            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter'; ctx.fillText('Chiều truyền sóng v', W * 0.1, 26);
+            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('Chiều truyền sóng v', W * 0.1, 26);
           }
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
           ctx.beginPath();
@@ -1203,7 +1255,7 @@
           const my = cy - vlabParams.wAmp * Math.sin(mPhase), vy = -Math.cos(mPhase);
           drawArrow(ctx, mx, my, mx, my + (vy < 0 ? -38 : 38), vy < 0 ? '#34d399' : '#fb7185', 3, 9);
           ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(mx, my, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px Inter';
+          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`M (${vy < 0 ? 'LÊN ↑' : 'XUỐNG ↓'})`, mx + 12, my - 10);
         } else if (activeVlabId === 'ch2_young') {
           const col = wavelengthToRgb(vlabParams.lambdaNm);
@@ -1236,7 +1288,7 @@
           ctx.beginPath(); ctx.arc(W / 2, top, 24 + glow * 16, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#1e293b'; ctx.fillRect(W / 2 - 36, top - 13, 72, 26);
           ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(W / 2 - 36, top - 13, 72, 26);
-          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px Inter'; ctx.fillText(`R = ${vlabParams.rOut}Ω`, W / 2 - 26, top + 4);
+          ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`R = ${vlabParams.rOut}Ω`, W / 2 - 26, top + 4);
           ctx.fillStyle = '#0f172a'; ctx.fillRect(W / 2 - 22, bot - 14, 44, 28);
           ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(W / 2 - 8, bot - 16); ctx.lineTo(W / 2 - 8, bot + 16); ctx.stroke();
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(W / 2 + 8, bot - 9); ctx.lineTo(W / 2 + 8, bot + 9); ctx.stroke();
@@ -1295,7 +1347,7 @@
           [s1x, s2x].forEach((sx, idx) => {
             ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.stroke();
-            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px Inter'; ctx.fillText(idx === 0 ? 'S₁' : 'S₂', sx - 8, sy - 10);
+            ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(idx === 0 ? 'S₁' : 'S₂', sx - 8, sy - 10);
           });
         } else if (activeVlabId === 'v_resonance') {
           const f = vlabParams.resFreq, f0 = 1.0, g = vlabParams.resDamp;
@@ -1322,7 +1374,7 @@
           const gx0 = 225, gy0 = 225, gw = 265, gh = 175;
           drawArrow(ctx, gx0, gy0, gx0 + gw, gy0, '#94a3b8', 1.5, 7);
           drawArrow(ctx, gx0, gy0, gx0, gy0 - gh, '#94a3b8', 1.5, 7);
-          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Inter';
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
           ctx.fillText('A (cm)', gx0 - 16, gy0 - gh - 6); ctx.fillText('f (Hz)', gx0 + gw - 20, gy0 + 16);
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
           ctx.beginPath();
@@ -1344,7 +1396,7 @@
           // Vibrator box left
           ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
           ctx.fillRect(30, cy - 26, 60, 52); ctx.strokeRect(30, cy - 26, 60, 52);
-          ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 11px Inter'; ctx.fillText('Cần rung', 36, cy + 4);
+          ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Cần rung', 36, cy + 4);
           // Pulley & weight right
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(xEnd, cy + 8, 10, 0, Math.PI * 2); ctx.stroke();
@@ -1403,7 +1455,7 @@
           const gx = 86, gy = 235, gw = 380, gh = 110;
           drawArrow(ctx, gx, gy, gx + gw + 10, gy, '#94a3b8', 1.5, 6);
           drawArrow(ctx, gx, gy, gx, gy - gh - 10, '#94a3b8', 1.5, 6);
-          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px Inter'; ctx.fillText('Độ to', gx - 38, gy - gh); ctx.fillText('L (cm)', gx + gw - 18, gy + 18);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Độ to', gx - 38, gy - gh); ctx.fillText('L (cm)', gx + gw - 18, gy + 18);
           ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.4;
           ctx.beginPath();
           for (let L = 2; L <= 80; L += 1) {
@@ -1417,7 +1469,7 @@
           const cxL = gx + (vlabParams.sndL / 80) * gw;
           ctx.strokeStyle = '#facc15'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(cxL, gy); ctx.lineTo(cxL, gy - gh); ctx.stroke(); ctx.setLineDash([]);
         } else if (activeVlabId === 'v_rc_cap') {
-          vlabParams.rcClock = Math.min(14, vlabParams.rcClock + 0.045);
+          vlabParams.rcClock = Math.min(14, vlabParams.rcClock + 0.045*dt);
           const tau = (vlabParams.rcR * 1000) * (vlabParams.rcC * 1e-6);
           const E = 6.0;
           const t = vlabParams.rcClock;
@@ -1428,13 +1480,13 @@
           ctx.strokeRect(36, 44, 200, 178);
           // Battery
           ctx.fillStyle = '#0284c7'; ctx.fillRect(20, 100, 34, 62);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Inter'; ctx.fillText('6V', 28, 135);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('6V', 28, 135);
           // Capacitor plates on right branch
           ctx.fillStyle = '#0f172a'; ctx.fillRect(220, 138, 32, 24);
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.moveTo(214, 142); ctx.lineTo(258, 142); ctx.moveTo(214, 158); ctx.lineTo(258, 158); ctx.stroke();
           // Live meters
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px Inter';
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`U = ${U.toFixed(2)} V`, 148, 134);
           ctx.fillStyle = '#34d399'; ctx.fillText(`I = ${I.toFixed(2)} mA`, 104, 34);
           ctx.fillStyle = '#e2e8f0'; ctx.fillText(vlabParams.rcSwitch === 1 ? 'Khóa K: NẠP (1)' : 'Khóa K: PHÓNG (2)', 68, 240);
@@ -1442,7 +1494,7 @@
           const gx = 290, gw = 205, gh = 86;
           drawArrow(ctx, gx, 114, gx + gw, 114, '#94a3b8', 1.4, 6);
           drawArrow(ctx, gx, 114, gx, 22, '#94a3b8', 1.4, 6);
-          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px Inter'; ctx.fillText('U (V)', gx + 6, 26);
+          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('U (V)', gx + 6, 26);
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
           ctx.beginPath();
           for (let tt = 0; tt <= t; tt += 0.2) {
@@ -1486,11 +1538,11 @@
           ctx.fillStyle = rhoO > rhoL ? '#64748b' : '#f59e0b';
           ctx.fillRect(bx, boxY, boxSize, boxSize);
           ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx, boxY, boxSize, boxSize);
-          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Inter'; ctx.fillText(`${rhoO}`, bx + 12, boxY + 32);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`${rhoO}`, bx + 12, boxY + 32);
           // Force arrows P (down) and FA (up)
           const cx = bx + boxSize / 2, cy = boxY + boxSize / 2;
           drawArrow(ctx, cx - 10, cy, cx - 10, cy + 48, '#f43f5e', 2.5, 7);
-          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px Inter'; ctx.fillText('P', cx - 24, cy + 45);
+          ctx.fillStyle = '#fb7185'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('P', cx - 24, cy + 45);
           const faLen = Math.min(54, Math.max(16, 48 * (rhoL / rhoO) * ratio));
           drawArrow(ctx, cx + 10, cy, cx + 10, cy - faLen, '#34d399', 2.5, 7);
           ctx.fillStyle = '#34d399'; ctx.fillText('FA', cx + 18, cy - faLen + 8);
@@ -1516,14 +1568,14 @@
           // Left weight & arrow
           const x1 = -vlabParams.levD1 * 58;
           ctx.fillStyle = '#0284c7'; ctx.fillRect(x1 - 18, -36, 36, 28);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter'; ctx.fillText(`${vlabParams.levF1}N`, x1 - 13, -18);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText(`${vlabParams.levF1}N`, x1 - 13, -18);
           // Right weight & arrow
           const x2 = vlabParams.levD2 * 58;
           ctx.fillStyle = '#e11d48'; ctx.fillRect(x2 - 18, -36, 36, 28);
           ctx.fillStyle = '#fff'; ctx.fillText(`${vlabParams.levF2}N`, x2 - 13, -18);
           ctx.restore();
           ctx.fillStyle = Math.abs(M1 - M2) < 0.1 ? '#34d399' : '#fbbf24';
-          ctx.font = 'bold 13px Inter';
+          ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
           ctx.fillText(Math.abs(M1 - M2) < 0.1 ? '✅ ĐÒN BẨY CÂN BẰNG (F₁d₁ = F₂d₂)' : `M₁ = ${M1.toFixed(1)} N·m  vs  M₂ = ${M2.toFixed(1)} N·m`, 125, 34);
         } else if (activeVlabId === 'v_projectile') {
           const g = 10, rad = vlabParams.projAng * Math.PI / 180;
@@ -1553,7 +1605,7 @@
           const bx = ox + vx * ct * scaleX;
           const by = oy - (vlabParams.projH0 + vy * ct - 0.5 * g * ct * ct) * scaleY;
           ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`Tầm xa L = ${range.toFixed(1)} m`, ox + pw - 125, oy - 10);
           ctx.fillText(`H_max = ${hMax.toFixed(1)} m`, ox + 8, oy - ph + 6);
         } else if (activeVlabId === 'v_ideal_gas') {
@@ -1576,7 +1628,7 @@
             const sy = (Math.cos(i * 7.3 + vlabTime * speed * (0.9 + (i % 4) * 0.15)) * 0.5 + 0.5) * gasH + gasTop;
             ctx.beginPath(); ctx.arc(sx, sy, 3.6, 0, Math.PI * 2); ctx.fill();
           }
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`V = ${V.toFixed(1)} L  •  T = ${T} K`, cx + 18, cy + chMax + 18);
           // Right: p-V Isotherm Hyperbola
           const gx = 268, gy = 225, gw = 205, gh = 175;
@@ -1610,7 +1662,7 @@
           // Moving bar magnet
           ctx.fillStyle = '#ef4444'; ctx.fillRect(magX, coilY - 16, 46, 32);
           ctx.fillStyle = '#3b82f6'; ctx.fillRect(magX - 46, coilY - 16, 46, 32);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px Inter';
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
           ctx.fillText('N', magX + 18, coilY + 5); ctx.fillText('S', magX - 28, coilY + 5);
           // Galvanometer dial at top right
           const gx = 425, gy = 95, gr = 42;
@@ -1619,7 +1671,7 @@
           const ang = -Math.PI / 2 + Math.max(-1.1, Math.min(1.1, emf / 10));
           ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2.5;
           ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(ang) * 32, gy + Math.sin(ang) * 32); ctx.stroke();
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter'; ctx.fillText('Điện kế G', gx - 28, gy + gr + 16);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Điện kế G', gx - 28, gy + gr + 16);
           // Bulb glow proportional to |emf|
           const glow = Math.min(1, Math.abs(emf) / 8);
           ctx.fillStyle = `rgba(250,204,21,${0.15 + glow * 0.85})`;
@@ -1627,7 +1679,7 @@
           ctx.strokeStyle = '#fde047'; ctx.stroke();
           ctx.fillStyle = '#e2e8f0'; ctx.fillText(`e_c = ${emf.toFixed(2)} V`, 390, 232);
         } else if (activeVlabId === 'v_radioactive') {
-          vlabParams.radClock = Math.min(vlabParams.radHalfLife * 4, vlabParams.radClock + 0.035);
+          vlabParams.radClock = Math.min(vlabParams.radHalfLife * 4, vlabParams.radClock + 0.035*dt);
           const T = vlabParams.radHalfLife, t = vlabParams.radClock;
           const remainFrac = Math.pow(2, -t / T);
           const remainCount = Math.round(remainFrac * 100);
@@ -1639,7 +1691,7 @@
             ctx.fillStyle = alive ? '#10b981' : '#475569';
             ctx.beginPath(); ctx.arc(38 + col * 18, 42 + row * 18, 6.5, 0, Math.PI * 2); ctx.fill();
           }
-          ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px Inter'; ctx.fillText(`Còn lại: ${remainCount}/100 hạt`, 45, 235);
+          ctx.fillStyle = '#34d399'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText(`Còn lại: ${remainCount}/100 hạt`, 45, 235);
           // Right: Exponential decay curve N(t)
           const gx = 258, gy = 220, gw = 215, gh = 170;
           drawArrow(ctx, gx, gy, gx + gw, gy, '#94a3b8', 1.5, 6);
@@ -1661,8 +1713,8 @@
           ctx.fillStyle = '#64748b'; ctx.fillRect(95, 78, 52, 112);
           ctx.fillStyle = '#94a3b8'; ctx.fillRect(84, 74, 74, 7);
           ctx.fillStyle = '#f59e0b'; ctx.fillRect(102, 91, 38, 38);
-          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter'; ctx.fillText(`${vlabParams.densityMass} g`, 106, 115);
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter'; ctx.fillText('CÂN ĐO KHỐI LƯỢNG', 36, 226);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText(`${vlabParams.densityMass} g`, 106, 115);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('CÂN ĐO KHỐI LƯỢNG', 36, 226);
           const bx = 310, by = 52, bw = 136, bh = 170;
           ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fillRect(bx + 4, by + 72, bw - 8, bh - 76);
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh);
@@ -1674,7 +1726,7 @@
           ctx.fillStyle = rho <= 1 ? '#34d399' : '#f59e0b';
           const sampleY = rho <= 1 ? by + 52 : by + 132;
           ctx.fillRect(bx + 49, sampleY, 38, 38);
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
           ctx.fillText('ỐNG ĐONG • MẪU VẬT', 282, 244);
           ctx.fillStyle = '#7dd3fc'; ctx.fillText(`V = ${vlabParams.densityVol} cm³`, bx + 24, by + bh + 20);
           ctx.fillStyle = rho <= 1 ? '#34d399' : '#fbbf24';
@@ -1695,7 +1747,7 @@
             if (x === 105) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.stroke();
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter';
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`${vlabParams.soundFreq} Hz • ${vlabParams.soundAmp}% biên độ`, 156, 228);
           for (let i = 0; i < 3; i++) {
             const radius = 48 + ((vlabTime * 30 + i * 28) % 86);
@@ -1706,7 +1758,7 @@
           const tankX = 96, tankY = 28, tankW = 212, tankH = 220;
           ctx.fillStyle = 'rgba(14,165,233,0.32)'; ctx.fillRect(tankX + 4, tankY + 8, tankW - 8, tankH - 12);
           ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.strokeRect(tankX, tankY, tankW, tankH);
-          ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 12px Inter'; ctx.fillText(`ρ = ${vlabParams.liquidRho} kg/m³`, tankX + 28, tankY + 22);
+          ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`ρ = ${vlabParams.liquidRho} kg/m³`, tankX + 28, tankY + 22);
           const pointY = tankY + 30 + (vlabParams.liquidDepth / 5) * 160;
           const centerY = tankY + 30;
           ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(tankX + 92, pointY, 7, 0, Math.PI * 2); ctx.fill();
@@ -1716,7 +1768,7 @@
             const y = pointY - 18 + i * 18;
             drawArrow(ctx, tankX + tankW + 12, y, tankX + tankW + 12 + arrowLen, y, '#fb7185', 2.2, 7);
           }
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`h = ${vlabParams.liquidDepth.toFixed(1)} m`, 330, Math.max(34, pointY - 8));
           ctx.fillStyle = '#fda4af'; ctx.fillText(`p = ${(vlabParams.liquidRho * 10 * vlabParams.liquidDepth / 1000).toFixed(1)} kPa`, 330, Math.min(H - 16, pointY + 28));
           ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(tankX - 18, centerY); ctx.lineTo(tankX - 18, pointY); ctx.stroke();
@@ -1741,22 +1793,22 @@
           ctx.stroke();
           ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
           ctx.beginPath(); ctx.moveTo(left - 8, 128); ctx.lineTo(left + 8, 128); ctx.moveTo(left - 14, 150); ctx.lineTo(left + 14, 150); ctx.stroke();
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter'; ctx.fillText(`${vlabParams.circuitVoltage} V`, 30, 116);
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`${vlabParams.circuitVoltage} V`, 30, 116);
           const drawResistor = (x, y, label, value) => {
             ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
             ctx.fillRect(x, y, 56, 32); ctx.strokeRect(x, y, 56, 32);
-            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11px Inter'; ctx.fillText(`${label} ${value}Ω`, x + 5, y + 20);
+            ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText(`${label} ${value}Ω`, x + 5, y + 20);
           };
           if (vlabParams.circuitMode === 'series') {
             drawResistor(172, top - 16, 'R₁', vlabParams.circuitR1);
             drawResistor(292, top - 16, 'R₂', vlabParams.circuitR2);
-            ctx.fillStyle = '#a7f3d0'; ctx.font = 'bold 13px Inter'; ctx.fillText('Dòng điện như nhau trên mọi phần tử', 115, 252);
+            ctx.fillStyle = '#a7f3d0'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif'; ctx.fillText('Dòng điện như nhau trên mọi phần tử', 115, 252);
           } else {
             drawResistor(206, 84, 'R₁', vlabParams.circuitR1);
             drawResistor(372, 84, 'R₂', vlabParams.circuitR2);
-            ctx.fillStyle = '#a7f3d0'; ctx.font = 'bold 13px Inter'; ctx.fillText('Hiệu điện thế hai nhánh bằng nhau', 135, 252);
+            ctx.fillStyle = '#a7f3d0'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif'; ctx.fillText('Hiệu điện thế hai nhánh bằng nhau', 135, 252);
           }
-          ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px Inter'; ctx.fillText(vlabParams.circuitMode === 'series' ? 'MẠCH NỐI TIẾP' : 'MẠCH SONG SONG', 195, 32);
+          ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(vlabParams.circuitMode === 'series' ? 'MẠCH NỐI TIẾP' : 'MẠCH SONG SONG', 195, 32);
         } else if (activeVlabId === 'v_newton2') {
           const acceleration = vlabParams.newtonForce / vlabParams.newtonMass;
           const t = (vlabTime % 3);
@@ -1765,13 +1817,13 @@
           ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(22, cartY + 34); ctx.lineTo(W - 20, cartY + 34); ctx.stroke();
           ctx.fillStyle = '#0f172a'; ctx.fillRect(22, cartY + 35, W - 42, 28);
           ctx.fillStyle = '#38bdf8'; ctx.fillRect(cartX, cartY, 94, 34);
-          ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 12px Inter'; ctx.fillText(`m = ${vlabParams.newtonMass.toFixed(1)} kg`, cartX + 9, cartY + 21);
+          ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`m = ${vlabParams.newtonMass.toFixed(1)} kg`, cartX + 9, cartY + 21);
           ctx.fillStyle = '#0f172a';
           [cartX + 20, cartX + 74].forEach(wx => { ctx.beginPath(); ctx.arc(wx, cartY + 38, 10, 0, Math.PI * 2); ctx.fill(); });
           drawArrow(ctx, cartX + 94, cartY + 16, cartX + 94 + Math.min(125, 22 + vlabParams.newtonForce * 4), cartY + 16, '#fbbf24', 3, 10);
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter'; ctx.fillText(`F = ${vlabParams.newtonForce} N`, 48, 42);
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText(`F = ${vlabParams.newtonForce} N`, 48, 42);
           ctx.fillStyle = '#a7f3d0'; ctx.fillText(`a = ${acceleration.toFixed(2)} m/s²`, 330, 42);
-          ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter'; ctx.fillText('Mặt phẳng không ma sát', 190, 248);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Mặt phẳng không ma sát', 190, 248);
         } else if (activeVlabId === 'v_doppler') {
           const sourceX = 230, sourceY = 132;
           for (let i = 1; i <= 6; i++) {
@@ -1781,11 +1833,11 @@
             ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(pastX, sourceY, radius, 0, Math.PI * 2); ctx.stroke();
           }
           ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(sourceX, sourceY, 17, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter'; ctx.fillText('🚑', sourceX - 10, sourceY + 4);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('🚑', sourceX - 10, sourceY + 4);
           drawArrow(ctx, sourceX + 18, sourceY - 28, sourceX + 92, sourceY - 28, '#fbbf24', 2.5, 9);
-          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px Inter'; ctx.fillText('Nguồn tiến về phía trước', sourceX - 60, 34);
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Nguồn tiến về phía trước', sourceX - 60, 34);
           ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(474, sourceY, 12, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter'; ctx.fillText('Người nghe', 438, 166);
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px "Be Vietnam Pro", sans-serif'; ctx.fillText('Người nghe', 438, 166);
           ctx.fillStyle = '#7dd3fc'; ctx.fillText(`Phía trước: ${(vlabParams.dopFreq * (340 + vlabParams.dopObserverSpeed) / (340 - vlabParams.dopSourceSpeed)).toFixed(0)} Hz`, 24, 226);
           ctx.fillStyle = '#c4b5fd'; ctx.fillText(`Phía sau: ${(vlabParams.dopFreq * (340 - vlabParams.dopObserverSpeed) / (340 + vlabParams.dopSourceSpeed)).toFixed(0)} Hz`, 284, 226);
         } else if (activeVlabId === 'v_photoelectric') {
@@ -1793,7 +1845,7 @@
           const emits = energy > vlabParams.photoWorkFn;
           const beamColor = wavelengthToRgb(lambda);
           ctx.fillStyle = '#334155'; ctx.fillRect(356, 44, 18, 184);
-          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Inter'; ctx.fillText('KIM LOẠI', 326, 244);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif'; ctx.fillText('KIM LOẠI', 326, 244);
           const photonCount = Math.round(vlabParams.photoIntensity / 14);
           for (let i = 0; i < photonCount; i++) {
             const y = 62 + i * (156 / Math.max(1, photonCount - 1));
@@ -1806,29 +1858,35 @@
               ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(374 + travel, y + Math.sin(vlabTime * 4 + i) * 8, 3.5, 0, Math.PI * 2); ctx.fill();
             }
           }
-          ctx.fillStyle = emits ? '#34d399' : '#fb7185'; ctx.font = 'bold 13px Inter';
+          ctx.fillStyle = emits ? '#34d399' : '#fb7185'; ctx.font = 'bold 13px "Be Vietnam Pro", sans-serif';
           ctx.fillText(emits ? 'Photon đủ năng lượng → electron bật ra' : 'Photon chưa đủ năng lượng để bật electron', 60, 30);
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px Inter';
+          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px "Be Vietnam Pro", sans-serif';
           ctx.fillText(`λ = ${lambda} nm  •  ε = ${energy.toFixed(2)} eV  •  A = ${vlabParams.photoWorkFn.toFixed(1)} eV`, 56, 254);
         }
 
-        vlabAnimId = requestAnimationFrame(tick);
+        ctx.restore();
+        if(activeVlabId!=='free_body')vlabAnimId = requestAnimationFrame(tick);
+        else vlabAnimId=null;
       }
       tick();
     }
 
     document.getElementById('openLabBtn').addEventListener('click', () => {
-      activeVlabGrade = (selectedGrade === '6' || selectedGrade === '7') ? '6-7' : (selectedGrade || '11');
-
-      renderVlabTabs();
-      renderVlabControls();
-      document.getElementById('virtualLabModal').classList.remove('hidden');
-      startVlabLoop();
+      const grade=['6','7'].includes(selectedGrade)?'6-7':(selectedGrade||'11');
+      lab.classList.remove('hidden');
+      const initial=grade===activeVlabGrade?activeVlabId:getVlabFlatIdsForGrade(grade)[0];
+      selectLab(initial,grade);
     });
-    document.getElementById('closeLabBtn').addEventListener('click', () => {
+    ui('closeLabBtn').onclick=()=>{
       stopVlabAnim();
-      document.getElementById('virtualLabModal').classList.add('hidden');
-    });
+      lab.classList.add('hidden');
+      expandLab(false);
+      const url=new URL(location.href);
+      if(url.searchParams.has('lab')){
+        url.searchParams.delete('lab');url.searchParams.delete('grade');
+        history.replaceState(history.state,'',url);
+      }
+    };
 
     // Theme toggle (Light default, optional Dark)
 
@@ -1891,9 +1949,7 @@ function renderVlabObservationGuide() {
   }
   gBox.classList.remove('hidden');
   gBox.innerHTML = `
-    <div class="text-[11px] font-extrabold text-sky-300 mb-1.5 uppercase tracking-wide">
-      🔍 Câu hỏi gợi mở quan sát (CT GDPT 2018)
-    </div>
+    <div>Gợi ý quan sát</div>
     <ul class="list-disc pl-4 space-y-1 text-[11.5px] leading-relaxed text-slate-300">
       ${tips.map(t => `<li>${typeof escapeHtmlSafe === 'function' ? escapeHtmlSafe(t) : t}</li>`).join('')}
     </ul>
@@ -1908,3 +1964,13 @@ if (typeof renderVlabControls === 'function') {
     renderVlabObservationGuide();
   };
 }
+
+// Direct links open an existing lesson without changing the learner's home grade.
+document.addEventListener('DOMContentLoaded',()=>{
+  const params=new URLSearchParams(location.search);
+  const experiment=params.get('lab');
+  if(!VLAB_EXPS.some(e=>e.id===experiment))return;
+  const grade=VLAB_GRADE_GROUPS.find(g=>g.id===params.get('grade'))?.id||'all';
+  lab.classList.remove('hidden');
+  selectLab(experiment,getVlabFlatIdsForGrade(grade).includes(experiment)?grade:'all');
+});
