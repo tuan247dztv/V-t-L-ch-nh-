@@ -31,7 +31,7 @@
   <link rel="preload" href="nunito-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=23.2">
   <link rel="stylesheet" href="utilities.css?v=23.1">
-  <link rel="stylesheet" href="styles.css?v=23.2">
+  <link rel="stylesheet" href="styles.css?v=26.0">
 </head>
 <body class="light-theme">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-activity" viewBox="0 0 24 24">
@@ -209,7 +209,7 @@
   </button>
   <nav id="primary" aria-label="Điều hướng chính">
     <button class="nav-current" id="practiceNav">Luyện tập</button>
-    <button id="openExam764Btn">Đề chuẩn 764</button>
+    <button id="periodNav">Ôn theo kỳ</button>
     <button id="openLabBtn">Thí nghiệm</button>
     <button id="openHandbookBtn">Cẩm nang</button>
     <button id="openHomeworkBtn">Bài tập</button>
@@ -348,7 +348,15 @@
       </div>
 
     </div><div id="gradeTabs" role="group" aria-label="Khối lớp"></div>
-      <div class="curriculum">
+      <div id="studyModes" role="group" aria-label="Cách ôn tập">
+        <button id="chapterMode" aria-controls="chapterPanel" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Theo chương</button>
+        <button id="periodMode" aria-controls="periodPanel" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Ôn lý thuyết theo kỳ</button>
+      </div>
+      <div id="periodPanel" class="curriculum" hidden>
+        <aside><h3>Chọn kỳ kiểm tra</h3><div id="periodList" role="group" aria-label="Kỳ kiểm tra"></div></aside>
+        <section id="periodDetails" aria-live="polite"></section>
+      </div>
+      <div class="curriculum" id="chapterPanel">
         <aside>
           <h3>Danh mục chương</h3>
           <div id="chapterTabs" role="group" aria-label="Lọc chương"></div>
@@ -756,7 +764,7 @@
 
       <!-- Search + Chapter Tabs -->
       <div class="space-y-2.5 mb-3 shrink-0">
-        <input id="hbSearchInput" type="text" placeholder="Tìm công thức, từ khóa..."
+        <input id="hbSearchInput" aria-label="Tra cứu trong lớp đã chọn" type="text" placeholder="Tìm theo tên, công thức hoặc ghi chú trong lớp…"
           class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
         <div id="hbGradeTabs" class="flex flex-wrap gap-1.5 pb-1 border-b border-slate-800/60"></div>
         <div id="hbChapterTabs" class="flex flex-wrap gap-1.5"></div>
@@ -971,11 +979,11 @@
   <script defer src="./data-extra-6-12.js?v=23.1"></script>
   <script defer src="./data-handbook.js?v=23.1"></script>
   <script defer src="./vl-math.js?v=25"></script>
-  <script defer src="./app.js?v=25.0"></script>
+  <script defer src="./data-theory.js?v=26.0"></script>
+  <script defer src="./app.js?v=26.0"></script>
   <script defer src="./experiments.js?v=23.1"></script>
-  <script defer src="./exam-764.js?v=23.1"></script>
   <script defer src="./seasonal-fx.js?v=23.1"></script>
-  <script defer src="./interface.js?v=23.1"></script>
+  <script defer src="./interface.js?v=26.0"></script>
   <script defer src="./stage-3d.js?v=23.1"></script>
   <aside id="loadIssue" role="alert" hidden>Chưa tải đủ dữ liệu học tập. Hãy kiểm tra kết nối và thử lại.
     <button class="btn filled" onclick="location.reload()">Tải lại</button>
@@ -985,8 +993,9 @@
     document.addEventListener('DOMContentLoaded', () => {
       const ready = document.getElementById('totalQuestions').textContent.trim()
         && document.getElementById('gradeTabs').childElementCount
+        && typeof PARTS!=='undefined' && PARTS.some(p=>p.period!=null)
         && typeof window.setHero3dScene === 'function';
-      const key = 'vatly-reload-23';
+      const key = 'vatly-reload-26';
       try {
         if (ready) { sessionStorage.removeItem(key); return; }
         if (navigator.onLine && !sessionStorage.getItem(key)) {

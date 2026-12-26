@@ -1,16 +1,16 @@
-const CACHE_VERSION = 'v25.0';
+const CACHE_VERSION = 'v26.0';
 const CACHE_NAME = `vatly-11-6-12-pwa-${CACHE_VERSION}`;
 
 const APP_SHELL = [
   "./",
   "./vl-math.js?v=25",
-  "./app.js?v=25.0",
+  "./app.js?v=26.0",
   "./apple-touch-icon.png",
   "./config.js?v=23.1",
   "./data-extra-6-12.js?v=23.1",
   "./data-grade11.js?v=23.1",
   "./data-handbook.js?v=23.1",
-  "./exam-764.js?v=23.1",
+  "./data-theory.js?v=26.0",
   "./experiments.js?v=23.1",
   "./be-vietnam-pro-latin-400-normal.woff2",
   "./be-vietnam-pro-latin-500-normal.woff2",
@@ -39,12 +39,12 @@ const APP_SHELL = [
   "./icon-192.png",
   "./icon-512.png",
   "./index.html",
-  "./interface.js?v=23.1",
+  "./interface.js?v=26.0",
   "./logo.svg",
   "./manifest.json",
   "./seasonal-fx.js?v=23.1",
   "./stage-3d.js?v=23.1",
-  "./styles.css?v=23.2",
+  "./styles.css?v=26.0",
   "./utilities.css?v=23.1"
 ];
 

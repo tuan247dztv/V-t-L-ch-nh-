@@ -19,10 +19,7 @@
     ui('assignmentDetails').hidden=!ui('assignmentDetails').hidden;
     ui('showAssignments').setAttribute('aria-expanded',String(!ui('assignmentDetails').hidden));
   };
-  const practice=()=>{
-    if(ui('startScreen').classList.contains('hidden'))ui('homeNavBtn').click();
-    ui('practice').scrollIntoView({block:'start'});
-  };
+  const practice=()=>showMode('chapters');
   ui('practiceNow').onclick=ui('practiceNav').onclick=practice;
   ui('brand').onclick=()=>{
     if(ui('startScreen').classList.contains('hidden'))ui('homeNavBtn').click();
@@ -58,7 +55,7 @@
   modals.forEach(initModal);
   new MutationObserver(changes=>{
     for(const change of changes)for(const m of change.addedNodes){
-      if(m.matches?.('#seasonalThemeModal,#exam764Modal')&&!modals.includes(m)){modals.push(m);initModal(m)}
+      if(m.matches?.('#seasonalThemeModal')&&!modals.includes(m)){modals.push(m);initModal(m)}
     }
   }).observe(document.body,{childList:true});
   document.addEventListener('keydown',e=>{
