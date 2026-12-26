@@ -2047,12 +2047,12 @@ function updateSelectedLeaderboard(){
     #teacherQuiz h3{font:700 1.08rem/1.6 "Be Vietnam Pro",sans-serif;white-space:pre-wrap;margin:8px 0 16px}
     #teacherQuiz .tq-choice{display:block;text-align:left;width:100%;margin:8px 0;padding:12px 14px;white-space:pre-wrap}
     #teacherQuiz .tq-tf{display:flex;align-items:center;gap:8px;border-top:1px solid #e5e3ee;padding:12px 0}
-    #teacherQuiz .tq-tf span{flex:1}#teacherQuiz .tq-tf button{padding:7px 9px}
+    #teacherQuiz .tq-tf>span{flex:1}#teacherQuiz .tq-tf button{padding:7px 9px}
     #teacherQuiz img{display:block;max-width:100%;max-height:320px;object-fit:contain;margin:auto auto 12px}
     #teacherQuiz input{padding:11px;border-radius:10px;border:1px solid #8c88af;background:#fff;color:#181533;width:65%}
     #teacherQuiz .tq-result{padding:13px;border-radius:10px;white-space:pre-wrap;margin-top:12px}
     #teacherQuiz .tq-tot{background:#ffdf75;color:#231e43;padding:10px 20px;font-weight:bold}
-    @media(max-width:570px){#teacherQuiz{font-size:14px}#teacherQuiz .tq-tf{flex-wrap:wrap}#teacherQuiz .tq-tf span{flex-basis:100%}#teacherQuiz .tq-head,#teacherQuiz .tq-main,#teacherQuiz .tq-foot{padding:13px}#teacherQuiz button{padding:8px}}
+    @media(max-width:570px){#teacherQuiz{font-size:14px}#teacherQuiz .tq-tf{flex-wrap:wrap}#teacherQuiz .tq-tf>span{flex-basis:100%}#teacherQuiz .tq-head,#teacherQuiz .tq-main,#teacherQuiz .tq-foot{padding:13px}#teacherQuiz button{padding:8px}}
     </style>
     <div class="tq-head"><strong>${onFinish?'Đề được giao':'Làm thử'} · ${safe(title)}</strong><button id="tqClose">Đóng</button></div>
     <div class="tq-tot" hidden></div><div class="tq-map"></div><div class="tq-main"></div><div class="tq-foot"><button id="tqBack">‹ Trước</button><span id="tqCount"></span><button id="tqNext">Tiếp ›</button><button class="tq-finish">Nộp bài</button></div>`;
@@ -2083,6 +2083,7 @@ function updateSelectedLeaderboard(){
       $('.tq-main').innerHTML=`<p>${safe(q.section||type(q))}</p><h3>Câu ${safe(q.number||i+1)}. ${safe(q.question)}</h3>
       ${q.figure&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(q.figure)?'<img alt="Hình trong đề" src="'+q.figure+'">':''}
       ${controls}${graded?`<div class="tq-result ${ok?'answered':'missed'}"><b>${ok?'Đúng':'Chưa đúng'} · Đáp án ${safe(answer)}</b><br>${safe(q.explanation)}</div>`:''}`;
+      TexView.hydrate($('.tq-main'));
       $('#tqBack').disabled=!i;$('#tqNext').disabled=i===qs.length-1;
       status();
     }
