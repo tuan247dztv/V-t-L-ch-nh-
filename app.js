@@ -2442,162 +2442,155 @@ function updateSelectedLeaderboard(){
     });
 
     // =========================================================================
-    // 13. PHYSICS 11 HANDBOOK (2-COL TEXTBOOK FRACTIONS + CONSTANTS TABLE)
-    // =========================================================================
+    // 13. Cẩm nang và công thức
+    let activeHbGrade=selectedGrade, activeHbChapter, hbTopics=[];
+    const hbModal=ui('handbookModal'), hbSearch=ui('hbSearchInput'), hbPicker=ui('hbPicker');
+    const hbList=ui('hbChapterTabs'), hbBox=ui('hbContent');
 
-    let activeHbGrade = selectedGrade || '11';
-    let activeHbChapter = 'ch1';
-
-    function renderHandbookTabs() {
-      const gradeEl = document.getElementById('hbGradeTabs');
-      if (gradeEl) {
-        gradeEl.innerHTML = '';
-        GRADE_META.forEach(g => {
-          const gb = document.createElement('button');
-          gb.type = 'button';
-          const isAct = activeHbGrade === g.id;
-          gb.className = isAct
-            ? 'px-3 py-1 rounded-lg text-xs font-extrabold bg-sky-500 text-white shadow transition'
-            : 'px-3 py-1 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/60 transition';
-          gb.textContent = g.label;gb.setAttribute('aria-pressed',isAct);
-          gb.addEventListener('click', () => {
-            activeHbGrade = g.id;
-            const firstCh = CHAPTERS.find(c => c.id !== 'all' && (c.grade || '11') === activeHbGrade);
-            activeHbChapter = firstCh ? firstCh.id : 'const';
-            document.getElementById('hbSearchInput').value = '';
-            renderHandbookTabs();
-            renderHandbookContent();
-          });
-          gradeEl.appendChild(gb);
-        });
+    function renderHandbookTabs(){
+      const grades=ui('hbGradeTabs');
+      if(!grades.childElementCount)for(const g of GRADE_META){
+        const b=document.createElement('button');
+        b.type='button';
+        b.dataset.grade=g.id;
+        b.setAttribute('aria-label',g.label);
+        b.innerHTML='<span>Lớp </span>'+escapeHtml(g.id);
+        b.onclick=()=>openHandbook(null,g.id);
+        grades.append(b);
       }
-      const tabsEl = document.getElementById('hbChapterTabs');
-      tabsEl.innerHTML = '';
-      const gradeChs = CHAPTERS.filter(c => c.id !== 'all' && (c.grade || '11') === activeHbGrade);
-      const tabs = gradeChs.map(c => [c.id, c.shortLabel]);
-      tabs.push(['const', '🔢 Hằng số Vật lý']);
-      if (!tabs.some(([id]) => id === activeHbChapter)) activeHbChapter = tabs[0][0];
-      tabs.forEach(([id, lbl]) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isActive = activeHbChapter === id;
-        btn.className = isActive
-          ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 shadow transition'
-          : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition';
-        btn.textContent = lbl;btn.setAttribute('aria-pressed',isActive);
-        btn.addEventListener('click', () => {
-          activeHbChapter = id;
-          document.getElementById('hbSearchInput').value = '';
-          renderHandbookTabs();
-          renderHandbookContent();
-        });
-        tabsEl.appendChild(btn);
+      for(const b of grades.children)b.setAttribute('aria-pressed',b.dataset.grade===activeHbGrade);
+      hbTopics=CHAPTERS.filter(c=>c.grade===activeHbGrade&&c.id!=='all').map(c=>({
+        id:c.id,name:c.shortLabel.replace(/^.*?:\s*/,''),label:chapterName(c)
+      }));
+      ui('hbCount').textContent=hbTopics.length;
+      hbTopics.push({id:'const',name:'Hằng số vật lý',label:'Hằng số vật lý'});
+      hbList.replaceChildren();
+      hbPicker.replaceChildren();
+      hbTopics.forEach(({id,name,label},i)=>{
+        const b=document.createElement('button');
+        b.type='button';
+        b.setAttribute('aria-label',label);
+        b.innerHTML=(id==='const'?ico('atom'):'<span>'+String(i+1).padStart(2,'0')+'</span>')+escapeHtml(name);
+        b.onclick=()=>selectHbTopic(id);
+        hbList.append(b);
+        hbPicker.add(new Option(label,id));
       });
     }
 
-    function stripHtmlTags(h) {
-      return String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    function selectHbTopic(id){
+      activeHbChapter=hbTopics.find(t=>t.id===id)?.id||hbTopics[0].id;
+      hbPicker.value=activeHbChapter;
+      for(const [i,button] of [...hbList.children].entries())
+        button.setAttribute('aria-pressed',hbTopics[i].id===activeHbChapter);
+      hbSearch.value='';
+      hbSearch.placeholder='Tìm kiếm…';
+      renderHandbookContent();
+      const current=hbList.children[hbPicker.selectedIndex];
+      if(current.offsetTop<hbList.scrollTop||current.offsetTop+current.offsetHeight>hbList.scrollTop+hbList.clientHeight)
+        hbList.scrollTop=current.offsetTop-5;
     }
 
-    function renderHandbookContent() {
-      const value=ui('hbSearchInput').value.trim(),query=cleanText(value);
-      const box=ui('hbContent');box.replaceChildren();box.scrollTop=0;
+    function renderHandbookContent(){
+      const value=hbSearch.value.trim(),query=cleanText(value);
       const constants=activeHbChapter==='const';
-      ui('hbPracticeChapterBtn').hidden=constants;
-      ui('hbRecall').hidden=constants||!!query;
-      if(!ui('hbRecall').hidden)renderHandbookRecall();
-      const matches=s=>!query||cleanText(stripHtmlTags(s)).includes(query);
-      const chapters=CHAPTERS.filter(c=>c.grade===activeHbGrade&&c.id!=='all'&&(query||c.id===activeHbChapter));
-      if(!constants)for(const {id} of chapters){
+      const current=hbTopics[hbPicker.selectedIndex];
+      ui('hbTitle').textContent='Lớp '+activeHbGrade+' • '+(query?'Kết quả tìm kiếm':current.name);
+      ui('hbPracticeChapterBtn').hidden=constants||!!query;
+      hbBox.replaceChildren();
+      hbBox.scrollTop=0;
+      // Search across this grade even if the constants view is open.
+      const matches=s=>!query||cleanText(String(s).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ')).includes(query);
+      for(const {id,label} of hbTopics){
+        if(id==='const'||(!query&&id!==activeHbChapter))continue;
         const ch=HANDBOOK_DATA[id];
-        if(!ch)continue;
-        for(const sec of ch.sections||[]){
+        for(const sec of ch?.sections||[]){
           const notes=sec.notes||[];
           const all=matches([ch.title,sec.name,...notes].join(' '));
-          // The original grade 11 data contains trusted formula markup.
-          // The other grades provide plain-text items with their own notes.
+          // Grade 11 supplies local formula markup. Other grades have plain text.
           const rows=[
             ...(sec.formulas||[]),
             ...(sec.items||[]).map(x=>({label:x.t,html:escapeHtml(x.f),hint:x.n}))
           ].filter(f=>all||matches([f.label,f.html,f.hint].join(' ')));
           if(!rows.length)continue;
-          const card=document.createElement('section');
-          card.className='hbPage';
-          card.innerHTML=`<small>${escapeHtml(ch.title)}</small><h4>${escapeHtml(sec.name)}</h4>
-            <dl>${rows.map(f=>`<div><dt>${escapeHtml(f.label)}</dt>
-              <dd class="math-expr">${f.html}</dd>
-              ${f.hint?'<dd>'+escapeHtml(f.hint)+'</dd>':''}</div>`).join('')}</dl>
-            ${notes.length?'<ul>'+notes.map(n=>'<li>'+n+'</li>').join('')+'</ul>':''}`;
+          const section=document.createElement('section');
+          section.className='hbPage';
           if(query){
-            const btn=document.createElement('button');
-            btn.className='compact';btn.textContent='Xem chương này';
-            btn.onclick=()=>openHandbook(id,activeHbGrade);
-            card.append(btn);
+            const go=document.createElement('button');
+            go.className='hbGo';
+            go.innerHTML=escapeHtml(label)+ico('chevron-right');
+            go.onclick=()=>{selectHbTopic(id);hbBox.focus({preventScroll:true})};
+            section.append(go);
           }
-          box.append(card);
+          section.insertAdjacentHTML('beforeend',`
+            <dl class="${rows.some(f=>f.hint)?'hbExplained':'hbFormulas'}" aria-label="${escapeHtml(sec.name)}">
+              ${rows.map(f=>`<div><dt>${escapeHtml(f.label)}</dt>
+                <dd class="math-expr">${f.html}</dd>
+                ${f.hint?'<dd class="hbHint">'+escapeHtml(f.hint)+'</dd>':''}</div>`).join('')}
+            </dl>
+            ${notes.length?`<div class="hbNotes"><h5>${ico('notebook-pen')}Ghi nhớ</h5>
+              <ul>${notes.map(n=>'<li>'+n+'</li>').join('')}</ul></div>`:''}`);
+          hbBox.append(section);
         }
       }
-      if((constants||query)&&PHYSICS_CONSTANTS.some(c=>matches([c.name,c.sym,c.val,c.unit,c.tag].join(' '))))
-        renderConstantsTable(box,query);
-      if(!box.children.length)box.textContent=value?'Không tìm thấy “'+value+'”. Hãy thử từ khóa khác.':'Chương này chưa có ghi chú.';
+      if(constants||query)renderConstantsTable(query,matches);
+      if(!hbBox.children.length){
+        const empty=document.createElement('p');
+        empty.className='hbEmpty';
+        empty.setAttribute('role','status');
+        empty.textContent=value?'Không tìm thấy “'+value+'” trong lớp '+activeHbGrade+'. Hãy thử từ khóa khác.':'Chương này chưa có ghi chú.';
+        hbBox.append(empty);
+      }
     }
 
-
-    function renderHandbookRecall() {
-      const box = document.getElementById('hbRecall');
-      if (!box) return;
-      const chapterId = activeHbChapter === 'const' ? CHAPTERS.find(c=>c.grade===activeHbGrade).id : activeHbChapter;
-      const questions = PARTS.filter(p => p.chapter === chapterId).sort((a,b)=>Number(b.period!=null)-Number(a.period!=null)).flatMap(p => p.questions.map(question => ({ part: p, question }))).slice(0, 3);
-      box.innerHTML = `<div class="flex items-center justify-between gap-2 mb-2"><strong class="text-xs font-extrabold text-indigo-200">Tự kiểm tra nhanh</strong><span class="text-[10px] text-slate-400">Tự trả lời rồi mới mở gợi ý</span></div>${questions.length ? questions.map(({part, question}, index) => `<details class="group border-t border-indigo-300/10 py-2"><summary class="cursor-pointer list-none text-xs font-semibold text-slate-100">${index + 1}. ${escapeHtml(question.question)} <span class="ml-1 text-indigo-300">Mở gợi ý</span></summary><div class="mt-2 rounded-xl bg-slate-950/50 p-2.5 text-xs text-slate-300"><p><strong class="text-emerald-300">Đáp án:</strong> ${escapeHtml(question.options[question.correct] || '')}</p><p class="mt-1"><strong class="text-sky-300">Giải thích:</strong> ${escapeHtml(question.explanation || 'Đối chiếu công thức và điều kiện áp dụng trong phần ghi nhớ.')}</p><p class="mt-1 text-[10px] text-slate-500">${escapeHtml(part.title)}</p></div></details>`).join('') : '<p class="text-xs text-slate-400">Chương này chưa có câu hỏi tự kiểm tra.</p>'}`;
-    }
-
-    function renderConstantsTable(container, query) {
-      const rows = PHYSICS_CONSTANTS.filter(c => !query || cleanText([c.name,c.sym,c.val,c.unit,c.tag].join(" ")).includes(query));
-      const wrap = document.createElement('div');
-      wrap.className = 'rounded-2xl bg-slate-900/90 border border-slate-800 p-4 overflow-x-auto';
-      wrap.innerHTML = `
-        <h4 class="text-sm font-extrabold text-amber-300 mb-3">🔢 Bảng Hằng Số Vật Lý Thông Dụng</h4>
-        <table class="w-full text-left text-xs">
-          <thead>
-            <tr class="text-slate-400 border-b border-slate-800">
-              <th class="py-2 pr-3">Đại lượng</th>
-              <th class="py-2 pr-3">Ký hiệu</th>
-              <th class="py-2 pr-3">Giá trị</th>
-              <th class="py-2 pr-3">Đơn vị</th>
-              <th class="py-2 text-right">Chủ đề</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map(c => `
-              <tr class="border-b border-slate-800/60 hover:bg-slate-800/35">
-                <td class="py-2 pr-3 font-semibold text-white">${escapeHtml(c.name)}</td>
-                <td class="py-2 pr-3 font-serif italic font-bold text-sky-300 text-sm">${escapeHtml(c.sym)}</td>
-                <td class="py-2 pr-3 font-bold text-amber-200">${escapeHtml(c.val)}</td>
-                <td class="py-2 pr-3 text-slate-300">${escapeHtml(c.unit)}</td>
-                <td class="py-2 text-right"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">${escapeHtml(c.tag)}</span></td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-      container.appendChild(wrap);
+    function renderConstantsTable(query,matches){
+      const rows=PHYSICS_CONSTANTS.filter(c=>matches(['Hằng số vật lý',c.name,c.sym,c.val,c.unit,c.tag].join(' ')));
+      if(!rows.length)return;
+      const wrap=document.createElement('section');
+      wrap.className='hbConstants';
+      wrap.innerHTML=`${query?'<h5>Hằng số vật lý</h5>':''}
+        <table aria-label="Hằng số vật lý thông dụng">
+          <thead><tr><th>Đại lượng</th><th>Ký hiệu</th><th>Giá trị</th><th>Đơn vị</th><th>Chủ đề</th></tr></thead>
+          <tbody>${rows.map(c=>`<tr>
+            <th scope="row">${escapeHtml(c.name)}</th>
+            <td>${escapeHtml(c.sym)}</td><td>${escapeHtml(c.val)}</td>
+            <td>${escapeHtml(c.unit)}</td><td>${escapeHtml(c.tag)}</td>
+          </tr>`).join('')}</tbody>
+        </table>`;
+      hbBox.append(wrap);
     }
 
     function openHandbook(chapter,grade=selectedGrade){
       activeHbGrade=grade;
-      const chapters=CHAPTERS.filter(c=>c.grade===grade&&c.id!=='all');
-      activeHbChapter=chapters.find(c=>c.id===chapter)?.id||chapters[0]?.id||'const';
-      ui('hbSearchInput').value='';
-      ui('handbookModal').classList.remove('hidden');
-      renderHandbookTabs();renderHandbookContent();
+      hbModal.classList.remove('hidden');
+      renderHandbookTabs();
+      selectHbTopic(chapter);
+    }
+    function expandHandbook(expanded){
+      hbModal.classList.toggle('labWide',expanded);
+      const btn=ui('hbExpand');
+      btn.setAttribute('aria-pressed',expanded);
+      btn.title=expanded?'Thu nhỏ':'Mở rộng';
+      btn.setAttribute('aria-label',btn.title);
+      btn.innerHTML=ico(expanded?'minimize':'maximize');
+    }
+    function closeHandbook(){
+      hbModal.classList.add('hidden');
+      expandHandbook(false);
     }
     ui('openHandbookBtn').onclick=()=>openHandbook(getSelectedPart().chapter);
-    ui('closeHandbookBtn').onclick=()=>ui('handbookModal').classList.add('hidden');
-    ui('hbSearchInput').oninput=renderHandbookContent;
+    ui('closeHandbookBtn').onclick=closeHandbook;
+    ui('hbExpand').onclick=()=>expandHandbook(!hbModal.classList.contains('labWide'));
+    hbSearch.oninput=renderHandbookContent;
+    hbPicker.onchange=()=>selectHbTopic(hbPicker.value);
+    function stepHbTopic(offset){
+      selectHbTopic(hbTopics[(hbPicker.selectedIndex+offset+hbTopics.length)%hbTopics.length].id);
+    }
+    ui('hbPrev').onclick=()=>stepHbTopic(-1);
+    ui('hbNext').onclick=()=>stepHbTopic(1);
     ui('hbPracticeChapterBtn').onclick=()=>{
       if(activeHbChapter==='const')return;
       if(!ui('quizScreen').classList.contains('hidden')&&!confirm('Rời bài đang làm để chọn chương khác?'))return;
-      ui('handbookModal').classList.add('hidden');
+      closeHandbook();
       stopTimer();chooseUnit(activeHbGrade,activeHbChapter);showScreen('startScreen');
     };
 

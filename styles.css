@@ -268,9 +268,7 @@ body .glass-card button:is([class*="bg-gradient-"],.bg-sky-500,.bg-amber-500,.bg
 #optionsContainer .option-btn[class*="bg-emerald"]{border-color:var(--good);color:var(--good)}
 #optionsContainer .option-btn[class*="bg-rose"]{border-color:var(--bad);color:var(--bad)}
 #optionsContainer .option-btn.opacity-55{opacity:.65}
-#hbContent,#vlabTabs,#hbRecall,#vlabControls,#vlabReadouts,.glass-card .grid>*{min-width:0}
-#hbContent{min-height:180px}
-#hbContent>div{background:var(--surface);border-radius:12px}
+#hbContent,#vlabTabs,#vlabControls,#vlabReadouts,.glass-card .grid>*{min-width:0}
 #hbContent .math-expr,#vlabFormulaBox .math-expr{font-size:1.22rem}
 #hbContent .math-expr{color:var(--ink)}
 #hbGradeTabs button,#vlabGradeTabs button{min-width:64px}
@@ -311,9 +309,8 @@ body .glass-card button:is([class*="bg-gradient-"],.bg-sky-500,.bg-amber-500,.bg
  .glass-card h3.text-lg{font-size:1.1rem}
  .glass-card .text-xs{font-size:.875rem}
  .glass-card .text-2xl{font-size:1.2rem}
- .glass-card #hbPracticeChapterBtn{flex:none;max-width:50%}
- #vlabGradeTabs,#hbGradeTabs,#hbChapterTabs{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding-bottom:6px}
- #vlabGradeTabs button,#hbGradeTabs button,#hbChapterTabs button{flex-shrink:0}
+ #vlabGradeTabs{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding-bottom:6px}
+ #vlabGradeTabs button{flex-shrink:0}
  #vlabTabs{max-height:180px;overflow:auto}
 }
 @media(max-width:720px){
@@ -381,10 +378,6 @@ body .glass-card button:is([class*="bg-gradient-"],.bg-sky-500,.bg-amber-500,.bg
 #teacherAssignmentsBox{margin:0 0 20px;padding:20px}
 #teacherAssignmentsBox h3{color:var(--ink);font-size:1rem}
 #teacherAssignmentsList>div{background:var(--surface)}
-#hbRecall{background:var(--active);max-height:24vh;overflow:auto}
-#hbContent>div[class]{background:var(--surface)}
-#hbContent [class*="grid"]>div{border:none;border-radius:9px}
-#hbContent [class*="grid"]{gap:10px}
 #vlabTabs [class*="uppercase"]{background:none;color:var(--muted);border:none;padding-left:0}
 #vlabTabs button{min-height:33px}
 #vlabTabs>div{align-items:center}
@@ -395,7 +388,6 @@ body.light-theme .glass-card :is([class*="bg-rose-9"],[class*="bg-indigo-9"],[cl
  #practice>.sectionHead{flex-wrap:wrap;gap:10px;justify-content:space-between}
  .search{width:100%}
  #showAssignments{font-size:.8rem;gap:4px}
- #hbRecall{max-height:none;overflow:visible}
  .groupHead small{white-space:normal}
 }
 @media (max-width:420px){#showAssignments .ic{display:none}#practice h2{font-size:1.24rem}#showAssignments{font-size:.765rem}}
@@ -411,8 +403,7 @@ body.light-theme .glass-card :is([class*="bg-rose-9"],[class*="bg-indigo-9"],[cl
 @media(max-width:600px){
   .chapter-tab{font-size:.855rem}
   #showAssignments{min-height:32px}
-  #hbRecall .flex{flex-wrap:wrap}
-  #vlabGradeTabs,#hbGradeTabs,#hbChapterTabs{scrollbar-width:none}
+  #vlabGradeTabs{scrollbar-width:none}
 }
 @media(min-width:931px){
   .curriculum aside{position:sticky;top:22px}
@@ -424,7 +415,7 @@ body.light-theme .glass-card :is([class*="bg-rose-9"],[class*="bg-indigo-9"],[cl
 }
 #handbookModal .math-expr{text-align:left;padding:5px 0}
 #handbookModal .math-expr:not(:has(.math-frac)){line-height:1.6}
-#vlabTabs,#vlabGradeTabs,#hbGradeTabs,#hbChapterTabs{overscroll-behavior:contain}
+#vlabTabs,#vlabGradeTabs{overscroll-behavior:contain}
 #userProgressBanner .text-white,#teacherAssignmentsBox .text-white{color:var(--ink)}
 #userProgressBanner #bannerAvatar{color:white}
 #teacherAssignmentsBox .do-assign-btn{background:var(--cta);color:white}
@@ -698,65 +689,65 @@ main.shell{position:relative;z-index:4}
   .part-card:hover{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(8px)}
 }
 
-/* Virtual lab. Keep the heading outside all scroll regions. */
+/* Virtual lab and handbook. Keep the heading outside all scroll regions. */
 body.modalOpen{overflow:hidden}
-#virtualLabModal{padding:clamp(10px,2.4vh,28px);background:rgb(10 11 35 / 66%)}
-#virtualLabModal>.labWindow{
+:is(#virtualLabModal,#handbookModal){padding:clamp(10px,2.4vh,28px);background:rgb(10 11 35 / 66%)}
+:is(#virtualLabModal,#handbookModal)>.labWindow{
   --pad:clamp(16px,1.65vw,27px);
   display:flex;flex-direction:column;overflow:hidden;
   width:min(1380px,100%);height:min(790px,100%);max-height:100%;padding:0;
   border:2px solid var(--rule);border-radius:23px;box-shadow:none;line-height:1.45
 }
-#virtualLabModal.labWide{padding:0}
-#virtualLabModal.labWide .labWindow{width:100%;height:100%;border:0;border-radius:0}
+:is(#virtualLabModal,#handbookModal).labWide{padding:0}
+:is(#virtualLabModal,#handbookModal).labWide .labWindow{width:100%;height:100%;border:0;border-radius:0}
 .labWindow :is(button,select,input):focus-visible{outline:3px solid var(--blue);outline-offset:1px}
-.labHeader,.labHeader h3,.labTools,.labTopic,.labConsole h4,.labLibrary h4,#vlabGradeTabs{display:flex;align-items:center}
+.labHeader,.labHeader h3,.labTools,.labTopic,.labConsole h4,.labLibrary h4,:is(#vlabGradeTabs,#hbGradeTabs){display:flex;align-items:center}
 .labHeader{padding:15px var(--pad);gap:20px;justify-content:space-between;border-bottom:1px solid var(--line)}
-.labHeader h3#labName{gap:12px;font-size:clamp(1.2rem,1.7vw,1.55rem);letter-spacing:-.035em;line-height:1.15}
-#labName span{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#ffdc59;border:2px solid var(--stroke);color:var(--stroke);transform:rotate(-7deg)}
-#labName .ic{width:23px;height:23px;stroke-width:2.2}
+.labHeader h3:is(#labName,#hbName){gap:12px;font-size:clamp(1.2rem,1.7vw,1.55rem);letter-spacing:-.035em;line-height:1.15}
+:is(#labName,#hbName) span{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#ffdc59;border:2px solid var(--stroke);color:var(--stroke);transform:rotate(-7deg)}
+:is(#labName,#hbName) .ic{width:23px;height:23px;stroke-width:2.2}
 /* Keep chapter headings plain. Only actionable controls have a frame. */
 .labWindow{--lab-border:#777699}
 body.light-theme .labWindow{--lab-border:#b2b1ce}
-#vlabGradeTabs{position:relative;gap:6px;flex-wrap:nowrap;padding:3px;overflow-x:auto;scrollbar-width:none}
-#vlabGradeTabs button,#vlabTabs button,#virtualLabModal #labPicker{
+:is(#vlabGradeTabs,#hbGradeTabs){position:relative;gap:6px;flex-wrap:nowrap;padding:3px;overflow-x:auto;scrollbar-width:none}
+:is(#vlabGradeTabs,#hbGradeTabs) button,:is(#vlabTabs,#hbChapterTabs) button,:is(#virtualLabModal,#handbookModal) :is(#labPicker,#hbPicker){
   cursor:pointer;border:1px solid var(--lab-border);background-color:var(--surface);color:var(--ink)
 }
-#vlabGradeTabs button:focus-visible,#vlabTabs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-#vlabTabs button::after{
+:is(#vlabGradeTabs,#hbGradeTabs) button:focus-visible,:is(#vlabTabs,#hbChapterTabs) button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+:is(#vlabTabs,#hbChapterTabs) button::after{
   content:"";width:7px;height:7px;margin:0 3px 0 auto;flex:none;
   border-right:1.7px solid currentColor;border-top:1.7px solid currentColor;
   transform:rotate(45deg);color:var(--blue)
 }
-#vlabTabs button[aria-pressed=true]::after{
+:is(#vlabTabs,#hbChapterTabs) button[aria-pressed=true]::after{
   width:6px;height:11px;border-width:0 2px 2px 0;border-style:solid;color:inherit;margin-top:-3px
 }
-#vlabGradeTabs button{min-width:0;padding:7px clamp(8px,.85vw,15px);white-space:nowrap;font-weight:650;font-size:.87rem;color:var(--body)}
+:is(#vlabGradeTabs,#hbGradeTabs) button{min-width:0;padding:7px clamp(8px,.85vw,15px);white-space:nowrap;font-weight:650;font-size:.87rem;color:var(--body)}
 
-#vlabGradeTabs button[aria-pressed=true],#vlabTabs button[aria-pressed=true]{background:var(--cta);color:#fff;border-color:var(--cta)}
-#vlabGradeTabs button[aria-pressed=false]:hover,#vlabTabs button[aria-pressed=false]:hover,#virtualLabModal #labPicker:hover{
+:is(#vlabGradeTabs,#hbGradeTabs) button[aria-pressed=true],:is(#vlabTabs,#hbChapterTabs) button[aria-pressed=true]{background:var(--cta);color:#fff;border-color:var(--cta)}
+:is(#vlabGradeTabs,#hbGradeTabs) button[aria-pressed=false]:hover,:is(#vlabTabs,#hbChapterTabs) button[aria-pressed=false]:hover,:is(#virtualLabModal,#handbookModal) :is(#labPicker,#hbPicker):hover{
   background-color:var(--active);border-color:var(--blue);color:var(--blue)
 }
 .labTools{gap:8px}
-#virtualLabModal :is(.labTools,.labTopic) button{display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid var(--line);border-radius:11px;color:var(--body)}
-#virtualLabModal :is(.labTools,.labTopic) button:hover{color:var(--blue);border-color:var(--blue)}
-#virtualLabModal #closeLabBtn{background:var(--soft);color:var(--ink)}
-#virtualLabModal #closeLabBtn:hover{background:#ffdae3;color:#81162e;border-color:#ed92a4}
+:is(#virtualLabModal,#handbookModal) :is(.labTools,.labTopic) button{display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid var(--line);border-radius:11px;color:var(--body)}
+:is(#virtualLabModal,#handbookModal) :is(.labTools,.labTopic) button:hover{color:var(--blue);border-color:var(--blue)}
+:is(#virtualLabModal,#handbookModal) :is(#closeLabBtn,#closeHandbookBtn){background:var(--soft);color:var(--ink)}
+:is(#virtualLabModal,#handbookModal) :is(#closeLabBtn,#closeHandbookBtn):hover{background:#ffdae3;color:#81162e;border-color:#ed92a4}
 .labBody,.labDesk,.labContent,.labStage,.labScreen,.labConsole,.labLibrary{min-height:0;min-width:0}
 .labBody{flex:1;display:grid;grid-template-columns:clamp(213px,18.5vw,260px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .labLibrary{display:flex;flex-direction:column;border-right:1px solid var(--line);background:color-mix(in srgb,var(--soft) 68%,var(--surface));padding:19px 0 0}
 .labLibrary h4{gap:9px;font:900 1.16rem var(--round);padding:0 20px 10px}
 .labLibrary h4 span{color:var(--blue);background:var(--active);font:700 .8rem var(--mono);padding:2px 7px;border-radius:7px}
-#vlabTabs,.labConsole,.labContent,.labDesk{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-#vlabTabs{position:relative;overflow-y:auto;max-height:none;padding:4px 11px 16px}
-#vlabTabs p{margin:17px 9px 5px;font-size:.75rem;color:var(--muted);font-weight:650}
-#vlabTabs p:first-child{margin-top:6px}
-#vlabTabs button{width:100%;min-height:44px;display:flex;align-items:center;text-align:left;gap:8px;padding:9px 10px;font-size:.865rem;font-weight:600;color:var(--body);margin-bottom:7px}
-#vlabTabs button span{font:600 .74rem var(--mono);opacity:.8}
+:is(#vlabTabs,#hbChapterTabs),.labConsole,.labContent,.labDesk{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:is(#vlabTabs,#hbChapterTabs){position:relative;overflow-y:auto;max-height:none;padding:4px 11px 16px}
+:is(#vlabTabs,#hbChapterTabs) p{margin:17px 9px 5px;font-size:.75rem;color:var(--muted);font-weight:650}
+:is(#vlabTabs,#hbChapterTabs) p:first-child{margin-top:6px}
+:is(#vlabTabs,#hbChapterTabs) button{width:100%;min-height:44px;display:flex;align-items:center;text-align:left;gap:8px;padding:9px 10px;font-size:.865rem;font-weight:600;color:var(--body);margin-bottom:7px}
+:is(#vlabTabs,#hbChapterTabs) button span{font:600 .74rem var(--mono);opacity:.8}
 .labDesk{padding:0 var(--pad) var(--pad);display:flex;flex-direction:column}
 .labTopic{gap:8px;padding:17px 0}
 #vlabTitle{font:900 clamp(1.19rem,1.65vw,1.55rem)/1.25 var(--round);margin-right:auto}
-#labPicker{display:none}
+:is(#labPicker,#hbPicker){display:none}
 .labContent{flex:1;display:grid;grid-template-columns:minmax(0,1.87fr) minmax(285px,1fr);grid-template-rows:minmax(0,1fr);gap:var(--pad)}
 .labStage{display:flex;flex-direction:column;gap:12px}
 .labScreen{display:grid;flex:1;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);border-radius:18px;overflow:hidden;background-color:#0e1830;background-image:linear-gradient(#a0bbff0c 1px,transparent 1px),linear-gradient(90deg,#a0bbff0c 1px,transparent 1px);background-size:26px 26px;background-position:center}
@@ -794,60 +785,60 @@ body.light-theme .labWindow{--lab-border:#b2b1ce}
 #vlabGuideBox li+li{margin-top:8px}
 #vlabGuideBox>div{font-size:.9rem;font-weight:700;margin-bottom:7px;color:var(--blue)}
 @media(max-width:1120px){
- .labHeader{gap:10px}.labHeader h3#labName{font-size:1.1rem;gap:8px}
- #vlabGradeTabs button{font-size:.8rem;padding-inline:8px}
+ .labHeader{gap:10px}.labHeader h3:is(#labName,#hbName){font-size:1.1rem;gap:8px}
+ :is(#vlabGradeTabs,#hbGradeTabs) button{font-size:.8rem;padding-inline:8px}
  #vlabReadouts{grid-template-columns:1fr 1fr;row-gap:14px;padding:10px 0}#vlabReadouts>div:nth-child(3){border:none}
 }
 @media(max-width:999px),(max-height:545px){
  .labBody{grid-template-columns:minmax(0,1fr)}
  .labLibrary{display:none}
- #labPicker{display:block;min-width:0;flex:1;font-size:.93rem;font-weight:650;min-height:40px;padding-left:10px}
+ :is(#labPicker,#hbPicker){display:block;min-width:0;flex:1;font-size:.93rem;font-weight:650;min-height:40px;padding-left:10px}
  .labTopic{flex-wrap:wrap;padding:11px 0}
  #vlabTitle{width:100%;order:3;font-size:1.12rem}
  .labHeader{flex-wrap:wrap;padding:10px 16px}
- #vlabGradeTabs{order:3;width:100%}#vlabGradeTabs button{flex:1}
+ :is(#vlabGradeTabs,#hbGradeTabs){order:3;width:100%}:is(#vlabGradeTabs,#hbGradeTabs) button{flex:1}
  .labTools{margin-left:auto}
- #labName span{width:32px;height:32px;border-radius:10px}
+ :is(#labName,#hbName) span{width:32px;height:32px;border-radius:10px}
 }
 @media(max-width:740px),(max-height:545px){
- #virtualLabModal{padding:0}
- #virtualLabModal>.labWindow{height:100%;width:100%;border:0;border-radius:0;--pad:14px}
+ :is(#virtualLabModal,#handbookModal){padding:0}
+ :is(#virtualLabModal,#handbookModal)>.labWindow{height:100%;width:100%;border:0;border-radius:0;--pad:14px}
  .labDesk{overflow-y:auto}
  .labContent{display:flex;flex-direction:column;flex:none}
  .labScreen{flex:none;aspect-ratio:52/27;border-radius:14px;width:100%}
  .labConsole{overflow:visible;padding:3px 0 22px}
- #virtualLabModal #labExpand{display:none}
+ :is(#virtualLabModal,#handbookModal) :is(#labExpand,#hbExpand){display:none}
  #vlabReadouts{row-gap:10px}
  #vlabReadouts small{margin-bottom:2px}
  #vlabControls .forceGrid button{font-size:.88rem}
  .labHeader{padding:9px 12px;gap:8px}
  .labTopic{padding:12px 0;gap:7px}
- #vlabGradeTabs button{min-height:36px}
- #vlabGradeTabs{gap:4px;padding:3px}
+ :is(#vlabGradeTabs,#hbGradeTabs) button{min-height:36px}
+ :is(#vlabGradeTabs,#hbGradeTabs){gap:4px;padding:3px}
  #vlabTitle{font-size:1.1rem}
 }
 @media(max-height:545px) and (min-width:741px){
  .labContent{display:grid;grid-template-rows:auto}
  .labHeader{flex-wrap:nowrap}
- #vlabGradeTabs{order:0;width:auto}
+ :is(#vlabGradeTabs,#hbGradeTabs){order:0;width:auto}
  .labTools{order:3}
 }
 @media(max-width:355px){
- #vlabGradeTabs{gap:3px}
- #vlabGradeTabs button{font-size:.76rem}
- .labHeader h3#labName{font-size:1rem}
- .labHeader #labName span{display:none}
+ :is(#vlabGradeTabs,#hbGradeTabs){gap:3px}
+ :is(#vlabGradeTabs,#hbGradeTabs) button{font-size:.76rem}
+ .labHeader h3:is(#labName,#hbName){font-size:1rem}
+ .labHeader :is(#labName,#hbName) span{display:none}
 }
 
 html:has(body.modalOpen){overflow:hidden}
 #virtualLabModal .labScreen{background-color:#0e1830;background-image:linear-gradient(#a0bbff0b 1px,transparent 1px),linear-gradient(90deg,#a0bbff0b 1px,transparent 1px);background-size:26px 26px;background-position:center}
-#vlabTabs button[aria-pressed=true]:hover{background:var(--cta);color:white}
-#vlabGradeTabs button,#vlabTabs button{transition:border-color .14s,background-color .14s}
-#vlabGradeTabs button{flex-shrink:0}
+:is(#vlabTabs,#hbChapterTabs) button[aria-pressed=true]:hover{background:var(--cta);color:white}
+:is(#vlabGradeTabs,#hbGradeTabs) button,:is(#vlabTabs,#hbChapterTabs) button{transition:border-color .14s,background-color .14s}
+:is(#vlabGradeTabs,#hbGradeTabs) button{flex-shrink:0}
 @media(max-width:580px){
- #vlabGradeTabs button{padding-inline:4px;min-width:32px;flex:1 0 auto}
- #vlabGradeTabs button span{display:none}
- #vlabGradeTabs button[aria-pressed=true] span{display:inline}
+ :is(#vlabGradeTabs,#hbGradeTabs) button{padding-inline:4px;min-width:32px;flex:1 0 auto}
+ :is(#vlabGradeTabs,#hbGradeTabs) button span{display:none}
+ :is(#vlabGradeTabs,#hbGradeTabs) button[aria-pressed=true] span{display:inline}
  #vlabReadouts small{font-size:.75rem}
  #vlabReadouts strong{font-size:.85rem}
  #vlabReadouts{padding-block:9px}
@@ -856,8 +847,8 @@ html:has(body.modalOpen){overflow:hidden}
  #vlabControls .forceGrid button{min-height:42px}
 }
 @media(max-width:340px){
- #vlabGradeTabs button[aria-pressed=true] span{display:none}
- #vlabGradeTabs button{min-width:29px;padding-inline:3px}
+ :is(#vlabGradeTabs,#hbGradeTabs) button[aria-pressed=true] span{display:none}
+ :is(#vlabGradeTabs,#hbGradeTabs) button{min-width:29px;padding-inline:3px}
 }
 /* Practice and term review */
 #studyModes{display:flex;gap:26px;align-items:stretch;border-bottom:1px solid var(--line);margin-top:15px}
@@ -876,7 +867,7 @@ html:has(body.modalOpen){overflow:hidden}
 .termHeading{display:flex;align-items:center;gap:18px;background-color:var(--active);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:25px 25px;padding:22px 26px}
 .termHeading>span{display:grid;place-items:center;width:52px;height:56px;background:var(--yellow);border:2px solid var(--stroke);border-radius:13px;flex:none;transform:rotate(-8deg);color:var(--stroke)}
 .termHeading .ic{width:30px;height:30px}
-.termHeading small,.hbPage small{font-size:.86rem;color:var(--blue);font-weight:670}
+.termHeading small{font-size:.86rem;color:var(--blue);font-weight:670}
 .termHeading h3{font:900 clamp(1.4rem,2vw,1.8rem)/1.25 var(--round);letter-spacing:-.035em;color:var(--ink)}
 #periodDetails ul{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:23px 26px;color:var(--body)}
 #periodDetails li{display:flex;align-items:center;gap:10px;font-size:.956rem;font-weight:550}
@@ -884,19 +875,6 @@ html:has(body.modalOpen){overflow:hidden}
 .termActions{display:flex;flex-wrap:wrap;align-items:center;gap:9px 22px;padding:0 26px}
 .termActions strong{margin-left:auto;color:var(--good);font-size:.91rem}
 #periodDetails p{margin:20px 26px;color:var(--muted);font-size:.86rem;line-height:1.6}
-#handbookModal{z-index:105}
-#handbookModal #hbContent{min-height:min(24dvh,190px)}
-#hbGradeTabs button,#hbChapterTabs button{padding:8px 12px;border:1px solid var(--line);color:var(--body);background:var(--soft)}
-#hbGradeTabs [aria-pressed=true],#hbChapterTabs [aria-pressed=true]{color:white;background:var(--cta);border-color:var(--cta)}
-#hbChapterTabs [aria-pressed=true]{background:var(--yellow);color:var(--stroke);border-color:var(--stroke)}
-.hbPage h4{font-size:1.12rem;margin:3px 0 12px;color:var(--ink)}
-.hbPage dl{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin:0}
-.hbPage dl>div{padding:13px 0;border-top:1px solid var(--line);min-width:0}
-.hbPage dt{font-size:.94rem;color:var(--blue);font-weight:680}
-.hbPage dd{margin:0;font-size:.9rem;line-height:1.6;color:var(--body);overflow-wrap:anywhere}
-.hbPage dd.math-expr{overflow:auto;white-space:normal}
-.hbPage ul{list-style:disc;padding:12px 12px 12px 24px;font-size:.92rem;color:var(--body)}
-.hbPage .compact{color:var(--blue);background:var(--active)}
 @media(max-width:980px){
  #periodList{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  #periodList button{justify-content:center;padding:9px 5px;text-align:center;font-size:.9rem}
@@ -916,12 +894,105 @@ html:has(body.modalOpen){overflow:hidden}
  .termActions .btn{font-size:.92rem;padding:11px 14px}
  .termActions strong{margin:0;width:100%}
  #periodDetails p{margin:15px 16px}
- #periodDetails ul,.hbPage dl{grid-template-columns:1fr}
- #handbookModal #hbContent{min-height:0}
- .hbPage dl>div{padding:12px 0}
+ #periodDetails ul{grid-template-columns:1fr}
 }
 
 
 .wholeTermLabel{display:flex;align-items:center;gap:10px;width:fit-content;margin:10px 26px 0;padding:8px 0;cursor:pointer;color:var(--blue);font-size:.95rem;font-weight:650}
 .wholeTermLabel input{accent-color:var(--cta);width:19px;height:19px;cursor:pointer}
 @media(max-width:680px){.wholeTermLabel{margin:8px 16px 0}}
+/* Handbook reading pane */
+#handbookModal{z-index:105}
+#hbName{white-space:nowrap}
+#hbChapterTabs button:last-child{margin-top:18px;color:var(--blue)}
+#hbChapterTabs button:last-child[aria-pressed=true]{color:white}
+#hbChapterTabs button .ic{width:17px;height:17px}
+#hbTitle{font:900 clamp(1.2rem,1.7vw,1.55rem)/1.24 var(--round);letter-spacing:-.025em;margin-right:auto}
+#handbookModal .labDesk{overflow:hidden}
+.hbActions{display:flex;align-items:center;gap:14px;margin-bottom:17px}
+.hbFind{position:relative;display:flex;align-items:center;flex:1;min-width:0}
+.hbFind .ic{position:absolute;left:13px;width:18px;color:var(--muted);pointer-events:none}
+#hbSearchInput{width:100%;min-width:0;font-size:.94rem;padding:9px 12px 9px 40px;border:1px solid var(--lab-border);background:var(--surface);height:42px;color:var(--ink)}
+#hbSearchInput::placeholder{color:var(--muted)}
+#hbPracticeChapterBtn{height:42px;padding:0 16px;gap:5px;font-weight:650;font-size:.9rem;letter-spacing:0;border-radius:11px;background:var(--cta);color:white;white-space:nowrap}
+#hbPracticeChapterBtn:hover{filter:brightness(.92)}
+#hbPracticeChapterBtn .ic{width:16px;margin-right:3px}
+#hbContent{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--lab-border) transparent;scrollbar-gutter:stable;padding-right:8px;margin-right:-8px}
+#hbContent:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.hbPage+.hbPage,.hbPage+.hbConstants{margin-top:20px}
+.hbPage dl{margin:0;background:var(--soft);border-radius:16px;padding:3px 22px}
+body:not(.light-theme) .hbPage dl{background:#101731;--line:#303856}
+.hbFormulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px}
+.hbPage dl>div{padding:16px 0;min-width:0}
+.hbFormulas>div:nth-child(n+3),.hbExplained>div+div{border-top:1px solid var(--line)}
+.hbPage dt{font-weight:660;font-size:.99rem;color:var(--blue);line-height:1.5}
+.hbPage dd{margin:0}
+#hbContent .math-expr{font-size:1.31rem;white-space:normal;overflow-wrap:anywhere;line-height:1.65;padding:5px 0 0;scrollbar-width:thin}
+.hbExplained>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 30px}
+.hbHint{grid-area:1 / 2 / 3 / 3;align-self:center;color:var(--body);font-size:.97rem;line-height:1.75}
+.hbNotes{margin-top:18px;padding:0 4px 6px}
+.hbNotes h5,.hbConstants h5{display:flex;align-items:center;gap:8px;font:900 1.13rem var(--round);margin-bottom:8px}
+.hbNotes .ic{color:var(--blue)}
+.hbNotes ul{list-style:disc;padding-left:23px;color:var(--body);font-size:.94rem;line-height:1.65}
+.hbNotes li::marker{color:var(--blue)}
+.hbNotes li+li{margin-top:7px}
+.hbGo{display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:700;margin-bottom:7px}
+.hbGo .ic{width:17px;color:var(--blue)}
+.hbEmpty{padding:24px;text-align:center;overflow-wrap:anywhere;color:var(--muted)}
+.hbConstants table{width:100%;border-collapse:collapse;font-size:.94rem;text-align:left;color:var(--body)}
+.hbConstants :is(th,td){padding:13px 10px;border-bottom:1px solid var(--line)}
+.hbConstants thead th{position:sticky;top:0;background:var(--soft);color:var(--ink)}
+.hbConstants tbody th{font-weight:580}
+.hbConstants tbody td:first-of-type{color:var(--blue);font:italic 700 1.18rem Georgia,serif}
+.hbConstants tbody td:nth-of-type(2){font-weight:650;color:var(--ink)}
+@media(max-width:999px),(max-height:545px){
+ #hbTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #handbookModal .labTopic{flex-wrap:nowrap}
+ #hbPicker{width:0;text-overflow:ellipsis}
+ #handbookModal .labHeader{flex-wrap:wrap}
+ #hbGradeTabs{width:100%;order:3}
+}
+@media(max-width:740px),(max-height:545px){
+ #handbookModal .labDesk{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ #handbookModal .labTopic{padding:10px 0}
+ .hbActions{gap:8px;margin-bottom:11px}
+ #hbSearchInput{font-size:1rem;padding-left:32px;padding-right:5px;height:40px}
+ .hbFind .ic{left:9px;width:16px}
+ #hbPracticeChapterBtn{height:40px;font-size:.87rem;padding:0 11px}
+ #hbPracticeChapterBtn span{display:none}
+ .hbPage dl{display:block;padding:0 14px;border-radius:13px}
+ .hbPage dl>div{display:block;padding:14px 0}
+ .hbPage dl>div+div{border-top:1px solid var(--line)}
+ .hbPage dt{font-size:.94rem}
+ #hbContent .math-expr{font-size:1.2rem}
+ .hbPage .hbHint{font-size:.92rem;margin-top:7px}
+ #hbContent{scrollbar-gutter:auto;margin:0;padding:0}
+ .hbConstants table,.hbConstants tbody{display:block}
+ .hbConstants thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .hbConstants tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+ .hbConstants :is(td,th){padding:0;border:0}
+ .hbConstants tbody th{width:100%}
+ .hbConstants td:last-child{color:var(--muted);font-size:.8rem}
+}
+@media(max-width:420px){
+ #handbookModal #hbName{font-size:1.01rem;gap:7px}
+ #hbPracticeChapterBtn .ic{display:none}
+ #hbSearchInput{font-size:.92rem}
+}
+@media(max-height:545px) and (min-width:741px){
+ #handbookModal .labHeader{flex-wrap:nowrap}
+ #hbGradeTabs{width:auto;order:0}
+ #handbookModal .labDesk{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:14px}
+ .hbActions{margin:0}
+ #hbContent{grid-column:1/-1}
+}
+html:has(#handbookModal:not(.hidden)){scrollbar-gutter:auto}
+@media(max-height:545px) and (min-width:560px) and (max-width:740px){
+ #handbookModal .labHeader{flex-wrap:nowrap}
+ #hbGradeTabs{width:auto;order:0;flex:1}
+ #hbGradeTabs button[aria-pressed] span,#hbPracticeChapterBtn .ic{display:none}
+ #hbGradeTabs button{min-width:30px;padding:4px;flex:1}
+ #handbookModal .labDesk{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:10px}
+ .hbActions{margin:0}
+ #hbContent{grid-column:1/-1}
+}

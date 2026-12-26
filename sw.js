@@ -1,10 +1,10 @@
-const CACHE_VERSION = 'v26.0';
+const CACHE_VERSION = 'v26.1';
 const CACHE_NAME = `vatly-11-6-12-pwa-${CACHE_VERSION}`;
 
 const APP_SHELL = [
   "./",
   "./vl-math.js?v=25",
-  "./app.js?v=26.0",
+  "./app.js?v=26.1",
   "./apple-touch-icon.png",
   "./config.js?v=23.1",
   "./data-extra-6-12.js?v=23.1",
@@ -44,7 +44,7 @@ const APP_SHELL = [
   "./manifest.json",
   "./seasonal-fx.js?v=23.1",
   "./stage-3d.js?v=23.1",
-  "./styles.css?v=26.0",
+  "./styles.css?v=26.1",
   "./utilities.css?v=23.1"
 ];
 

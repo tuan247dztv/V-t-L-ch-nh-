@@ -31,7 +31,7 @@
   <link rel="preload" href="nunito-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css?v=23.2">
   <link rel="stylesheet" href="utilities.css?v=23.1">
-  <link rel="stylesheet" href="styles.css?v=26.0">
+  <link rel="stylesheet" href="styles.css?v=26.1">
 </head>
 <body class="light-theme">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-activity" viewBox="0 0 24 24">
@@ -751,37 +751,42 @@
     </div>
   </div>
 
-  <!-- PHYSICS 11 HANDBOOK & FORMULAS MODAL -->
-  <div id="handbookModal" class="hidden fixed inset-0 z-50 bg-slate-950/85  flex items-center justify-center p-3 sm:p-4">
-    <div class="glass-card rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col p-5 sm:p-6 pop-in border border-amber-400/30">
-      <div class="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-slate-800 shrink-0">
-        <div>
-          <h3 class="text-lg font-black text-white">Cẩm nang và công thức</h3>
-          <p class="text-xs text-slate-400">Chọn lớp và chương để tra cứu kiến thức.</p>
+  <!-- Handbook shares the lab's window, navigation and compact layout. -->
+  <div id="handbookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-labelledby="hbName">
+    <div class="glass-card labWindow">
+      <div class="labHeader">
+        <h3 id="hbName"><span><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span>Cẩm nang và công thức</h3>
+        <div id="hbGradeTabs" aria-label="Chọn lớp" role="group"></div>
+        <div class="labTools">
+          <button id="hbExpand" title="Mở rộng" aria-label="Mở rộng" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg></button>
+          <button id="closeHandbookBtn" title="Đóng" aria-label="Đóng"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
-        <button id="closeHandbookBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold shrink-0">✕</button>
       </div>
-
-      <!-- Search + Chapter Tabs -->
-      <div class="space-y-2.5 mb-3 shrink-0">
-        <input id="hbSearchInput" aria-label="Tra cứu trong lớp đã chọn" type="text" placeholder="Tìm theo tên, công thức hoặc ghi chú trong lớp…"
-          class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400" />
-        <div id="hbGradeTabs" class="flex flex-wrap gap-1.5 pb-1 border-b border-slate-800/60"></div>
-        <div id="hbChapterTabs" class="flex flex-wrap gap-1.5"></div>
-      </div>
-
-      <!-- Scrollable Content -->
-      <div id="hbContent" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
-      <section id="hbRecall" class="shrink-0 mt-3 rounded-2xl border border-indigo-400/25 bg-indigo-950/30 p-3" aria-live="polite"></section>
-
-      <div class="pt-3 mt-3 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <span class="text-[11px] text-slate-400">Mục tiêu hoàn thành từ 80% số câu hỏi.</span>
-        <button id="hbPracticeChapterBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-xs shadow transition">
-          Luyện tập chương này
-        </button>
+      <div class="labBody">
+        <aside class="labLibrary">
+          <h4>Chương <span id="hbCount"></span></h4>
+          <div id="hbChapterTabs" role="group" aria-label="Danh sách chương và hằng số"></div>
+        </aside>
+        <div class="labDesk">
+          <div class="labTopic">
+            <select id="hbPicker" aria-label="Chọn chương hoặc hằng số"></select>
+            <h4 id="hbTitle"></h4>
+            <button id="hbPrev" aria-label="Mục trước" title="Mục trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button id="hbNext" aria-label="Mục tiếp theo" title="Mục tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <div class="hbActions">
+            <label class="hbFind">
+              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="hbSearchInput" type="search" aria-label="Tìm công thức, ghi chú và hằng số trong lớp" autocomplete="off">
+            </label>
+            <button id="hbPracticeChapterBtn" class="btn filled" type="button" aria-label="Luyện tập chương này"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Luyện tập<span>chương này</span></button>
+          </div>
+          <div id="hbContent" role="region" aria-labelledby="hbTitle" tabindex="0"></div>
+        </div>
       </div>
     </div>
   </div>
+
 
   <!-- INTERACTIVE VIRTUAL PHYSICS LAB MODAL -->
   <div id="virtualLabModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-labelledby="labName">
@@ -980,7 +985,7 @@
   <script defer src="./data-handbook.js?v=23.1"></script>
   <script defer src="./vl-math.js?v=25"></script>
   <script defer src="./data-theory.js?v=26.0"></script>
-  <script defer src="./app.js?v=26.0"></script>
+  <script defer src="./app.js?v=26.1"></script>
   <script defer src="./experiments.js?v=23.1"></script>
   <script defer src="./seasonal-fx.js?v=23.1"></script>
   <script defer src="./interface.js?v=26.0"></script>
