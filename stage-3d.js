@@ -39,14 +39,15 @@
     return textures[name]=el;
   }
   const meta={
-    atom:['Vật lý hạt nhân','Mô hình nguyên tử','E = mc²','E = Δm·c²','Các hạt đỏ và xanh trong hạt nhân tượng trưng cho proton và neutron. Những đường tròn là quỹ đạo minh họa theo mô hình cổ điển.'],
-    solar:['Thiên văn học','Hệ Mặt Trời','F = ma','F = G·m₁m₂/r²','So sánh tốc độ chuyển động của các hành tinh ở những khoảng cách khác nhau đến Mặt Trời. Kích thước và khoảng cách đã được thu gọn để dễ quan sát.'],
-    spring:['Cơ học','Con lắc lò xo','F = −kx','x = A cos(ωt + φ)    ·    T = 2π√(m/k)','Khi vật đi qua vị trí cân bằng, tốc độ đạt cực đại. Tại hai biên, vật đổi chiều chuyển động.'],
-    wave:['Sóng cơ','Giao thoa sóng','v = λf','v = λ·f','Hai nguồn cùng pha phát sóng tạo ra những vùng dao động mạnh xen kẽ với những vùng dao động yếu. Hãy xoay mặt sóng để quan sát.'],
-    dipole:['Điện trường','Điện trường của hai điện tích trái dấu','F = qE','F = k·|q₁q₂|/r²','Các chấm sáng cho biết chiều đường sức từ điện tích dương sang điện tích âm.'],
-    gas:['Vật lý nhiệt','Chuyển động nhiệt của phân tử khí','pV = nRT','pV = nRT','Các phân tử khí chuyển động theo nhiều hướng. Va chạm của chúng với thành bình tạo ra áp suất.']
+   cube:['Hình học không gian','Hình lập phương','a² + b² = c²','V = a³     ·     S = 6a²     ·     d = a√3','Tám đỉnh được nối bởi mười hai cạnh bằng nhau. Xoay hình để nhìn đường chéo nối hai đỉnh đối diện.'],
+   tetra:['Hình học không gian','Tứ diện đều','V = a³√2/12','S = a²√3     ·     V = a³√2/12','Bốn mặt đều là tam giác đều. Điểm giữa hình cách đều bốn đỉnh.'],
+   pyramid:['Hình học không gian','Chóp đáy vuông','V = ⅓Sh','V = a²h/3','Đoạn nối đỉnh với tâm đáy là chiều cao. Thể tích bằng một phần ba hình hộp có cùng đáy và chiều cao.'],
+   prism:['Hình học không gian','Lăng trụ đứng','V = Sh','V = S đáy × h','Hai đáy là hai tam giác bằng nhau và nằm trong hai mặt phẳng song song. Ba mặt bên là các hình chữ nhật.'],
+   oct:['Hình học không gian','Bát diện đều','Đ − C + M = 2','6 đỉnh − 12 cạnh + 8 mặt = 2','Ghép hai hình chóp tứ giác đều bằng nhau theo đáy. Mỗi đỉnh là đầu mút của bốn cạnh.'],
+   ball:['Hình học không gian','Mặt cầu','S = 4πr²','S = 4πr²    ·    V = 4πr³/3','Các điểm trên mặt cầu cách tâm cùng một khoảng r. Xoay các đường tròn lớn để nhìn mặt cắt qua tâm.']
   };
-  let W=0,H=0,scale=1,scene='atom',t=0,pitch=0,yaw=0,autoX=0,autoY=0;
+
+  let W=0,H=0,scale=1,scene='cube',t=0,pitch=0,yaw=0,autoX=0,autoY=0;
   let paused=motion.matches,dragging=null,visible=true,frame=0,previous=0,hoverX=0,hoverY=0;
   let cy,sy,cx,sx,primitives=[];
   const order=Array.from(choice.options,o=>o.value);
@@ -70,6 +71,8 @@
   }
   const pathOf=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
   function drawPrimitive(p){
+    if(p.kind===2){ctx.beginPath();p.path.forEach(a=>ctx.lineTo(a.x,a.y));ctx.closePath();
+      const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,p.ink+'98');grad.addColorStop(1,p.ink+'24');ctx.fillStyle=grad;ctx.fill();return}
     if(p.kind===1){
       const {v,r,color,label}=p;
       ctx.drawImage(texture(color),v.x-r,v.y-r,r*2,r*2);
@@ -94,95 +97,37 @@
     draw(-width*.112,-width*.31,width*.12,'#ffffffac');
     if(p.flush)ctx.lineCap='round';
   }
-  function atom(){
-    const orbitColors=['violet','blue','pink'];
-    const electrons=['gold','mint','gold'];
-    for(let j=0;j<3;j++){
-      const az=j*PI/3-.24+.06*sin(t*.54),inc=1.17+.035*sin(t*.43+j);
-      function orbit(angle){
-        const x=188*cos(angle),y=188*sin(angle)*cos(inc);
-        return [x*cos(az)-y*sin(az),x*sin(az)+y*cos(az),188*sin(angle)*sin(inc)];
-      }
-      // The projected depth on a circular orbit is A cos θ + B sin θ.
-      // Split at the two exact zeroes to shade continuous arcs without seams.
-      const A=project(orbit(0)).z,B=project(orbit(PI/2)).z;
-      const zero=Math.atan2(-A,B), depth=hypot(A,B);
-      const path=pathOf(144,u=>project(orbit(zero+TAU*u)));
-      const ring={kind:0,path,color:orbitColors[j],width:11.8*scale};
-      primitives.push({...ring,start:0,end:144,z:-depth*.65});
-      primitives.push({...ring,start:0,end:72,z:depth*.65,flush:true});
-      const v=project(orbit(t*(.72+.06*j)+[.36,3.1,5.94][j]));
-      primitives.push({kind:1,z:v.z< -20?-depth*.65+1:depth*.65+1,v,r:21*v.k,color:electrons[j]});
-    }
-    // Interlocking nucleons on two staggered rings with a central pair.
-    for(let i=0;i<8;i++){
-      let a=i*PI/2+(i>=4?PI/4:0)+t*.22;
-      const x=41*cos(a), y=41*sin(a), z=i>=4?23:-23;
-      sphere([x,.84*y-.54*z,.54*y+.84*z],29.4,i%2?'red':'blue');
-    }
-    sphere([0,-23,37],29.4,'red');sphere([0,23,-37],29.4,'blue');
-  }
-  function solar(){
-    sphere([0,0,0],40,'gold');
-    [75,109,152,189].forEach((r,i)=>{
-      const orbit=a=>[r*cos(a),r*sin(a)*.5,r*sin(a)*.866];
-      line(pathOf(105,u=>orbit(u*TAU)),'#8795c2',2,true);
-      sphere(orbit(t*1.45*(75/r)**1.5+i*1.62),[9,14,18,12][i],['metal','pink','blue','red'][i]);
+  function poly(points,edges,faces=[]){
+    const inks=['violet','mint','pink','blue','gold'];
+    faces.forEach((f,i)=>{
+      const path=f.map(j=>project(points[j]));
+      primitives.push({kind:2,path,z:path.reduce((v,p)=>v+p.z,0)/path.length,ink:colors[inks[i%5]][1]})
     });
+    edges.forEach(([i,j,k])=>line([points[i],points[j]],inks[k],12));
+    points.forEach((p,i)=>sphere(p,19,['gold','pink','mint','blue','violet','gold','pink','mint'][i]));
   }
-  function spring(){
-    const y=98+42*sin(t*2.9);
-    line([[-77,-160,0],[77,-160,0]],'metal',18);
-    line(pathOf(216,u=>[45*sin(u*TAU*9),-155+(y+128)*u,45*cos(u*TAU*9)]),'violet',10);
-    line(pathOf(80,u=>[98*cos(TAU*u),98,98*sin(TAU*u)]),'#b79941',2,true);
-    sphere([0,y,0],40,'red');
-  }
-  // Precompute stationary phases. Only the common time term changes per frame.
-  let field;
-  function wave(){
-    const sample=(x,z)=>{
-      const a=.078*hypot(x-62,z),b=.078*hypot(x+62,z);
-      return {point:[x,0,z],s:19*(sin(a)+sin(b)),c:19*(cos(a)+cos(b))};
-    };
-    if(!field){
-      field=[];
-      for(let i=0;i<=26;i++){
-        field.push(pathOf(45,u=>sample(300*u-150,10*(i-13))));
-        field.push(pathOf(45,u=>sample(11*(i-13),260*u-130)));
-      }
-    }
-    const sn=sin(3*t),cs=cos(3*t);
-    const move=p=>{p.point[1]=p.s*cs-p.c*sn;return p.point};
-    field.forEach((row,i)=>line(row.map(move),i%2?'#2699d7':'#7555ee',i%2?1.75:2.6,true));
-    sphere(move(sample(-62,0)),8,'pink');sphere(move(sample(62,0)),8,'pink');
-  }
-  function dipole(){
-    sphere([-135,0,0],38,'red','+');sphere([135,0,0],38,'blue','−');
-    for(let j=0;j<9;j++){
-      const a=j*TAU/9;
-      const path=u=>[-135*cos(PI*u),135*sin(PI*u)*cos(a),135*sin(PI*u)*sin(a)];
-      line(pathOf(50,path),'violet',4);
-      sphere(path((t*.29+j*.37)%1),8,'gold');
-    }
-  }
-  function gas(){
-    for(const i of [-1,1])for(const j of [-1,1]){
-      line([[-124,i*100,j*100],[124,i*100,j*100]],'violet',4);
-      line([[124*i,-100,j*100],[124*i,100,j*100]],'violet',4);
-      line([[124*i,j*100,-100],[124*i,j*100,100]],'violet',4);
-    }
-    const reflect=x=>Math.abs((x%4)-2)-1;
-    for(let i=1;i<=28;i++){
-      const at=(n,s)=>reflect(i*n+t*(1+.47*sin(i*s)));
-      sphere([114*at(1.618,3),90*at(2.248,5),90*at(.278,8)],10,['mint','gold','blue','pink'][i%4]);
-    }
-  }
-  const scenes={atom,solar,spring,wave,dipole,gas};
+  const scenes={
+    cube(){
+      const P=Array.from({length:8},(_,i)=>[1,2,4].map(n=>i&n?102:-102));
+      poly(P,P.flatMap((_,i)=>[1,2,4].flatMap((j,k)=>i&j?[]:[[i,i+j,k]])),[[0,1,3,2],[4,5,7,6],[0,4,5,1],[2,6,7,3],[0,2,6,4],[1,3,7,5]]);
+      for(let i=0;i<14;i++)line([P[0].map(x=>x+204*i/14),P[0].map(x=>x+204*(i+.51)/14)],'gold',4);
+      sphere([0,0,0],11,'gold')
+    },
+    tetra(){poly([[94,-94,94],[-94,-94,-94],[94,94,-94],[-94,94,94]],[[0,1,0],[2,3,0],[1,2,1],[0,3,1],[0,2,2],[1,3,2]],[[0,1,2],[0,1,3],[0,2,3],[1,2,3]])},
+    pyramid(){const p=[[0,-152,0],[-118,84,-118],[118,84,-118],[118,84,118],[-118,84,118]];
+      poly(p,Array.from({length:4},(_,i)=>[[0,i+1,i%2],[i+1,(i+1)%4+1,2]]).flat(),[[0,1,2],[0,2,3],[0,3,4],[0,4,1],[1,2,3,4]]);
+      line([p[0],[0,84,0]],'gold',4);sphere([0,84,0],9,'gold')},
+    prism(){poly([-100,100].flatMap(y=>[0,1,2].map(j=>[124*cos(j*TAU/3),y,124*sin(j*TAU/3)])),[[0,1,0],[1,2,0],[0,2,0],[3,4,1],[4,5,1],[3,5,1],[0,3,2],[1,4,2],[2,5,2]],[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[0,2,5,3]])},
+    oct(){const p=[[0,-171,0],[0,171,0],[171,0,0],[0,0,171],[-171,0,0],[0,0,-171]],e=[],f=[];
+      for(let j=2;j<6;j++){let n=j===5?2:j+1;e.push([0,j,0],[1,j,1],[j,n,2]);f.push([0,j,n],[1,j,n])}poly(p,e,f)},
+    ball(){sphere([0,0,0],18,'gold');for(let j=0;j<8;j++){let a=j*PI/8;line(pathOf(120,f=>[156*cos(TAU*f)*cos(a),156*sin(TAU*f),156*cos(TAU*f)*sin(a)]),j%2?'blue':'violet',5)}
+      line(pathOf(120,f=>[156*cos(TAU*f),0,156*sin(TAU*f)]),'pink',10);line([[0,0,0],[156,0,0]],'mint',6);sphere([156,0,0],15,'mint')}
+  };
+
   function paint(){
     if(!W||!H)return;
     ctx.clearRect(0,0,W,H);
-    autoX={atom:.058*sin(t*.47),spring:.2,wave:.53,gas:.33,solar:.14,dipole:.15}[scene];
-    autoY={atom:.087*cos(t*.44),spring:.25,wave:.37,gas:.52,solar:.12,dipole:.1}[scene]+(scene==='gas'?t*.17:0);
+    autoX=.43+.12*sin(.43*t);autoY=.68+t*.26;
     cy=cos(yaw+autoY+hoverX);sy=sin(yaw+autoY+hoverX);cx=cos(pitch+autoX+hoverY);sx=sin(pitch+autoX+hoverY);
     primitives.length=0;
     scenes[scene]();
@@ -259,21 +204,13 @@
     else pitch+=e.key==='ArrowUp'?.16:-.16;
     paint();
   };
-  // Preserve the topic-to-model link of the original lesson browser.
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest('#gradeTabs button,#chapterTabs button,.part-card');
-    if(!btn)return;
-    const label=btn.textContent.toLowerCase();
-    if(btn.closest('#gradeTabs')||label.includes('tất cả'))return setHero3dScene(({6:'solar',7:'wave',8:'gas',9:'dipole',10:'spring',11:'spring',12:'atom'})[selectedGrade]);
-    const key=/thiên văn|mặt trời/.test(label)?'solar':/hạt nhân|phóng xạ/.test(label)?'atom':/nhiệt|áp suất|khí lí/.test(label)?'gas':/sóng|âm thanh|quang|ánh sáng|thấu kính/.test(label)?'wave':/điện|từ trường|nam châm|ôm/.test(label)?'dipole':'spring';
-    setHero3dScene(key);
-  });
+  document.querySelector('#gradeTabs').addEventListener('click',()=>setHero3dScene(({6:'cube',7:'prism',8:'pyramid',9:'ball',10:'tetra',11:'oct',12:'ball'})[selectedGrade]));
   new ResizeObserver(size).observe(canvas);
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas);
   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',sync);
   motion.addEventListener('change',()=>pause(motion.matches));
-  setHero3dScene('atom');size();pause(paused);
+  setHero3dScene('cube');size();pause(paused);
 })();
 
 // Delegate subtle tilt only to the lesson under the pointer.

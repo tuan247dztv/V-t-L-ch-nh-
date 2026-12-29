@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vật Lý 11 &amp; 6–12 • Ôn Tập &amp; Thí Nghiệm Ảo | thanhtuan.click/vatly</title>
-  <meta name="description" content="Hệ thống học tập Vật Lý 11 &amp; 6–12 bám sát CT GDPT 2018: ngân hàng câu hỏi kèm lời giải, các thí nghiệm ảo tương tác trực quan, sổ tay công thức và ôn tập offline PWA." />
-  <meta name="keywords" content="Vật Lý 11, Vật Lý 6-12, CT GDPT 2018, thí nghiệm ảo, trắc nghiệm vật lý, ôn thi vật lý" />
-  <meta name="author" content="thanhtuan.click/vatly" />
-  <link rel="canonical" href="https://thanhtuan.click/vatly/" />
+  <title>Toán học 6–12 · Bài tập, công thức và đồ thị | thanhtuan.click/toan</title>
+  <meta name="description" content="Học Toán từ lớp 6 đến lớp 12 với bài tập có lời giải, đồ thị tương tác, hình học không gian và sổ tay công thức.">
+  <meta name="author" content="thanhtuan.click/toan" />
+  <link rel="canonical" href="https://thanhtuan.click/toan/" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://thanhtuan.click/vatly/" />
-  <meta property="og:title" content="Vật Lý 11 &amp; 6–12 • Ôn Tập &amp; Thí Nghiệm Ảo" />
-  <meta property="og:description" content="Học Vật Lý trực quan với các thí nghiệm ảo, ngân hàng câu hỏi kèm lời giải và sổ tay công thức bám sát CT GDPT 2018." />
-  <meta property="og:image" content="https://thanhtuan.click/vatly/icon-512.png" />
+  <meta property="og:url" content="https://thanhtuan.click/toan/" />
+  <meta property="og:title" content="Toán học 6–12 · Bài tập, công thức và đồ thị">
+  <meta property="og:description" content="Học Toán từ lớp 6 đến lớp 12 với bài tập có lời giải, đồ thị tương tác, hình học không gian và sổ tay công thức.">
+  <meta property="og:image" content="https://thanhtuan.click/toan/icon-512.png" />
   <meta property="og:locale" content="vi_VN" />
 
   <!-- PWA & Icons -->
@@ -22,7 +21,7 @@
   <meta name="theme-color" content="#7355ee" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Vật Lý 6–12" />
+  <meta name="apple-mobile-web-app-title" content="Toán học 6–12" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
@@ -34,11 +33,12 @@
   <link rel="stylesheet" href="styles.css?v=26.1">
   <link rel="stylesheet" href="learning.css?v=36">
   <link rel="stylesheet" href="quiz.css?v=37">
+<link rel="stylesheet" href="math.css?v=1">
 <style>.bar{position:relative}#brand:after{content:"";border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);width:8px;height:8px;margin:0 6px 4px 1px}#ttMenu{position:absolute;left:0;top:93%;z-index:300;background:#fff;color:#171732;border:2px solid #24203b;border-radius:16px;padding:7px;box-shadow:2px 4px #221e3b}#ttMenu a{display:block;padding:10px 20px;font-size:16px;font-weight:700;border-radius:10px;color:inherit}#ttMenu a:hover{background:#ede8ff}body:not(.light-theme) #ttMenu{color:white;background:#24233e}body:not(.light-theme) #ttMenu a:hover{background:#6551da}</style><style>
  @media(max-width:600px){.brand#brand{gap:4px}.brand#brand:after{margin-right:0}}
  </style></head>
 <body class="light-theme">
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-activity" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.3M12 12h.3M16 12h.3M8 17h.3M12 17h.3M16 17h.3"/></symbol><symbol id="i-activity" viewBox="0 0 24 24">
   <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
 </symbol><symbol id="i-atom" viewBox="0 0 24 24">
   <circle cx="12" cy="12" r="1" />
@@ -202,20 +202,15 @@
 <canvas aria-hidden="true" id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
 <header class="mast">
  <div class="shell bar">
-  <button class="brand" id="brand" aria-haspopup="true" aria-expanded="false" aria-controls="ttMenu" aria-label="Vật Lý 6–12, chuyển môn">
-    <svg class="logotype" viewBox="0 0 58 58" aria-hidden="true">
-     <g transform="rotate(-10 29 29)" stroke="#191833" stroke-width="2.8"><rect x="6" y="6" width="46" height="46" rx="14" fill="#191833"/><rect x="4" y="3" width="46" height="46" rx="14" fill="#ffda4a"/>
-     <g transform="rotate(15 27 26)" fill="none" stroke-width="2.2">
-     <ellipse cx="27" cy="26" rx="7" ry="18"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(60 27 26)"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(-60 27 26)"/>
-     <circle cx="27" cy="26" r="2.6" fill="#191833"/></g></g>
-    </svg>
-    <span>Vật Lý <b>6–12</b></span>
+  <button class="brand" id="brand" aria-haspopup="true" aria-expanded="false" aria-controls="ttMenu" aria-label="Toán học 6–12, chuyển môn">
+<svg xmlns="http://www.w3.org/2000/svg" class="logotype" viewBox="0 0 58 58" aria-hidden="true"><g transform="rotate(-9 29 29)" stroke="#191833" stroke-width="2.7"><rect x="7" y="7" width="46" height="46" rx="14" fill="#191833"/><rect x="4" y="3" width="46" height="46" rx="14" fill="#ffdc56"/><path d="M13 20Q15 15 20 16H40M22 17Q22 28 17 37M34 16Q30 38 35 37Q39 37 40 34" fill="none" stroke-width="4.3" stroke-linecap="round"/></g></svg>
+    <span>Toán học <b>6–12</b></span>
   </button>
   <div id="ttMenu" hidden><a href="../">⌂　Trang chủ</a><a href="../toan/">π　Toán học</a><a href="../vatly/">⚛　Vật lý</a><a href="../hoso/">☆　Hồ sơ chung</a></div><nav id="primary" aria-label="Điều hướng chính">
     <button class="nav-current" id="practiceNav">Luyện tập</button>
     <button id="periodNav">Ôn theo kỳ</button>
     <button id="learnStart" data-learn="overview">Học liệu</button>
-    <button id="openLabBtn">Thí nghiệm</button>
+    <button id="openLabBtn">Công cụ</button>
     <button id="openHandbookBtn">Cẩm nang</button>
     <button id="openHomeworkBtn">Bài tập</button>
     <button id="openWrongBookBtn">Câu hay sai <span id="wrongCountBadge" hidden>0</span></button>
@@ -243,26 +238,26 @@
   <section id="startScreen">
     <div class="hero">
       <div class="heroCopy">
-        <div class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>GDPT 2018 <span>•</span> KẾT NỐI TRI THỨC</div>
-        <h1>Học Vật lý<br><em>thật thú vị!</em>
+        <div class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>GDPT 2018 <span>•</span> TOÁN HỌC 6–12</div>
+        <h1>Học Toán<br><em>thật thú vị!</em>
           <svg class="bolt" viewBox="0 0 80 94" aria-hidden="true">
             <path d="M33 7 8 55l26-2-9 35 47-55-27 2L61 7Z" fill="#191833" stroke="#191833" stroke-linejoin="round" stroke-width="5"/>
             <path d="M30 3 5 51l26-2-9 35 47-55-27 2L58 3Z" fill="#ffda42" stroke="#191833" stroke-linejoin="round" stroke-width="4"/>
             <path d="M33 11 19 37" stroke="white" stroke-width="5" stroke-linecap="round"/>
           </svg>
         </h1>
-        <p>Khám phá <strong id="totalQuestions"></strong> câu hỏi và <strong id="totalLabs"></strong> thí nghiệm ảo từ lớp 6 đến lớp 12. Tự tay xoay mô hình 3D, quan sát và thử sức với từng bài học.</p>
+        <p>Khám phá <strong id="totalQuestions"></strong> câu hỏi và <strong id="totalLabs"></strong> bài học từ lớp 6 đến lớp 12. Xoay hình không gian, vẽ đồ thị và tự kiểm tra từng bước giải.</p>
         <div class="heroActions">
           <button class="btn filled" id="practiceNow"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Luyện tập ngay</button>
-          <button class="btn heroSecondary" id="heroLab"><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg>Thí nghiệm ảo</button>
+          <button class="btn heroSecondary" id="heroLab"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>Máy tính</button>
         </div>
-        <div class="learnQuick"><button data-learn="studio"><svg class="ic"><use href="#i-flask-conical"/></svg>Thực hành 3D</button>
-          <button data-learn="book"><svg class="ic"><use href="#i-book-open"/></svg>SGK tương tác</button>
+        <div class="learnQuick"><button data-learn="plot"><svg class="ic"><use href="#i-activity"/></svg>Vẽ đồ thị</button>
+          <button data-learn="book"><svg class="ic"><use href="#i-book-open"/></svg>Bài học</button>
           <button data-learn="map"><svg class="ic"><use href="#i-orbit"/></svg>Sơ đồ công thức</button>
         </div>
       </div>
       <div id="modelHome">
-       <section id="hero3dStage" aria-label="Mô hình Vật lý 3D">
+       <section id="hero3dStage" aria-label="Mô hình Toán học 3D">
         <div class="modelView">
           <svg class="scribbles" viewBox="0 0 620 400" aria-hidden="true">
             <g stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -276,7 +271,7 @@
               <circle cx="140" cy="365" r="6" fill="#ffde57"/>
             </g>
           </svg>
-          <span id="formulaDoodle" aria-hidden="true">E = mc²</span>
+          <span id="formulaDoodle" aria-hidden="true">a² + b² = c²</span>
           <canvas id="hero3dCanvas" tabindex="0" aria-label="Kéo hoặc dùng các phím mũi tên để xoay mô hình 3D"></canvas>
           <div class="dragTip"><svg class="ic" aria-hidden="true"><use href="#i-rotate-3d"/></svg> Kéo để xoay</div>
         </div>
@@ -284,10 +279,7 @@
           <button id="modelPause" aria-label="Tạm dừng chuyển động"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
           <button id="modelPrev" aria-label="Mô hình trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
           <label class="chooseModel"><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg><select aria-label="Chọn mô hình 3D" id="modelChoice">
-            <option value="atom">Nguyên tử</option><option value="solar">Hệ Mặt Trời</option>
-            <option value="spring">Con lắc lò xo</option><option value="wave">Giao thoa sóng</option>
-            <option value="dipole">Điện trường</option><option value="gas">Khí lí tưởng</option>
-          </select><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></label>
+<option value="cube">Lập phương</option><option value="tetra">Tứ diện đều</option><option value="pyramid">Chóp vuông</option><option value="prism">Lăng trụ</option><option value="oct">Bát diện</option><option value="ball">Mặt cầu</option>          </select><svg class="ic" aria-hidden="true"><use href="#i-chevron-down"/></svg></label>
           <button id="modelNext" aria-label="Mô hình tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
           <button id="showModels" title="Phóng to và xem công thức" aria-label="Phóng to mô hình 3D"><svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg></button>
         </div>
@@ -296,8 +288,7 @@
       </div>
     </div>
     <div class="ticker" aria-label="Công thức tiêu biểu từ lớp 6 đến lớp 12">
-      <div class="formulaLoop"><div><span><b>Lớp 6</b> P = 10·m <svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><b>Lớp 7</b> v = s/t <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>Lớp 8</b> Fₐ = d·V <svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg></span><span><b>Lớp 9</b> I = U/R <svg class="ic" aria-hidden="true"><use href="#i-circuit-board"/></svg></span><span><b>Lớp 10</b> F = m·a <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span><span><b>Lớp 11</b> T = 2π√(m/k) <svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg></span><span><b>Lớp 12</b> E = Δm·c² <svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span></div><div aria-hidden="true"><span><b>Lớp 6</b> P = 10·m <svg class="ic" aria-hidden="true"><use href="#i-orbit"/></svg></span><span><b>Lớp 7</b> v = s/t <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span><b>Lớp 8</b> Fₐ = d·V <svg class="ic" aria-hidden="true"><use href="#i-waves"/></svg></span><span><b>Lớp 9</b> I = U/R <svg class="ic" aria-hidden="true"><use href="#i-circuit-board"/></svg></span><span><b>Lớp 10</b> F = m·a <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg></span><span><b>Lớp 11</b> T = 2π√(m/k) <svg class="ic" aria-hidden="true"><use href="#i-atom"/></svg></span><span><b>Lớp 12</b> E = Δm·c² <svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span></div></div>
-    </div>
+<div class="formulaLoop"><div><span><b>Lớp 6</b> P = 2(a + b) <svg class="ic"><use href="#i-calc"/></svg></span><span><b>Lớp 7</b> V = abc <svg class="ic"><use href="#i-box"/></svg></span><span><b>Lớp 8</b> a² + b² = c² <svg class="ic"><use href="#i-activity"/></svg></span><span><b>Lớp 9</b> C = 2πr <svg class="ic"><use href="#i-orbit"/></svg></span><span><b>Lớp 10</b> Δ = b² − 4ac <svg class="ic"><use href="#i-notebook-pen"/></svg></span><span><b>Lớp 11</b> sin²x + cos²x = 1 <svg class="ic"><use href="#i-waves"/></svg></span><span><b>Lớp 12</b> ∫ x dx = x²/2 + C <svg class="ic"><use href="#i-book-open"/></svg></span></div><div><span><b>Lớp 6</b> P = 2(a + b) <svg class="ic"><use href="#i-calc"/></svg></span><span><b>Lớp 7</b> V = abc <svg class="ic"><use href="#i-box"/></svg></span><span><b>Lớp 8</b> a² + b² = c² <svg class="ic"><use href="#i-activity"/></svg></span><span><b>Lớp 9</b> C = 2πr <svg class="ic"><use href="#i-orbit"/></svg></span><span><b>Lớp 10</b> Δ = b² − 4ac <svg class="ic"><use href="#i-notebook-pen"/></svg></span><span><b>Lớp 11</b> sin²x + cos²x = 1 <svg class="ic"><use href="#i-waves"/></svg></span><span><b>Lớp 12</b> ∫ x dx = x²/2 + C <svg class="ic"><use href="#i-book-open"/></svg></span></div></div></div>
 <!-- Logged-in Student Progress Banner -->
       <div id="userProgressBanner" class="hidden mb-5 rounded-2xl bg-gradient-to-r from-sky-950/90 via-indigo-950/80 to-slate-900/90 border border-sky-400/30 p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -309,7 +300,7 @@
               <div class="flex items-center gap-2">
                 <span id="bannerName" class="text-sm sm:text-base font-extrabold text-white">Học sinh</span>
                 <span id="bannerClass" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">11A1</span>
-                <span id="bannerRank" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Tân binh Vật lý</span>
+                <span id="bannerRank" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Tân binh Toán học</span>
               </div>
               <p class="text-xs text-slate-300 mt-0.5">
                 Hoàn thành đạt chuẩn: <strong id="bannerMastered" class="text-emerald-400">0/16</strong> phần
@@ -331,7 +322,7 @@
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-lg">🔔</div>
           <div>
-            <div class="text-sm font-extrabold text-white">Bắt buộc bật thông báo để làm bài & nhận đề giáo viên giao</div>
+            <div class="text-sm font-extrabold text-white">Bật thông báo khi có bài mới</div>
             <p id="notifGateSubtext" class="text-xs text-slate-300">Bấm nút bên cạnh rồi chọn <strong>Cho phép (Allow)</strong> để hệ thống báo ngay khi giáo viên giao bài mới.</p>
           </div>
         </div>
@@ -359,7 +350,7 @@
     </div><div id="gradeTabs" role="group" aria-label="Khối lớp"></div>
       <div id="studyModes" role="group" aria-label="Cách ôn tập">
         <button id="chapterMode" aria-controls="chapterPanel" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>Theo chương</button>
-        <button id="periodMode" aria-controls="periodPanel" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Ôn lý thuyết theo kỳ</button>
+        <button id="periodMode" aria-controls="periodPanel" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Ôn tập theo kỳ</button>
       </div>
       <div id="periodPanel" class="curriculum" hidden>
         <aside><h3>Chọn kỳ kiểm tra</h3><div id="periodList" role="group" aria-label="Kỳ kiểm tra"></div></aside>
@@ -383,13 +374,9 @@
       <div id="startLeaderboard" class="overflow-x-auto"></div>
       <p id="lbSyncStatus"></p>
     </section>
-    <section class="gallery">
-      <h2>Các nhà vật lý</h2>
-      <div id="scientistStrip"></div>
-    </section>
     <footer>
-      <a href="https://thanhtuan.click/vatly" rel="noopener noreferrer" target="_blank">thanhtuan.click/vatly</a>
-      <span>Vật Lý 6–12 · Kết nối tri thức</span>
+      <a href="https://thanhtuan.click/toan" rel="noopener noreferrer" target="_blank">thanhtuan.click/toan</a>
+      <span>Toán học 6–12 · Bùi Thanh Tuấn</span>
       <button id="pwa-install-fab" onclick="openDownloadAppModal()" style="display:none"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Cài ứng dụng</button>
     </footer>
   </section>
@@ -422,7 +409,7 @@
               </div>
               <div class="q-view">
                 <div id="expCanvasWrap"><canvas id="expCanvas" width="1040" height="568" role="img"></canvas></div>
-                <div id="graphCard" class="hidden"><canvas id="questionGraphCanvas" width="1120" height="410" role="img" aria-label="Đồ thị sóng của đề bài"></canvas></div>
+                <div id="graphCard" class="hidden"><canvas id="questionGraphCanvas" width="1120" height="410" role="img" aria-label="Đồ thị của đề bài"></canvas></div>
               </div>
               <div class="q-tools">
                 <button id="qPlay" aria-label="Dừng minh họa"></button>
@@ -553,7 +540,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Lớp</label>
-            <input id="regClassName" type="text" maxlength="10" value="" placeholder="Ví dụ 6A1" required
+            <input id="regClassName" type="text" maxlength="10" required value="" placeholder="Ví dụ 6A1"
               class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
           </div>
         </div>
@@ -684,12 +671,7 @@
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Chương / Chủ đề</label>
             <select id="hwChapter" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-400">
-              <option value="Chương 1: Dao động">Chương 1: Dao động</option>
-              <option value="Chương 2: Sóng">Chương 2: Sóng (Cơ, Điện từ, Ánh sáng)</option>
-              <option value="Chương 3: Điện trường">Chương 3: Điện trường</option>
-              <option value="Chương 4: Dòng điện - Mạch điện">Chương 4: Dòng điện - Mạch điện</option>
-              <option value="Bài tập tổng hợp">Bài tập tổng hợp / Đề kiểm tra</option>
-            </select>
+<option value="Bài tập tổng hợp">Bài tập tổng hợp</option>            </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Tên bài tập / Ghi chú</label>
@@ -738,30 +720,6 @@
     </div>
   </div>
 
-  <div id="learnModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" aria-labelledby="learnName">
-    <div id="learnWindow">
-      <div class="learnHead">
-        <h3 id="learnName"><span><svg class="ic"><use href="#i-book-open"/></svg></span>Học liệu Vật lý</h3>
-        <div id="learnTabs" role="group" aria-label="Chế độ học">
-          <button data-learn="overview">Tổng quát</button>
-          <button data-learn="book">SGK tương tác</button>
-          <button data-learn="map">Sơ đồ công thức</button>
-          <button data-learn="library">Mô phỏng</button><button data-learn="studio">Thực hành 3D</button>
-        </div>
-        <div class="learnTools">
-          <button id="learnWide" aria-label="Mở rộng" title="Mở rộng"><svg class="ic"><use href="#i-maximize"/></svg></button>
-          <button id="closeLearn" aria-label="Đóng" title="Đóng"><svg class="ic"><use href="#i-x"/></svg></button>
-        </div>
-      </div>
-      <div class="learnFilter">
-        <select id="learnGrade" aria-label="Chọn lớp"></select>
-        <label><svg class="ic"><use href="#i-search"/></svg><input id="learnQuery" type="search" aria-label="Tìm học liệu" autocomplete="off"></label>
-        <div id="learnModes"></div>
-      </div>
-      <div id="learnBody"></div>
-    </div>
-  </div>
-  <!-- Handbook shares the lab's window, navigation and compact layout. -->
   <div id="handbookModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-labelledby="hbName">
     <div class="glass-card labWindow">
       <div class="labHeader">
@@ -775,11 +733,11 @@
       <div class="labBody">
         <aside class="labLibrary">
           <h4>Chương <span id="hbCount"></span></h4>
-          <div id="hbChapterTabs" role="group" aria-label="Danh sách chương và hằng số"></div>
+          <div id="hbChapterTabs" role="group" aria-label="Danh sách chương"></div>
         </aside>
         <div class="labDesk">
           <div class="labTopic">
-            <select id="hbPicker" aria-label="Chọn chương hoặc hằng số"></select>
+            <select id="hbPicker" aria-label="Chọn chương"></select>
             <h4 id="hbTitle"></h4>
             <button id="hbPrev" aria-label="Mục trước" title="Mục trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
             <button id="hbNext" aria-label="Mục tiếp theo" title="Mục tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
@@ -787,7 +745,7 @@
           <div class="hbActions">
             <label class="hbFind">
               <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-              <input id="hbSearchInput" type="search" aria-label="Tìm công thức, ghi chú và hằng số trong lớp" autocomplete="off">
+              <input id="hbSearchInput" type="search" aria-label="Tìm công thức, ghi chú trong lớp" autocomplete="off">
             </label>
             <button id="hbMap" title="Sơ đồ công thức" aria-label="Sơ đồ công thức"><svg class="ic"><use href="#i-orbit"/></svg><span>Sơ đồ</span></button>
             <button id="hbPracticeChapterBtn" class="btn filled" type="button" aria-label="Luyện tập chương này"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Luyện tập<span>chương này</span></button>
@@ -800,48 +758,6 @@
 
 
   <!-- INTERACTIVE VIRTUAL PHYSICS LAB MODAL -->
-  <div id="virtualLabModal" class="hidden fixed inset-0 z-50 flex items-center justify-center" role="dialog" aria-labelledby="labName">
-    <div class="glass-card labWindow">
-      <div class="labHeader">
-        <h3 id="labName"><span><svg class="ic" aria-hidden="true"><use href="#i-flask-conical"/></svg></span>Phòng thí nghiệm ảo</h3>
-        <div id="vlabGradeTabs" aria-label="Chọn lớp" role="group"></div>
-        <div class="labTools">
-          <button id="labExpand" title="Mở rộng" aria-label="Mở rộng" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg></button>
-          <button id="closeLabBtn" title="Đóng" aria-label="Đóng"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-        </div>
-      </div>
-      <div class="labBody">
-        <aside class="labLibrary">
-          <h4>Thí nghiệm <span id="labCount"></span></h4>
-          <button data-learn="studio" id="labTo3d">Thực hành 3D ↗</button><div id="vlabTabs" role="group" aria-label="Danh sách thí nghiệm"></div>
-        </aside>
-        <div class="labDesk">
-          <div class="labTopic">
-            <select id="labPicker" aria-label="Chọn thí nghiệm"></select>
-            <h4 id="vlabTitle"></h4>
-            <button id="labPrev" aria-label="Thí nghiệm trước" title="Thí nghiệm trước"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-            <button id="labNext" aria-label="Thí nghiệm tiếp theo" title="Thí nghiệm tiếp theo"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
-          </div>
-          <div class="labContent">
-            <div class="labStage">
-              <div class="labScreen">
-                <canvas id="vlabCanvas" width="1040" height="540" aria-labelledby="vlabTitle" aria-describedby="vlabDesc" role="img"></canvas>
-              </div>
-              <div id="vlabReadouts"></div>
-            </div>
-            <section class="labConsole">
-              <h4><svg class="ic" aria-hidden="true"><use href="#i-settings-2"/></svg> Điều chỉnh</h4>
-              <p id="vlabDesc"></p>
-              <div id="vlabControls"></div>
-              <div id="vlabFormulaBox"></div>
-              <div id="vlabGuideBox" class="hidden"></div>
-            </section>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- WRONG QUESTIONS NOTEBOOK MODAL (SỔ TAY CÂU HAY SAI) -->
   <div id="wrongBookModal" class="hidden fixed inset-0 z-50 bg-slate-950/85  flex items-center justify-center p-3 sm:p-4">
     <div class="glass-card rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col p-5 sm:p-6 pop-in border border-rose-400/35">
@@ -879,7 +795,7 @@
   <div id="notifRequiredModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl w-full max-w-md p-6 pop-in border-2 border-amber-400/45 text-center">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-3xl mb-3">🔔</div>
-      <h3 class="text-lg font-black text-white mb-1.5">Bắt buộc bật thông báo</h3>
+      <h3 class="text-lg font-black text-white mb-1.5">Thông báo bài mới</h3>
       <p id="notifModalDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
         Để đảm bảo không bỏ lỡ bài tập PDF và đề kiểm tra giáo viên giao, bạn cần bấm <strong>Cho phép thông báo</strong> trước khi vào làm bài.
       </p>
@@ -981,57 +897,34 @@
 <dialog id="zoomModel" aria-label="Quan sát mô hình 3D"><div class="modelTop"><h2 id="hero3dChapterBadge"></h2><button class="iconBtn" aria-label="Đóng" id="closeStage"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div></dialog>
 <div id="download-app-modal" style="display:none" class="fixed inset-0 z-[9999] items-center justify-center p-4" onclick="if(event.target===this)closeDownloadAppModal()">
   <div class="glass-card w-full max-w-md p-6">
-    <div class="sectionHead"><h3 class="text-lg">Cài Vật Lý 6–12</h3><button aria-label="Đóng" class="iconBtn" onclick="closeDownloadAppModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sectionHead"><h3 class="text-lg">Cài Toán học 6–12</h3><button aria-label="Đóng" class="iconBtn" onclick="closeDownloadAppModal()"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <button id="pwa-quick-install-btn" class="btn filled w-full" style="display:none" onclick="triggerNativePwaInstall()">Cài ứng dụng trên thiết bị</button>
     <h4>Android và máy tính</h4>
     <p>Mở trình đơn của Chrome, chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</p>
-    <a id="apk" class="compact" href="./VatLy11.apk" download="VatLy11.apk" hidden><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Tải bản Android (.apk)</a>
     <h4>iPhone và iPad</h4>
     <p>Trong Safari, chạm vào “Chia sẻ”, chọn “Thêm vào MH chính” rồi chạm vào “Thêm”.</p>
   </div>
 </div>
   <!-- Modular Application Scripts (ordered by dependency) -->
-  <script defer src="./config.js?v=23.1"></script>
-  <script defer src="./data-grade11.js?v=23.1"></script>
-  <script defer src="./data-extra-6-12.js?v=23.1"></script>
-  <script defer src="./data-handbook.js?v=23.1"></script>
-  <script defer src="./vl-math.js?v=25"></script>
-  <script defer src="./data-theory.js?v=26.0"></script>
-  <script defer src="./quiz-view.js?v=37"></script>
-  <script defer src="./app.js?v=37.1"></script>
-  <script defer src="./data-formulas.js?v=28"></script>
-  <script defer src="./interactive-lessons.js?v=28"></script>
-  <script defer src="./lesson-lab.js?v=28"></script>
-  <script defer src="./experiments.js?v=28"></script>
-  <script defer src="./school.js?v=30"></script>
-  <script defer src="./reader.js?v=30"></script>
-  <script defer src="./studio.js?v=36"></script>
-  <script defer src="./learning.js?v=33"></script>
+<dialog id="desk" aria-labelledby="deskTitle">
+  <section>
+    <header><span class="deskSymbol">π</span><h2 id="deskTitle">Góc Toán học</h2><div id="deskTabs"></div>
+      <button class="iconBtn" aria-label="Phóng to" id="dExpand"><svg class="ic"><use href="#i-maximize"/></svg></button>
+      <button class="iconBtn" aria-label="Đóng" id="dClose"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <div id="deskWork"></div>
+  </section>
+</dialog>
 
-  <script defer src="./seasonal-fx.js?v=23.1"></script>
-  <script defer src="./interface.js?v=26.0"></script>
-  <script defer src="./stage-3d.js?v=23.1"></script>
-  <aside id="loadIssue" role="alert" hidden>Chưa tải đủ dữ liệu học tập. Hãy kiểm tra kết nối và thử lại.
-    <button class="btn filled" onclick="location.reload()">Tải lại</button>
-  </aside>
-  <script>
-    // Recover once if a tab was opened during a service worker update.
-    document.addEventListener('DOMContentLoaded', () => {
-      const ready = document.getElementById('totalQuestions').textContent.trim()
-        && document.getElementById('gradeTabs').childElementCount
-        && typeof PARTS!=='undefined' && PARTS.some(p=>p.period!=null)
-        && typeof window.setHero3dScene === 'function';
-      const key = 'vatly-reload-26';
-      try {
-        if (ready) { sessionStorage.removeItem(key); return; }
-        if (navigator.onLine && !sessionStorage.getItem(key)) {
-          sessionStorage.setItem(key,'1');
-          setTimeout(() => location.reload(), 750);
-          return;
-        }
-      } catch (_) {}
-      if (!ready) document.getElementById('loadIssue').hidden = false;
-    });
-  </script>
+<script defer src="./config.js?v=1"></script>
+<script defer src="./courses.js?v=1"></script>
+<script defer src="./vl-math.js?v=1"></script>
+<script defer src="./quiz-view.js?v=1"></script>
+<script defer src="./app.js?v=1"></script>
+<script defer src="./seasonal-fx.js?v=1"></script>
+<script defer src="./interface.js?v=1"></script>
+<script defer src="./stage-3d.js?v=1"></script>
+<script defer src="./tools.js?v=1"></script>
+<script defer src="./book.js?v=1"></script>
 <script defer src="../switch.js"></script></body>
 </html>

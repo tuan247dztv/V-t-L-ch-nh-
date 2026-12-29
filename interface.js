@@ -1,6 +1,6 @@
 (() => {
   ui('totalQuestions').textContent=PARTS.reduce((sum,p)=>sum+p.questions.length,0).toLocaleString('vi-VN');
-  ui('totalLabs').textContent=VLAB_EXPS.length;
+  ui('totalLabs').textContent=MathBook.length;
   ui('findLesson').addEventListener('input',renderParts);
   const toggle=(toggleId,open)=>{
     const b=ui(toggleId);
@@ -69,36 +69,5 @@
     if(e.shiftKey && [first,m].includes(document.activeElement)){last.focus();e.preventDefault()}
     else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}
   });
-  ui('openDownloadAppBtn').title='Cài ứng dụng Vật Lý 6–12';
-  const showInstall=window.openDownloadAppModal;
-  window.openDownloadAppModal=()=>{
-    showInstall();
-    fetch('./VatLy11.apk',{method:'HEAD'}).then(r=>{
-      ui('apk').hidden=!r.ok || /text\/html/i.test(r.headers.get('Content-Type')||'');
-    }).catch(()=>{ui('apk').hidden=true});
-  };
+  ui('openDownloadAppBtn').title='Cài ứng dụng Toán học 6–12';
 })();
-
-// Keep the selected grade or topic visible in compact horizontal navigation.
-for (const id of ['chapterTabs','vlabGradeTabs','hbGradeTabs','hbChapterTabs']) {
-  const container=ui(id);
-  const reveal=()=>requestAnimationFrame(()=>{
-    if(container.scrollWidth<=container.clientWidth)return;
-    const b=container.querySelector('[aria-pressed="true"],.bg-sky-500,.bg-amber-500,button.text-white');
-    if(!b)return;
-    const offset=b.getBoundingClientRect().left-container.getBoundingClientRect().left;
-    if(offset<0 || offset+b.offsetWidth>container.clientWidth)
-      container.scrollLeft+=offset+(b.offsetWidth-container.clientWidth)/2;
-  });
-  new MutationObserver(reveal).observe(container,{childList:true});
-  new ResizeObserver(reveal).observe(container);
-}
-
-const notebookCover=document.querySelector('.hero');
-function measureCover(){
-  if(!notebookCover.offsetHeight)return;
-  const y=notebookCover.getBoundingClientRect().bottom+window.scrollY;
-  document.documentElement.style.setProperty('--heroEnd',Math.ceil(y+10)+'px');
-}
-new ResizeObserver(measureCover).observe(notebookCover);
-measureCover();

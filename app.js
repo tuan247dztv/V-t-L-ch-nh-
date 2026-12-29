@@ -24,7 +24,7 @@ const CourseScope=(()=>{
  return {rows,encode,isMath}
 })();
 
-/* Core Application Logic — Vật Lý 11 / 6–12 (Phase 1 Extracted) */
+/* Core Application Logic — Toán học (Phase 1 Extracted) */
     let currentBgTheme = 'all';
     // On-demand particle celebration burst (0% CPU when idle!)
     const fxParticles = [];
@@ -85,125 +85,12 @@ const CourseScope=(()=>{
     }
 
     // =========================================================================
-    // 2. LIVE PHYSICS EXPERIMENT SIMULATOR (PER QUESTION / TOPIC)
-    // =========================================================================
     function stopExpAnim(){QuizView.stop()}
-    function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, headLen = 9) {
-      const angle = Math.atan2(y2 - y1, x2 - x1);
-      ctx.save();
-      ctx.strokeStyle = color;
-      ctx.fillStyle = color;
-      ctx.lineWidth = lineWidth;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - headLen * Math.cos(angle - Math.PI / 6), y2 - headLen * Math.sin(angle - Math.PI / 6));
-      ctx.lineTo(x2 - headLen * Math.cos(angle + Math.PI / 6), y2 - headLen * Math.sin(angle + Math.PI / 6));
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
+    function renderQuestionGraph(){ui('graphCard')?.classList.add('hidden')}
 
-    function renderQuestionGraph(graphCfg) {
-      const card = document.getElementById('graphCard');
-      const canvas = document.getElementById('questionGraphCanvas');
-      if (!graphCfg || !canvas) {
-        if (card) card.classList.add('hidden');
-        return;
-      }
-      card.classList.remove('hidden');
-
-      const ctx = canvas.getContext('2d');
-      const W = 560, H = 205;
-      ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
-      ctx.clearRect(0, 0, W, H);
-
-      const padL = 44, padR = 32, padT = 36, padB = 26;
-      const plotW = W - padL - padR;
-      const midY = padT + (H - padT - padB) / 2;
-      const amp = 48;
-      const numWaves = 1.65;
-
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
-      ctx.lineWidth = 1;
-      for (let gx = padL; gx <= W - padR; gx += plotW / 8) {
-        ctx.beginPath(); ctx.moveTo(gx, padT - 10); ctx.lineTo(gx, H - padB + 8); ctx.stroke();
-      }
-      [midY - amp, midY + amp].forEach(gy => {
-        ctx.beginPath(); ctx.setLineDash([4, 4]); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke(); ctx.setLineDash([]);
-      });
-
-      drawArrow(ctx, padL, midY, W - padR + 14, midY, '#64748b', 1.5, 7);
-      drawArrow(ctx, padL, H - padB + 6, padL, padT - 18, '#64748b', 1.5, 7);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('u', padL - 16, padT - 12);
-      ctx.fillText('x', W - padR + 16, midY + 4);
-      ctx.fillText('O', padL - 15, midY + 14);
-
-      const xToPx = (lambdaFrac) => padL + (lambdaFrac / numWaves) * plotW;
-      const yAtFrac = (lambdaFrac) => midY - amp * Math.sin(2 * Math.PI * lambdaFrac);
-
-      ctx.beginPath();
-      for (let px = 0; px <= plotW; px += 2) {
-        const frac = (px / plotW) * numWaves;
-        const py = yAtFrac(frac);
-        if (px === 0) ctx.moveTo(padL + px, py); else ctx.lineTo(padL + px, py);
-      }
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
-
-      if (graphCfg.waveDir === 'right') {
-        drawArrow(ctx, W * 0.38, 18, W * 0.62, 18, '#fbbf24', 3, 10);
-        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('Chiều truyền sóng v', W * 0.64, 22);
-      } else if (graphCfg.waveDir === 'left') {
-        drawArrow(ctx, W * 0.62, 18, W * 0.38, 18, '#fbbf24', 3, 10);
-        ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('Chiều truyền sóng v', W * 0.14, 22);
-      }
-
-      if (graphCfg.type === 'wavelength') {
-        const x1 = xToPx(0.25), x2 = xToPx(1.25), yTop = midY - amp - 14;
-        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(x1, midY - amp); ctx.lineTo(x1, yTop - 4); ctx.moveTo(x2, midY - amp); ctx.lineTo(x2, yTop - 4); ctx.stroke();
-        drawArrow(ctx, (x1 + x2) / 2, yTop, x1, yTop, '#34d399', 2, 7);
-        drawArrow(ctx, (x1 + x2) / 2, yTop, x2, yTop, '#34d399', 2, 7);
-        ctx.fillStyle = '#34d399'; ctx.font = 'bold 13px Inter, sans-serif'; ctx.fillText('?', (x1 + x2) / 2 - 4, yTop - 6);
-      }
-      if (graphCfg.type === 'amplitude') {
-        const xC = xToPx(0.25);
-        drawArrow(ctx, xC, midY, xC, midY - amp, '#f472b6', 2.5, 8);
-        ctx.fillStyle = '#f472b6'; ctx.font = 'bold 13px Inter, sans-serif'; ctx.fillText('?', xC + 8, midY - amp / 2 + 4);
-      }
-      if (graphCfg.type === 'crest_trough') {
-        const x1 = xToPx(0.25), x2 = xToPx(0.75);
-        ctx.strokeStyle = '#a78bfa'; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.moveTo(x1, midY - amp); ctx.lineTo(x1, midY); ctx.moveTo(x2, midY + amp); ctx.lineTo(x2, midY); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#c4b5fd'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('Đỉnh', x1 - 14, midY - amp - 8); ctx.fillText('Hõm', x2 - 14, midY + amp + 16);
-      }
-
-      function drawPoint(frac, label, velDir) {
-        const px = xToPx(frac), py = yAtFrac(frac);
-        ctx.strokeStyle = 'rgba(248, 250, 252, 0.25)'; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, midY); ctx.stroke(); ctx.setLineDash([]);
-        if (velDir === 'up') drawArrow(ctx, px, py, px, py - 34, '#34d399', 3, 9);
-        else if (velDir === 'down') drawArrow(ctx, px, py, px, py + 34, '#fb7185', 3, 9);
-        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#fef08a'; ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.fillText(label, px + 8, py <= midY ? py - 12 : py + 20);
-      }
-      if (typeof graphCfg.pointX === 'number') drawPoint(graphCfg.pointX, graphCfg.pointLabel || 'M', graphCfg.showPointVel);
-      if (Array.isArray(graphCfg.twoPoints)) graphCfg.twoPoints.forEach(pt => drawPoint(pt.x, pt.label, null));
-    }
-
-    // =========================================================================
     // 4. ACCOUNT & PERSISTENT SESSION SYSTEM (AUTO-LOGIN VIA localStorage)
     // =========================================================================
-    const ACCOUNTS_KEY = 'vl11_accounts_v1';
+    const ACCOUNTS_KEY = 'toan_accounts_v1';
     const SESSION_KEY = 'tt_session';
     let currentUser = null;
 
@@ -235,7 +122,8 @@ const CourseScope=(()=>{
       const identities=JSON.parse(localStorage.getItem('tt_students')||'{}');
       identities[username]={username,fullName,className,email};
       localStorage.setItem('tt_students',JSON.stringify(identities));
-      target.setItem(SESSION_KEY,JSON.stringify({username,savedAt:Date.now()}))
+      target.setItem(SESSION_KEY,JSON.stringify({username,savedAt:Date.now()}));
+      if(new URLSearchParams(location.search).get('open')==='login')setTimeout(()=>location.replace('../'),0);
     }
     function restoreSession(){
       try{
@@ -268,9 +156,9 @@ const CourseScope=(()=>{
         ? Math.round(hist.reduce((s, h) => s + (h.score / h.total) * 100, 0) / hist.length)
         : 0;
       const totalSec = hist.reduce((s, h) => s + Number(h.duration || 0), 0);
-      let rank = 'Tân binh Vật lý';
-      if (mastered >= 14) rank = 'Giáo sư Vật lý 11';
-      else if (mastered >= 10) rank = 'Tiến sĩ Vật lý';
+      let rank = 'Tân binh Toán học';
+      if (mastered >= 14) rank = 'Giáo sư Toán học';
+      else if (mastered >= 10) rank = 'Tiến sĩ Toán học';
       else if (mastered >= 5) rank = 'Nhà nghiên cứu trẻ';
       else if (mastered >= 2) rank = 'Học viên xuất sắc';
       return { hist, bestByPart, mastered, avgPct, totalSec, rank };
@@ -293,7 +181,7 @@ const CourseScope=(()=>{
         duration: durationVal,
         date: Date.now()
       });
-      u.history = u.history.slice(0, 80);
+      u.history = u.history.slice(0, 500);
       saveAccounts(accs);
       currentUser = u;
       syncAuthUI();
@@ -337,7 +225,7 @@ const CourseScope=(()=>{
         const pInput = document.getElementById('playerNameInput');
         pInput.value = '';
         pInput.readOnly = true;
-        pInput.placeholder = '🔒 Vui lòng đăng nhập tài khoản để bắt đầu...';
+        pInput.placeholder = 'Luyện tập cá nhân';
       }
       renderParts();
       updateWrongCountBadge();
@@ -357,8 +245,8 @@ const CourseScope=(()=>{
 
       // Chapter bars
       const barsEl = document.getElementById('profChapterBars');
-      barsEl.innerHTML = CHAPTERS.filter(c => c.id !== 'all').map(ch => {
-        const chParts = PARTS.filter(p => p.chapter === ch.id);
+      barsEl.innerHTML = CHAPTERS.filter(c=>c.grade===selectedGrade).map(ch => {
+        const chParts = PARTS.filter(p => p.period==null && p.chapter === ch.id);
         const done = chParts.filter(p => st.bestByPart[p.id] && (st.bestByPart[p.id].score / st.bestByPart[p.id].total) >= 0.8).length;
         const pct = Math.round((done / chParts.length) * 100);
         return `
@@ -453,7 +341,7 @@ const CourseScope=(()=>{
 
 
     let selectedGrade = localStorage.getItem('tt_grade') || "6";
-    if (!GRADE_META.some(g => g.id === selectedGrade)) selectedGrade = "11";
+    if (!GRADE_META.some(g => g.id === selectedGrade)) selectedGrade = "6";
     let selectedChapterFilter = "all";
 
     let selectedPartId = PARTS.find(p=>p.grade===selectedGrade).id;
@@ -490,7 +378,7 @@ const CourseScope=(()=>{
       }[c]));
     }
 
-    function getLocalKey(quizId) { return `vl11_lb_${quizId}`; }
+    function getLocalKey(quizId) { return `toan_lb_${quizId}`; }
     function loadLocalLeaderboard(quizId) {
       try { return JSON.parse(localStorage.getItem(getLocalKey(quizId)) || "[]"); }
       catch (e) { return []; }
@@ -594,12 +482,12 @@ const CourseScope=(()=>{
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
+          body: JSON.stringify(CourseScope.encode({
             action: "record_attempt",
             quizId: part.quizId,
             name: entry.name,
             username: currentUser ? currentUser.username : "",
-            className: currentUser ? (currentUser.className || "11A1") : "Khách",
+            className: currentUser ? (currentUser.className || "") : "Khách",
             email: currentUser ? (currentUser.email || "") : "",
             chapter: part.chapter,
             chapterLabel: part.chapterLabel,
@@ -612,7 +500,7 @@ const CourseScope=(()=>{
             lives: entry.lives,
             duration: entry.duration,
             timestamp: entry.timestamp
-          })
+          }))
         });
       } catch (e) {}
     }
@@ -623,22 +511,7 @@ const CourseScope=(()=>{
 const ui = id => document.getElementById(id);
 const ico = name => '<svg class="ic" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const cleanText = str => str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
-function lessonTitle(title){
-  if(/^(Ôn lý thuyết|Tổng ôn học kỳ)/.test(title))return title;
-  const keep = ['Ôm','Y-âng','Cu-lông','Newton','Archimedes','Boyle','Charles','Trái','Đất','Mặt','Trăng','Trời','KNTT','SGK','NĐLH','UV','SI','ĐL','Jun'];
-  return title.replace(/[\p{L}\p{M}-]+/gu,(s,i)=> i===0 || keep.includes(s) || s.length===1 || /[a-z][A-Z]/.test(s) ? s : s.toLowerCase()).replace(/: (\p{Ll})/gu,s=>s.toUpperCase()).replace(/ & /g,' và ');
-}
-function renderScientistStrip(){
-  ui('scientistStrip').innerHTML='';
-  for(const [key,ch] of Object.entries({galileo:'ch1',young:'ch2',newton:'ch2',coulomb:'ch3',ohm:'ch4'})){
-    const scientist=SCIENTISTS[key];
-    const btn=document.createElement('button');
-    btn.innerHTML='<img loading="lazy" alt="" src="'+scientist.img+'"><span>'+escapeHtml(scientist.name)+'<small>'+scientist.years+'</small></span>';
-    btn.title='Lớp 11 · '+CHAPTERS.find(c=>c.id===ch).shortLabel;
-    btn.onclick=()=>{ chooseUnit('11',ch); ui('practice').scrollIntoView(); };
-    ui('scientistStrip').append(btn);
-  }
-}
+function lessonTitle(t){return t}
 let studyMode='chapters',periodIndex=0;
 // Reuse existing questions so the home count and the mistake notebook stay accurate.
 const semesterPapers=PARTS.filter(p=>p.period===1||p.period===3).map(end=>{
@@ -673,9 +546,9 @@ function reviewOverview(){
   const titles=[...new Set(p.questions.map(q=>q.topic))];
   ui('periodDetails').innerHTML=`<div class="termHeading">
     <span>${ico('notebook-pen')}</span>
-    <div><small>Lớp ${selectedGrade} · ${p.questions.length} câu lý thuyết</small>
+    <div><small>Lớp ${selectedGrade} · ${p.questions.length} câu</small>
     <h3>${escapeHtml(p.subtitle)}</h3></div></div>
-    ${p.period%2===1?`<label class="wholeTermLabel"><input type="checkbox" id="wholeTerm" ${p.fullTerm?'checked':''}> Ôn cả học kỳ (32 câu)</label>`:''}
+    ${p.period%2===1?`<label class="wholeTermLabel"><input type="checkbox" id="wholeTerm" ${p.fullTerm?'checked':''}> Ôn cả học kỳ (24 câu)</label>`:''}
     <ul>${titles.map(t=>'<li>'+escapeHtml(t)+'</li>').join('')}</ul>
     <div class="termActions"><button class="btn filled" type="button" id="doPeriod">${ico('play')}Bắt đầu ôn</button>
     <button id="periodBook" type="button">${ico('book-open')}Cẩm nang</button>
@@ -714,7 +587,7 @@ function chooseUnit(grade,chapter='all'){
   ui('findLesson').value='';
   currentBgTheme=chapter;
   const first=PARTS.find(p=>p.grade===grade && (chapter==='all'||p.chapter===chapter));
-  if(first && (getSelectedPart().fullTerm || getSelectedPart().grade!==grade || (chapter!=='all'&&getSelectedPart().chapter!==chapter))) selectedPartId=first.id;
+  if(first && (getSelectedPart().period!=null || getSelectedPart().fullTerm || getSelectedPart().grade!==grade || (chapter!=='all'&&getSelectedPart().chapter!==chapter))) selectedPartId=first.id;
   renderChapterTabs();
   renderParts();
   updateSelectedLeaderboard();
@@ -756,12 +629,12 @@ function renderParts(){
   el.replaceChildren();
   CHAPTERS.filter(ch=>ch.grade===selectedGrade).forEach((ch,index)=>{
     if(selectedChapterFilter!=='all'&&ch.id!==selectedChapterFilter)return;
-    const parts=PARTS.filter(p=>p.chapter===ch.id && cleanText([p.title,p.subtitle,chapterName(ch),lessonTitle(p.title)].join(' ')).includes(query));
+    const parts=PARTS.filter(p=>p.period==null && p.chapter===ch.id && cleanText([p.title,p.subtitle,chapterName(ch),lessonTitle(p.title)].join(' ')).includes(query));
     if(!parts.length)return;
     const group=document.createElement('section');
     group.className='chapterGroup tone'+index;
     const topic=chapterName(ch);
-    const icon=/nhiệt/i.test(topic)?'thermometer':/điện|từ trường/i.test(topic)?(ch.id==='ch4'?'circuit-board':'zap'):/sóng|âm thanh/i.test(topic)?'waves':/khí|hạt nhân/i.test(topic)?'atom':/thiên văn/i.test(topic)?'orbit':'activity';
+    const icon=['calc','orbit','box','activity','notebook-pen','graduation-cap'][index%6];
     group.innerHTML='<div class="groupHead"><span class="subjectIcon">'+ico(icon)+'</span><h3>'+escapeHtml(topic)+'</h3><small>'+parts.length+' bài · '+parts.reduce((n,p)=>n+p.questions.length,0)+' câu hỏi</small></div>';
     const rows=document.createElement('div');
     rows.className='rows';
@@ -860,7 +733,7 @@ function updateSelectedLeaderboard(){
       const q = activeQuestions[currentIndex];
       document.getElementById('qIndexText').textContent = currentIndex + 1;
       document.getElementById('scoreText').textContent = score;
-      document.getElementById('topicBadge').textContent = q.topic || "Vật Lý 11";
+      document.getElementById('topicBadge').textContent = q.topic || "Toán học";
       document.getElementById('questionText').textContent = q.question;
       document.getElementById('feedbackBox').classList.add('hidden');
       document.getElementById('aiTutorBox').classList.add('hidden');
@@ -1059,9 +932,9 @@ function updateSelectedLeaderboard(){
       corrEl.textContent = correctText;
 
       const fallbackExplain = q.explanation || `Đáp án đúng là ${correctText}.`;
-      bodyEl.innerHTML = `<p><strong>📌 Trọng tâm:</strong> ${escapeHtml(fallbackExplain)}</p><p class="text-[11px] text-slate-400 italic">⏳ Đang kết nối Gemini AI phân tích sâu thêm lỗi sai...</p>`;
-      badge.textContent = '⚡ Đang gọi Gemini AI...';
-
+      badge.textContent='Lời giải';
+      bodyEl.textContent=fallbackExplain;
+      for(const node of [qEl,yourEl,corrEl,bodyEl])TexView.hydrate(node);
       // Start mandatory 5-second lock countdown
       let secsLeft = 5;
       btn.disabled = true;
@@ -1094,28 +967,7 @@ function updateSelectedLeaderboard(){
         nextStep();
       };
 
-      // Fetch live Gemini AI explanation via Google Apps Script
-      const reqQuestion = q;
-      const aiUrl = `${GOOGLE_SCRIPT_URL}?action=ai_explain&q=${encodeURIComponent(q.question)}&wrong=${encodeURIComponent(wrongText)}&correct=${encodeURIComponent(correctText)}&exp=${encodeURIComponent(fallbackExplain)}`;
-      fetch(aiUrl)
-        .then(r => r.json())
-        .then(data => {
-          if (activeQuestions[currentIndex] !== reqQuestion) return;
-          if (data && data.ok && data.aiText) {
-            badge.textContent = '⚡ Gemini AI';
-            bodyEl.innerHTML = escapeHtml(data.aiText).replace(/\n/g, '<br/>');
-          } else {
-            badge.textContent = 'Lời giải có sẵn';
-            bodyEl.textContent=fallbackExplain;TexView.hydrate(bodyEl);
-          }
-        })
-        .catch(() => {
-          if (activeQuestions[currentIndex] !== reqQuestion) return;
-          badge.textContent = 'Lời giải có sẵn';
-          bodyEl.innerHTML = `<p><strong>📌 Giải thích chuẩn:</strong> ${escapeHtml(fallbackExplain)}</p><p class="text-xs text-amber-300">💡 Mẹo ghi nhớ: Hãy đọc kỹ công thức/định nghĩa ở trên để không nhầm lại câu này nhé.</p>`;
-        });
     }
-
     function nextStep() {
       if (!answered || wrongAiLockActive) return;
       ui('wrongAiModal').classList.add('hidden');
@@ -1161,7 +1013,7 @@ function updateSelectedLeaderboard(){
       document.getElementById('resLbTitle').textContent = `${part.chapterLabel} — ${part.title}`;
 
       if(part.period!=null){
-        ui('resultTitle').textContent='Hoàn thành lượt ôn lý thuyết';
+        ui('resultTitle').textContent='Hoàn thành lượt ôn tập';
         ui('resultSubtitle').textContent=`Lớp ${part.grade} · ${part.title} · Đúng ${score}/${activeQuestions.length} câu.`;
         ui('resLives').previousElementSibling.textContent='Cần ôn lại';
         ui('resLives').textContent=(activeQuestions.length-score)+' câu';
@@ -1421,7 +1273,7 @@ function updateSelectedLeaderboard(){
       if (!currentUser) return;
       const st = getUserStats(currentUser);
       const summary = [
-        `BÁO CÁO HỌC TẬP VẬT LÝ 11`,
+        `BÁO CÁO HỌC TẬP TOÁN`,
         `Học sinh: ${currentUser.fullName} (${currentUser.className}) - @${currentUser.username}`,
         `Cấp bậc: ${st.rank} | Đạt chuẩn: ${st.mastered}/${PARTS.length} phần | Điểm TB: ${st.avgPct}% | Lượt làm: ${st.hist.length}`,
         `Lịch sử gần nhất:`,
@@ -1461,9 +1313,8 @@ function updateSelectedLeaderboard(){
 
     document.getElementById('startBtn').addEventListener('click', () => {
 
-      
       document.getElementById('nameError').classList.add('hidden');
-      playerName=currentUser?.fullName||currentUser?.username||'Luyện tập cá nhân';
+      playerName = currentUser?.fullName || currentUser?.username || 'Luyện tập cá nhân';
       startQuiz(false);
     });
 
@@ -1518,7 +1369,7 @@ function updateSelectedLeaderboard(){
     // =========================================================================
     // 10. HOMEWORK PHOTO CAPTURE, COMPRESSION & TEACHER VIEWER
     // =========================================================================
-    const HW_LOCAL_KEY = 'vl11_homework_local_v1';
+    const HW_LOCAL_KEY = 'toan_homework_local_v1';
     let hwSelectedImages = [];
     let hwCachedRemoteList = [];
 
@@ -1691,7 +1542,7 @@ function updateSelectedLeaderboard(){
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=list_homework&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.items)) {
-          hwCachedRemoteList=CourseScope.rows(data.items,false).filter(h=>currentUser&&(h.username?h.username===currentUser.username:h.name===currentUser.fullName&&h.className===currentUser.className));
+          hwCachedRemoteList=CourseScope.rows(data.items,true).filter(h=>currentUser&&(h.username? h.username===currentUser.username:h.name===currentUser.fullName&&h.className===currentUser.className));
           stEl.textContent = `✅ Đã đồng bộ ${hwCachedRemoteList.length} bài nộp từ Google Sheets / Drive.`;
           renderHomeworkSubmissions();
           return;
@@ -1703,10 +1554,10 @@ function updateSelectedLeaderboard(){
 
     document.getElementById('openHomeworkBtn').addEventListener('click', () => {
       if (!requireLoginPrompt('🔒 Vui lòng đăng nhập tài khoản để chụp ảnh nộp bài tập!')) return;
-      
+
       if (currentUser) {
         document.getElementById('hwName').value = currentUser.fullName || '';
-        document.getElementById('hwClass').value = currentUser.className || '11A1';
+        document.getElementById('hwClass').value = currentUser.className || '';
       } else {
         const saved = document.getElementById('playerNameInput').value.trim();
         if (saved) document.getElementById('hwName').value = saved;
@@ -1737,7 +1588,7 @@ function updateSelectedLeaderboard(){
     document.getElementById('homeworkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('hwName').value.trim();
-      const className = document.getElementById('hwClass').value.trim() || '11A1';
+      const className = document.getElementById('hwClass').value.trim() || '';
       const chapter = document.getElementById('hwChapter').value;
       const note = document.getElementById('hwNote').value.trim();
       const status = document.getElementById('hwStatusMsg');
@@ -1772,7 +1623,7 @@ function updateSelectedLeaderboard(){
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
+          body: JSON.stringify(CourseScope.encode({
             action: 'upload_homework',
             name,
             username: currentUser ? currentUser.username : '',
@@ -1781,7 +1632,7 @@ function updateSelectedLeaderboard(){
             chapter,
             note,
             images: hwSelectedImages
-          })
+          }))
         });
         status.className = 'text-xs font-semibold text-emerald-400';
         status.textContent = `✅ Đã gửi ${hwSelectedImages.length} ảnh bài tập thành công! Giáo viên có thể xem ngay trong mục "Xem bài đã nộp" hoặc tab "BaiTapDaNop" trên Google Sheet.`;
@@ -1978,7 +1829,7 @@ function updateSelectedLeaderboard(){
       try {
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=list_assignments&t=${Date.now()}`);
         const data = await res.json();
-        const allItems=CourseScope.rows(data?.assignments,false).filter(a=>a.status!=='Đã đóng');
+        const allItems=CourseScope.rows(data?.assignments,true).filter(a=>a.status!=='Đã đóng');
         const items = allItems.filter(isAssignmentForCurrentUser);
         ui('showAssignments').classList.toggle('hidden',!items.length);
         ui('assignLabel').textContent=items.length+' bài được giao';
@@ -2044,10 +1895,14 @@ function updateSelectedLeaderboard(){
                 return;
               }
               if (a.partId && PARTS.some(p => p.id === a.partId)) {
-                studyMode='chapters'; selectedPartId=a.partId; selectedGrade=getSelectedPart().grade; selectedChapterFilter='all';ui('findLesson').value=''; renderChapterTabs();
+                selectedPartId=a.partId;selectedGrade=getSelectedPart().grade;
+                studyMode=getSelectedPart().period!=null?'periods':'chapters';
+                periodIndex=getSelectedPart().period??0;selectedChapterFilter='all';
+                localStorage.setItem('tt_grade',selectedGrade);ui('findLesson').value='';renderChapterTabs();
                 renderParts();
                 updateSelectedLeaderboard();
               }
+              else {alert('Bài học không còn trong danh sách. Hãy báo giáo viên kiểm tra lại.');return}
               document.getElementById('startBtn').click();
             }
           });
@@ -2070,29 +1925,10 @@ function updateSelectedLeaderboard(){
       const correctText = q.options[q.correct];
       const wrongLetter = selectedIdx >= 0 ? LETTERS[selectedIdx] : null;
       const wrongText = selectedIdx >= 0 ? q.options[selectedIdx] : null;
-      const topic = q.topic || "Vật Lý 11";
+      const topic = q.topic || "Toán học";
       const baseExp = q.explanation || "";
 
-      const lowerTopic = (topic + " " + q.question).toLowerCase();
-      let tip = "Hãy gạch chân các từ khóa quan trọng (như 'KHÔNG', 'tỉ lệ thuận/nghịch', 'cực đại/bằng 0') trước khi chọn đáp án.";
-      if (lowerTopic.includes("đồ thị") || lowerTopic.includes("chiều truyền")) {
-        tip = "Mẹo đồ thị sóng: Sườn trước theo chiều truyền sóng đi LÊN, sườn sau đi XUỐNG (hoặc dời nhẹ đường sóng theo chiều truyền v một đoạn nhỏ để xem điểm M lên hay xuống).";
-      } else if (lowerTopic.includes("y-âng") || lowerTopic.includes("khoảng vân")) {
-        tip = "Mẹo khe Y-âng: Nhớ công thức i = λD/a (i tỉ lệ thuận với λ và D, tỉ lệ nghịch với a; ánh sáng đỏ có λ lớn nhất nên i lớn nhất).";
-      } else if (lowerTopic.includes("tán sắc") || lowerTopic.includes("lăng kính")) {
-        tip = "Mẹo tán sắc: Chiết suất n tăng từ Đỏ → Tím (n_đỏ < n_tím), nên tia đỏ lệch ít nhất và truyền nhanh nhất trong môi trường, còn tia tím lệch nhiều nhất.";
-      } else if (lowerTopic.includes("dao động") || lowerTopic.includes("vận tốc") || lowerTopic.includes("gia tốc")) {
-        tip = "Mẹo dao động điều hòa: Ở vị trí cân bằng (x=0) thì |v| max, a=0; ở hai biên (x=±A) thì v=0, |a| max; vận tốc sớm pha π/2 so với li độ, gia tốc ngược pha với li độ.";
-      } else if (lowerTopic.includes("cu-lông") || lowerTopic.includes("điện trường") || lowerTopic.includes("đường sức")) {
-        tip = "Mẹo điện trường: F và E tỉ lệ nghịch với r²; lực điện cùng chiều E khi q > 0 và ngược chiều E khi q < 0; đường sức tĩnh điện không khép kín.";
-      } else if (lowerTopic.includes("tụ điện") || lowerTopic.includes("điện dung")) {
-        tip = "Mẹo tụ điện: Q = C·U, năng lượng W = ½CU²; ghép song song thì C_b = C1 + C2 (tăng C), ghép nối tiếp thì 1/C_b = 1/C1 + 1/C2 (giảm C).";
-      } else if (lowerTopic.includes("ôm") || lowerTopic.includes("suất điện động") || lowerTopic.includes("công suất")) {
-        tip = "Mẹo mạch điện: Định luật Ôm toàn mạch I = E/(R + r), hiệu điện thế mạch ngoài U = E - Ir; công suất tỏa nhiệt P = RI² = U²/R.";
-      } else if (lowerTopic.includes("sóng điện từ") || lowerTopic.includes("hồng ngoại") || lowerTopic.includes("tử ngoại") || lowerTopic.includes("tia x")) {
-        tip = "Mẹo thang sóng điện từ: Bước sóng giảm dần từ Sóng vô tuyến → Hồng ngoại → Ánh sáng nhìn thấy → Tử ngoại → Tia X → Gamma (tần số tăng dần ngược lại).";
-      }
-
+      const tip=MathBook.find(t=>t.id===q.ref)?.rule||'Thử thay kết quả vào dữ kiện của bài.';
       if (followupText) {
         return `
           <p><strong class="text-sky-300">💬 Trả lời thắc mắc "${escapeHtml(followupText)}":</strong></p>
@@ -2103,7 +1939,7 @@ function updateSelectedLeaderboard(){
       }
 
       const whyWrongHtml = wrongText
-        ? `<p><strong class="text-rose-300">❌ Vì sao chọn ${wrongLetter} là sai?</strong> Bạn đã chọn <em>"${escapeHtml(wrongText)}"</em> — phương án này nhầm lẫn kiến thức cốt lõi của phần <strong>${escapeHtml(topic)}</strong> và không phù hợp với định luật/tính chất vật lý.</p>`
+        ? `<p><strong class="text-rose-300">❌ Vì sao chọn ${wrongLetter} là sai?</strong> Bạn đã chọn <em>"${escapeHtml(wrongText)}"</em> — phương án này nhầm lẫn kiến thức cốt lõi của phần <strong>${escapeHtml(topic)}</strong> và không phù hợp với định luật/tính chất toán học.</p>`
         : `<p><strong class="text-rose-300">⏰ Lý do mất mạng:</strong> Hết thời gian ${currentQuestionDuration} giây trước khi chọn đáp án.</p>`;
 
       return `
@@ -2206,10 +2042,10 @@ function updateSelectedLeaderboard(){
       }
       for(const b of grades.children)b.setAttribute('aria-pressed',b.dataset.grade===activeHbGrade);
       hbTopics=CHAPTERS.filter(c=>c.grade===activeHbGrade&&c.id!=='all').map(c=>({
-        id:c.id,name:c.shortLabel.replace(/^.*?:\s*/,''),label:chapterName(c)
+        id:c.id,name:c.title,label:chapterName(c)
       }));
       ui('hbCount').textContent=hbTopics.length;
-      hbTopics.push({id:'const',name:'Hằng số vật lý',label:'Hằng số vật lý'});
+
       hbList.replaceChildren();
       hbPicker.replaceChildren();
       hbTopics.forEach(({id,name,label},i)=>{
@@ -2278,7 +2114,7 @@ function updateSelectedLeaderboard(){
           hbBox.append(section);
         }
       }
-      if(constants||query)renderConstantsTable(query,matches);
+      TexView.hydrate(hbBox);
       if(!hbBox.children.length){
         const empty=document.createElement('p');
         empty.className='hbEmpty';
@@ -2286,23 +2122,6 @@ function updateSelectedLeaderboard(){
         empty.textContent=value?'Không tìm thấy “'+value+'” trong lớp '+activeHbGrade+'. Hãy thử từ khóa khác.':'Chương này chưa có ghi chú.';
         hbBox.append(empty);
       }
-    }
-
-    function renderConstantsTable(query,matches){
-      const rows=PHYSICS_CONSTANTS.filter(c=>matches(['Hằng số vật lý',c.name,c.sym,c.val,c.unit,c.tag].join(' ')));
-      if(!rows.length)return;
-      const wrap=document.createElement('section');
-      wrap.className='hbConstants';
-      wrap.innerHTML=`${query?'<h5>Hằng số vật lý</h5>':''}
-        <table aria-label="Hằng số vật lý thông dụng">
-          <thead><tr><th>Đại lượng</th><th>Ký hiệu</th><th>Giá trị</th><th>Đơn vị</th><th>Chủ đề</th></tr></thead>
-          <tbody>${rows.map(c=>`<tr>
-            <th scope="row">${escapeHtml(c.name)}</th>
-            <td>${escapeHtml(c.sym)}</td><td>${escapeHtml(c.val)}</td>
-            <td>${escapeHtml(c.unit)}</td><td>${escapeHtml(c.tag)}</td>
-          </tr>`).join('')}</tbody>
-        </table>`;
-      hbBox.append(wrap);
     }
 
     function openHandbook(chapter,grade=selectedGrade){
@@ -2422,7 +2241,7 @@ function updateSelectedLeaderboard(){
           key,
           partId: part.id,
           chapter: part.chapter || 'ch1',
-          chapterLabel: part.chapterLabel || 'Vật Lý 11',
+          chapterLabel: part.chapterLabel || 'Toán học',
           partTitle: part.title || '',
           wrongCount: 1,
           lastWrong: chosenText,
@@ -2431,7 +2250,7 @@ function updateSelectedLeaderboard(){
           nextReviewAt: now,
           q: {
             topic: q.topic || '',
-            question: q.question,
+            question: q.question,ref:q.ref,model:q.model,
             options: q.options,
             correct: q.correct,
             explanation: q.explanation || '',
@@ -2473,7 +2292,7 @@ function updateSelectedLeaderboard(){
     function renderWrongBookTabs() {
       const el = document.getElementById('wbFilterTabs');
       el.innerHTML = '';
-      [['all', 'Tất cả'], ['ch1', 'Ch.1'], ['ch2', 'Ch.2'], ['ch3', 'Ch.3'], ['ch4', 'Ch.4']].forEach(([id, lbl]) => {
+      [['all', 'Tất cả'], ...GRADE_META.map(g=>['toan'+g.id+'_','Lớp '+g.id])].forEach(([id, lbl]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = activeWbFilter === id
@@ -2491,7 +2310,7 @@ function updateSelectedLeaderboard(){
 
     function renderWrongBookList() {
       const bank = getWrongBank();
-      const filtered = activeWbFilter === 'all' ? bank : bank.filter(it => it.chapter === activeWbFilter);
+      const filtered = activeWbFilter === 'all' ? bank : bank.filter(it => it.chapter.startsWith(activeWbFilter));
       const dueCount = filtered.filter(it => !getWrongReviewDueAt(it) || getWrongReviewDueAt(it) <= Date.now()).length;
       const pracBtn = document.getElementById('practiceWrongBtn');
       pracBtn.textContent = `🔥 Luyện lại các câu sai (${filtered.length})`;
@@ -2545,7 +2364,7 @@ function updateSelectedLeaderboard(){
     function startWrongReviewQuiz(dueOnly = false) {
       if (!requireLoginPrompt('🔒 Vui lòng đăng nhập để luyện Sổ tay câu hay sai!')) return;
       const bank = getWrongBank();
-      const chapterFiltered = activeWbFilter === 'all' ? bank : bank.filter(it => it.chapter === activeWbFilter);
+      const chapterFiltered = activeWbFilter === 'all' ? bank : bank.filter(it => it.chapter.startsWith(activeWbFilter));
       const filtered = dueOnly
         ? chapterFiltered.filter(it => !getWrongReviewDueAt(it) || getWrongReviewDueAt(it) <= Date.now())
         : chapterFiltered;
@@ -2567,7 +2386,7 @@ function updateSelectedLeaderboard(){
       score = 0;
       lives = MAX_LIVES;
       quizStartMs = Date.now();
-      playerName=currentUser?.fullName||currentUser?.username||'Luyện tập cá nhân';
+      playerName = currentUser?.fullName || currentUser?.username || 'Luyện tập cá nhân';
       document.getElementById('quizPartBadge').textContent = `📕 Ôn Tập Sổ Tay Câu Sai (${activeQuestions.length} câu)`;
       document.getElementById('qTotalText').textContent = activeQuestions.length;
       showScreen('quizScreen');
@@ -2594,7 +2413,7 @@ function updateSelectedLeaderboard(){
     // =========================================================================
     // 16. REAL-TIME DEVICE NOTIFICATIONS FOR NEW TEACHER ASSIGNMENTS
     // =========================================================================
-    const SEEN_ASSIGN_KEY = 'vl11_seen_assign_ids_v1';
+    const SEEN_ASSIGN_KEY = 'toan_seen_assign_ids_v1';
     let assignPollInitialized = false;
 
     function getSeenAssignIds() {
@@ -2612,7 +2431,7 @@ function updateSelectedLeaderboard(){
       setTimeout(() => playTone(1046.5, 0.24, 'sine', 0.12), 260);
     }
 
-    const NOTIF_FALLBACK_ACK_KEY = 'vl11_notif_fallback_ack_v1';
+    const NOTIF_FALLBACK_ACK_KEY = 'toan_notif_fallback_ack_v1';
 
     function isNotificationSatisfied() {
       if (typeof Notification === 'undefined') {
@@ -2660,12 +2479,12 @@ function updateSelectedLeaderboard(){
           triggerAssignmentAlert({
             id: '',
             type: 'quiz',
-            title: 'Đã bật thông báo thành công! Bây giờ bạn có thể vào làm bài.',
+            title: 'Đã bật thông báo khi có bài mới.',
             deadline: ''
           });
           return true;
         } else {
-          requireNotificationPermission();
+          showToast('Bạn có thể bật thông báo sau trong cài đặt trình duyệt.');
           return false;
         }
       } catch (e) {
@@ -2714,9 +2533,9 @@ function updateSelectedLeaderboard(){
       // 2. Native OS / Device Notification (Desktop & Mobile Browser)
       try {
         if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-          const n = new Notification('📢 Vật Lý 11: Giáo viên vừa giao bài mới!', {
+          const n = new Notification('📢 Toán học: Giáo viên vừa giao bài mới!', {
             body: `${assign.title} (${metaTxt})`,
-            tag: assign.id || 'vl11_assign'
+            tag: assign.id || 'toan_assign'
           });
           n.onclick = () => {
             window.focus();
@@ -2803,11 +2622,11 @@ function updateSelectedLeaderboard(){
     restoreSession();
     try {
       if (!currentUser) {
-        const savedName = localStorage.getItem('vl11_player_name');
+        const savedName = localStorage.getItem('toan_player_name');
         if (savedName) document.getElementById('playerNameInput').value = savedName;
       }
     } catch (e) {}
-    renderScientistStrip();
+    for(const ch of CHAPTERS){const v='Lớp '+ch.grade+' · '+ch.title;ui('hwChapter').add(new Option(v,v))}
     renderChapterTabs();
     syncAuthUI();
     updateSelectedLeaderboard();

@@ -1,65 +1,51 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Đấu trường 3D · Thanh Tuấn Edu</title><meta name="theme-color" content="#11102a">
-<link rel="stylesheet" href="../toan/fonts.css"><link rel="stylesheet" href="style.css"></head>
-<body>
-<header><div class="top"><a href="../" id="back" aria-label="Trang chủ">←</a>
-<h1><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4-4m-3-2 5 5M3 3l1 5 11 10 3-3L7 3Zm11 3 3-3h4l-1 5-4 4m-6 2-3 3m7 2 5-5m-2 3 4 4"/></svg></span>Đấu trường <em>3D</em></h1>
-<span id="signal" role="status">Đang kết nối</span><button id="exit" hidden>Rời trận</button></div></header>
-<main id="app">
-<section id="visual">
-<div id="hud" hidden></div>
-<div id="ring"><canvas id="world" aria-label="Sàn đấu chiến binh 3D"></canvas><div id="noGL" hidden></div>
-<div id="selector">
-<div class="wings"><button id="prev" aria-label="Chiến binh trước">‹</button><button id="next" aria-label="Chiến binh tiếp theo">›</button></div>
-<div class="tag"><span id="heroNum"></span><h2 id="heroName"></h2></div>
-<button type="button" id="zoom">Cận cảnh</button><small id="drag">↔ &nbsp; Kéo để xoay</small></div>
-<div id="blows" aria-hidden="true"></div></div>
-<div id="heroMenu"><div id="roster"></div>
-<div class="formTitle"><span>Xem biến hình</span><strong id="formTitle"></strong></div>
-<div id="forms" aria-label="Xem trước các cấp"></div></div>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh Tuấn · Toán học & Vật lý 6–12</title>
+<meta name="description" content="Khám phá Toán và Vật lý lớp 6–12 qua bài tập, đồ thị tương tác, cẩm nang và thực hành 3D.">
+<meta name="theme-color" content="#6444da"><link rel="icon" href="../mark.svg"><link rel="manifest" href="../manifest.json"><link rel="stylesheet" href="../toan/fonts.css"><link rel="stylesheet" href="../portal.css">
+<script>try{document.documentElement.classList.toggle('dark',localStorage.tt_theme==='dark')}catch{}</script></head>
+<body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 52 52"><path stroke="#201e42" stroke-width="2.4" fill="#ffdb52" stroke-linejoin="round" d="m27 2 6 16 17 4-14 10 2 17-14-10-16 7 5-16L2 17l17 1Z"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Zm4 2v6q6 5 12 0v-6M22 9v7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 8.8 8.8 0 1 0 20.8 14Z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="graph" viewBox="0 0 24 24"><path d="M3 3v18h18M6 14c5 0 4-9 8-9s3 10 7 10"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 7h6M9 12h.5m5 0h.5m-6 5h.5m5 0h.5"/></symbol>
+<symbol id="fight" viewBox="0 0 24 24"><path d="m4 3 4 1 11 12-3 3L4 7Zm10 17 6-6m-2 4 4 4M4 14l6 6m-4-2-4 4M14 8l4-4 3-1-1 4-4 4m-6 4-3 3"/></symbol>
+<symbol id="fire" viewBox="0 0 24 24"><path fill="#ffa435" d="M13 2c0 6-6 6-5 12-2-1-3-3-3-4C1 17 6 22 12 22s11-6 6-14c0 2-1 2-2 3 0-4-1-7-3-9Z"/></symbol>
+</defs></svg>
+<header><div class="wrap top"><a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none" stroke="#211c40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-8 28 28)"><rect x="5" y="6" width="48" height="47" rx="13" fill="#211c40"/><rect x="3" y="3" width="48" height="47" rx="13" fill="#ffda54"/><path fill="white" d="M12 16q9-2 15 3 6-5 15-3v21q-9-2-15 3-6-5-15-3Z"/><path d="M27 19v20M17 23l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></g></svg><span>Thanh Tuấn <b>Edu</b></span></a>
+<nav><a href="../" class="active">Trang chủ</a><button data-play="daily">Thử thách</button><button data-play="arena" aria-haspopup="dialog">Đấu trường</button><a href="../hoso/">Hồ sơ</a></nav>
+<div class="actions"><button id="night" aria-label="Đổi sáng tối"><svg aria-hidden="true" class="ic"><use href="#moon"/></svg></button><a class="login" href="../toan/?open=login" id="account"><svg aria-hidden="true" class="ic"><use href="#user"/></svg> <span>Đăng nhập</span></a></div></div></header>
+<main class="wrap">
+<div class="welcome">
+<svg class="plane" viewBox="0 0 194 90" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 7" d="M2 46Q24 79 63 68C90 60 82 34 62 45S70 91 132 43"/><g stroke="#1c1f3f" stroke-width="2.4" stroke-linejoin="round"><path d="m109 23 79-18-30 62-14-24-16 10 1-17Z" fill="#ffe479"/><path d="m129 36 59-31-44 38-16 10Z" fill="#ffa83a"/><path d="m136 42 52-37-44 38-16 10Z" fill="white"/></g></svg>
+<h1>Hôm nay <em>học gì?<svg viewBox="0 0 270 20" preserveAspectRatio="none"><path d="M7 16Q108-3 263 11" stroke="#ffcf41" fill="none" stroke-linecap="round" stroke-width="9"/></svg></em></h1>
+<svg class="burst" viewBox="0 0 96 92" aria-hidden="true"><use href="#star" x="19" y="6" width="52" height="52" transform="rotate(12 45 32)"/><path d="M12 44q0 17-11 17 11 0 11 16 0-16 11-16-11 0-11-17M76 54q0 14-11 14 11 0 11 15 0-15 12-15-12 0-12-14" fill="#a989ff" stroke="#201e42" stroke-width="2"/></svg>
+<div id="grades" role="group" aria-label="Chọn khối lớp"><strong><svg aria-hidden="true" class="ic"><use href="#cap"/></svg> Khối lớp</strong></div></div>
+<div class="books">
+<section class="math">
+<div class="scene"><div class="notes"><h2>Toán học</h2><p>Từ những con số đến<br> hình học không gian.</p>
+<a class="go" href="../toan/">Vào học <svg aria-hidden="true" class="ic"><use href="#arr"/></svg></a></div>
+<div class="art"><span class="formula">a² + b² = c²</span><span class="symbol">π</span><canvas id="cube" tabindex="0" aria-label="Khối lập phương 3D, kéo để xoay"></canvas><svg class="spark"><use href="#star"/></svg></div></div>
+<div class="short"><a href="../toan/?open=calc"><svg aria-hidden="true" class="ic"><use href="#calc"/></svg> Máy tính</a><a href="../toan/?open=plot"><svg aria-hidden="true" class="ic"><use href="#graph"/></svg> Đồ thị</a><a href="../toan/?open=map"><svg aria-hidden="true" class="ic"><use href="#book"/></svg> Công thức</a></div>
 </section>
-<section id="setup">
-<div class="tabs" id="modes"><button data-mode="bot">Đấu với máy</button><button data-mode="create">Tạo phòng</button><button data-mode="join">Vào phòng</button></div>
-<form id="form">
-<div id="topic">
-<div class="steps">
-<button id="pickSubject" type="button"><small>01</small><span>Môn học</span></button>
-<button id="pickGrade" type="button"><small>02</small><span>Khối lớp</span></button>
-<span id="pickLesson"><small>03</small>Bài đấu</span>
-</div>
-<div id="subjects">
-<h2>Chọn môn thi đấu</h2>
-<p>Chọn môn, lớp rồi chọn bài để vào trận.</p>
-<button type="button" value="Toán học"><i>π</i>Toán học<span>→</span></button>
-<button type="button" value="Vật lý"><i><svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.9" fill="none"><ellipse cx="20" cy="20" rx="17" ry="6"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></i>Vật lý<span>→</span></button>
-</div>
-<div id="gradesPane" hidden><h2>Chọn khối lớp</h2><p id="suggest"></p><div id="classList"></div></div>
-<input id="grade" type="hidden">
-</div>
-<div id="settings" hidden>
-<div class="pair">
-<label>Biệt danh<input id="nickname" autocomplete="nickname" maxlength="18" required value="Người chơi" placeholder="Tên của bạn"></label>
-<label id="sourceRow">Nguồn câu hỏi<select id="source"><option value="bank">Kho trên web</option><option value="smart">AI ôn điểm yếu</option><option id="aiOpt" value="ai">Gemini</option></select></label>
-</div>
-<section id="connectAI" hidden><b id="reason"></b><p id="instructions"></p><button id="recheck" type="button">Kiểm tra lại</button><button id="useSmart" type="button">Dùng AI ôn điểm yếu →</button></section>
-<label id="teacher"  hidden>Mã tạo đề do giáo viên cấp<input type="password" id="pin" placeholder="Không nhập khóa API" autocomplete="off" maxlength="64"></label>
-<div id="lessonsPane">
-<h3 id="lessonTitle">Chọn bài để vào trận</h3>
-<div id="shelves"></div><input id="filter" type="search" placeholder="Tìm tên bài…" aria-label="Tìm bài học" autocomplete="off">
-<div id="lessonList" aria-labelledby="lessonTitle"></div>
-</div>
-<label hidden id="roomLabel">Mã phòng<input id="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="6 chữ số từ bạn cùng chơi"></label>
-</div>
-<div id="hint" role="status"></div>
-<button class="primary" hidden id="go">Vào phòng →</button>
-<div class="rule"><span class="zap">ϟ</span><span><b>370 HP · 40 giây mỗi câu</b><br>Mỗi 5 câu đúng liên tiếp tăng 1 cấp và 5 sát thương. Biến hình ở cấp 2, 3 và 4. Trận đấu kết thúc khi có người hết máu.</span></div>
-</form>
-
-<a class="classic" href="../?mode=duel">Hai bạn cùng một máy? Chơi luân phiên ↗</a>
-</section>
-<section id="match" hidden></section>
-<div id="error" role="alert" hidden></div>
+<section class="physics">
+<div class="scene"><div class="notes"><h2>Vật lý</h2><p>Khám phá quy luật<br> của thế giới quanh ta.</p>
+<a class="go" href="../vatly/">Vào học <svg aria-hidden="true" class="ic"><use href="#arr"/></svg></a></div>
+<div class="art"><span class="formula">E = mc²</span><span class="symbol">λ</span><canvas id="atom" tabindex="0" aria-label="Nguyên tử 3D, kéo để xoay"></canvas><svg class="spark"><use href="#star"/></svg></div></div>
+<div class="short"><a href="../vatly/?open=book"><svg aria-hidden="true" class="ic"><use href="#book"/></svg> SGK</a><a href="../vatly/?open=lab"><svg aria-hidden="true" class="ic"><use href="#flask"/></svg> Mô phỏng</a><a href="../vatly/?open=studio"><svg aria-hidden="true" class="ic"><use href="#box"/></svg> Thực hành 3D</a></div>
+</section></div>
+<section class="daily"><svg class="cup" viewBox="0 0 105 99" fill="#ffcf3d" stroke="#211d3a" stroke-linejoin="round" stroke-width="3" aria-hidden="true"><g transform="rotate(-9 50 50)"><path d="M29 19H9Q8 51 37 50M71 19H91Q92 51 63 50" stroke-width="6" fill="none"/><path d="M22 11H78Q77 52 56 59L55 72Q71 73 70 82H30Q29 73 45 72L44 59Q23 52 22 11Z"/><path d="M73 14Q70 48 52 57Q72 53 76 14" stroke="none" fill="#ff9627"/><path d="M20 7h60v8H20Z" fill="#ffe983"/><path d="m50 22 4 9 10 1-7 7 1 10-8-5-9 5 2-10-7-7 10-1Z" fill="#fff8cf" stroke-width="2.3"/><rect fill="#9265f4" x="26" y="79" width="48" height="12" rx="3"/></g></svg>
+<div><h3>Thử thách hôm nay</h3><p id="today">4 câu hỏi Toán và Vật lý</p></div>
+<div class="streak"><svg aria-hidden="true" class="ic"><use href="#fire"/></svg> <span id="streak">0 ngày</span></div><button class="join" data-play="daily">Thử sức <svg aria-hidden="true" class="ic"><use href="#arr"/></svg></button></section>
+<footer><span>© Thanh Tuấn Edu · Lớp 6–12</span><a href="../admin/"><svg aria-hidden="true" class="ic"><use href="#cap"/></svg> Không gian giáo viên <svg aria-hidden="true" class="ic"><use href="#arr"/></svg></a></footer>
 </main>
-<script src="../vatly/three160.js"></script><script src="../toan/vl-math.js"></script>
-<script src="catalog.js"></script><script src="math-data.js"></script><script src="web-data.js"></script><script src="graph.js"></script><script src="portraits.js"></script><script src="figures.js"></script><script src="game.js"></script><script src="world.js"></script><script src="client.js"></script></body></html>
+<dialog id="pop"><div class="bar"><b id="popTitle"></b><button id="close" aria-label="Đóng">✕</button></div><div id="panel"></div></dialog>
+<script src="../models.js"></script><script src="../portal.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('/sw.js').catch(()=>{});</script></body></html>

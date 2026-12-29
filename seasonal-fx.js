@@ -1,5 +1,5 @@
 /* =========================================================================
-   Vật Lý 11 / 6–12 — Seasonal Background Themes, Auto-Date Scheduler & FX
+   Toán học — Seasonal Background Themes, Auto-Date Scheduler & FX
    Chủ đề (10 lựa chọn):
      • Tự động theo ngày (mặc định mở theo lịch lễ / mùa Việt Nam)
      • Noel (01/12–31/12)       • Tết Nguyên Đán (01/01–20/02)
@@ -7,7 +7,7 @@
      • Mùa Hè / Biển Xanh (25/04–14/08)
      • Trung Thu / Đêm Trăng (15/08–30/09)
      • Halloween (01/10–02/11)  • Tri Ân 20/11 (03/11–30/11)
-     • Ngân Hà / Vũ Trụ         • Mặc định (Vật Lý gốc)
+     • Ngân Hà / Vũ Trụ         • Mặc định (Toán học gốc)
    Hiệu ứng tương tác di chuột / chạm tay • Lưu localStorage • Nhẹ 60fps
    ========================================================================= */
 
@@ -119,7 +119,7 @@
       label: 'Mặc định (Gốc)',
       icon: '⚛️',
       dateRange: 'Tắt hiệu ứng',
-      desc: 'Phong cách Khoa học / Vật Lý gốc gọn nhẹ',
+      desc: 'Phong cách Khoa học / Toán học gốc gọn nhẹ',
       bgOverlay: 'none',
       accent: '#0ea5e9',
       particles: false

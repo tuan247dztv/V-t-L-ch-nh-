@@ -1,26 +1,23 @@
 {
-  "name": "Vật Lý 11 & 6–12 - Ôn Tập & Thí Nghiệm Ảo",
-  "short_name": "Vật Lý 6–12",
-  "description": "Vật Lý 6–12, luyện tập theo chương, đề chuẩn 764 và thí nghiệm ảo 3D.",
-  "start_url": "./",
-  "scope": "./",
+  "name": "Thanh Tuấn Edu · Toán và Vật lý 6–12",
+  "short_name": "Thanh Tuấn Edu",
+  "description": "Học Toán và Vật lý lớp 6–12",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#f8f7ff",
   "theme_color": "#7355ee",
   "lang": "vi",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
+      "src": "/icon-192.png",
       "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "192x192"
     },
     {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
+      "src": "/icon-512.png",
       "type": "image/png",
-      "purpose": "any maskable"
+      "sizes": "512x512"
     }
   ]
 }
