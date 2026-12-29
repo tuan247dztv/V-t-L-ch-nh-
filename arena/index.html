@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đấu trường 3D · Thanh Tuấn Edu</title><meta name="theme-color" content="#11102a">
+<link rel="stylesheet" href="../toan/fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="top"><a href="../" id="back" aria-label="Trang chủ">←</a>
+<h1><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4-4m-3-2 5 5M3 3l1 5 11 10 3-3L7 3Zm11 3 3-3h4l-1 5-4 4m-6 2-3 3m7 2 5-5m-2 3 4 4"/></svg></span>Đấu trường <em>3D</em></h1>
+<span id="signal" role="status">Đang kết nối</span><button id="exit" hidden>Rời trận</button></div></header>
+<main id="app">
+<section id="visual">
+<div id="hud" hidden></div>
+<div id="ring"><canvas id="world" aria-label="Sàn đấu chiến binh 3D"></canvas><div id="noGL" hidden></div>
+<div id="selector">
+<div class="wings"><button id="prev" aria-label="Chiến binh trước">‹</button><button id="next" aria-label="Chiến binh tiếp theo">›</button></div>
+<div class="tag"><span id="heroNum"></span><h2 id="heroName"></h2></div>
+<button type="button" id="zoom">Cận cảnh</button><small id="drag">↔ &nbsp; Kéo để xoay</small></div>
+<div id="blows" aria-hidden="true"></div></div>
+<div id="heroMenu"><div id="roster"></div>
+<div class="formTitle"><span>Xem biến hình</span><strong id="formTitle"></strong></div>
+<div id="forms" aria-label="Xem trước các cấp"></div></div>
+</section>
+<section id="setup">
+<div class="tabs" id="modes"><button data-mode="bot">Đấu với máy</button><button data-mode="create">Tạo phòng</button><button data-mode="join">Vào phòng</button></div>
+<form id="form">
+<div id="topic">
+<div class="steps">
+<button id="pickSubject" type="button"><small>01</small><span>Môn học</span></button>
+<button id="pickGrade" type="button"><small>02</small><span>Khối lớp</span></button>
+<span id="pickLesson"><small>03</small>Bài đấu</span>
+</div>
+<div id="subjects">
+<h2>Chọn môn thi đấu</h2>
+<p>Chọn môn, lớp rồi chọn bài để vào trận.</p>
+<button type="button" value="Toán học"><i>π</i>Toán học<span>→</span></button>
+<button type="button" value="Vật lý"><i><svg viewBox="0 0 40 40" stroke="currentColor" stroke-width="1.9" fill="none"><ellipse cx="20" cy="20" rx="17" ry="6"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6" transform="rotate(-60 20 20)"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></i>Vật lý<span>→</span></button>
+</div>
+<div id="gradesPane" hidden><h2>Chọn khối lớp</h2><p id="suggest"></p><div id="classList"></div></div>
+<input id="grade" type="hidden">
+</div>
+<div id="settings" hidden>
+<div class="pair">
+<label>Biệt danh<input id="nickname" autocomplete="nickname" maxlength="18" required value="Người chơi" placeholder="Tên của bạn"></label>
+<label id="sourceRow">Nguồn câu hỏi<select id="source"><option value="bank">Kho trên web</option><option value="smart">AI ôn điểm yếu</option><option id="aiOpt" value="ai">Gemini</option></select></label>
+</div>
+<section id="connectAI" hidden><b id="reason"></b><p id="instructions"></p><button id="recheck" type="button">Kiểm tra lại</button><button id="useSmart" type="button">Dùng AI ôn điểm yếu →</button></section>
+<label id="teacher"  hidden>Mã tạo đề do giáo viên cấp<input type="password" id="pin" placeholder="Không nhập khóa API" autocomplete="off" maxlength="64"></label>
+<div id="lessonsPane">
+<h3 id="lessonTitle">Chọn bài để vào trận</h3>
+<div id="shelves"></div><input id="filter" type="search" placeholder="Tìm tên bài…" aria-label="Tìm bài học" autocomplete="off">
+<div id="lessonList" aria-labelledby="lessonTitle"></div>
+</div>
+<label hidden id="roomLabel">Mã phòng<input id="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="6 chữ số từ bạn cùng chơi"></label>
+</div>
+<div id="hint" role="status"></div>
+<button class="primary" hidden id="go">Vào phòng →</button>
+<div class="rule"><span class="zap">ϟ</span><span><b>370 HP · 40 giây mỗi câu</b><br>Mỗi 5 câu đúng liên tiếp tăng 1 cấp và 5 sát thương. Biến hình ở cấp 2, 3 và 4. Trận đấu kết thúc khi có người hết máu.</span></div>
+</form>
+
+<a class="classic" href="../?mode=duel">Hai bạn cùng một máy? Chơi luân phiên ↗</a>
+</section>
+<section id="match" hidden></section>
+<div id="error" role="alert" hidden></div>
+</main>
+<script src="../vatly/three160.js"></script><script src="../toan/vl-math.js"></script>
+<script src="catalog.js"></script><script src="math-data.js"></script><script src="web-data.js"></script><script src="graph.js"></script><script src="portraits.js"></script><script src="figures.js"></script><script src="game.js"></script><script src="world.js"></script><script src="client.js"></script></body></html>
