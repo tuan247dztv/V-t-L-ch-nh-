@@ -1,3 +1,29 @@
+// The current Sheets service persists the old fields. Also mark durable fields
+// so a server dropping new columns can round-trip each subject without a migration.
+const CourseScope=(()=>{
+ const mark='[TOÁN] ',fields=['title','chapter','chapterLabel','partTitle','part','note'];
+ function isMath(r){
+   if(!r)return false;
+   if(r.subject==='math'||r.subject==='toan')return true;
+   if(r.subject==='physics')return false;
+   return fields.some(f=>String(r[f]??'').trim().startsWith(mark.trim()))||
+     ['partId','quizId','id','chapter'].some(f=>/^(?:toan(?:6|7|8|9|10|11|12)_|TOAN_|gv_TOAN_)/.test(String(r[f]??'')))
+ }
+ const untag=r=>{const x={...r};for(const f of fields)if(typeof x[f]==='string'&&x[f].startsWith(mark))x[f]=x[f].slice(mark.length);return x};
+ const rows=(list,math)=>Array.isArray(list)?list.filter(x=>isMath(x)===math).map(untag):[];
+ function encode(p){
+   const out={...p,subject:'math'};
+   const tag=f=>{if(typeof out[f]==='string'&&!out[f].startsWith(mark))out[f]=mark+out[f]};
+   if(p.action==='create_assignment'){
+     if(!String(p.id).startsWith('TOAN_'))out.id='TOAN_'+p.id;
+     tag('title');tag('chapter');
+   }else if(p.action==='upload_homework'){tag('chapter');tag('note')}
+   else if(p.action==='record_attempt'){tag('partTitle');tag('chapterLabel')}
+   return out
+ }
+ return {rows,encode,isMath}
+})();
+
 /* Core Application Logic — Vật Lý 11 / 6–12 (Phase 1 Extracted) */
     let currentBgTheme = 'all';
     // On-demand particle celebration burst (0% CPU when idle!)
@@ -36,9 +62,9 @@
       requestAnimationFrame(runFxLoop);
     }
 
-    function spawnCorrectBurst() {
-      const cx = window.innerWidth * 0.5;
-      const cy = window.innerHeight * 0.45;
+    function spawnCorrectBurst(box) {
+      const cx = box.right-32;
+      const cy = box.top+box.height/2;
       const colors = ['#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
       for (let i = 0; i < 22; i++) {
         const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
@@ -61,273 +87,7 @@
     // =========================================================================
     // 2. LIVE PHYSICS EXPERIMENT SIMULATOR (PER QUESTION / TOPIC)
     // =========================================================================
-    let expAnimId = null;
-    let expMode = 'pendulum';
-
-    function pickScientistAndExperiment(part, q) {
-      const txt = ((q.topic || '') + ' ' + (q.question || '')).toLowerCase();
-      if (part.chapter === 'ch1') {
-        const mode = (txt.includes('lò xo') || txt.includes('đàn hồi') || txt.includes('tắt dần') || txt.includes('cộng hưởng'))
-          ? 'spring' : 'pendulum';
-        const label = mode === 'spring' ? 'Thí nghiệm: Con lắc lò xo dao động' : 'Thí nghiệm: Con lắc đơn & Đồ thị x-t';
-        return { scientistKey: 'galileo', mode, label };
-      }
-      if (part.chapter === 'ch2') {
-        if (part.id === 'sas_p1' || txt.includes('tán sắc') || txt.includes('lăng kính') || txt.includes('quang phổ') || txt.includes('cầu vồng')) {
-          return { scientistKey: 'newton', mode: 'prism', label: 'Thí nghiệm Niu-tơn: Tán sắc qua lăng kính' };
-        }
-        if (part.id === 'sas_p2' || txt.includes('y-âng') || txt.includes('khoảng vân')) {
-          return { scientistKey: 'young', mode: 'young_slit', label: 'Thí nghiệm khe Y-âng: Giao thoa ánh sáng' };
-        }
-        if (part.id === 'sas_p3' || part.id === 'song_dien_tu' || txt.includes('điện từ') || txt.includes('hồng ngoại') || txt.includes('tử ngoại') || txt.includes('tia x')) {
-          return { scientistKey: part.id === 'sas_p3' ? 'newton' : 'young', mode: 'em_wave', label: 'Mô phỏng: Sóng điện từ (E ⊥ B)' };
-        }
-        if (part.id === 'giao_thoa_song' || txt.includes('giao thoa')) {
-          return { scientistKey: 'young', mode: 'interference', label: 'Thí nghiệm: Giao thoa 2 nguồn sóng S₁, S₂' };
-        }
-        return { scientistKey: 'young', mode: 'wave_prop', label: 'Mô phỏng: Sóng cơ lan truyền trên dây' };
-      }
-      if (part.chapter === 'ch3') {
-        if (part.id === 'ch3_p3' || txt.includes('tụ điện') || txt.includes('điện trường đều')) {
-          return { scientistKey: 'coulomb', mode: 'capacitor', label: 'Thí nghiệm: Tụ điện phẳng & Điện trường đều' };
-        }
-        return { scientistKey: 'coulomb', mode: 'coulomb', label: 'Thí nghiệm Cu-lông: Đường sức 2 điện tích' };
-      }
-      // ch4
-      return { scientistKey: 'ohm', mode: 'circuit', label: 'Thí nghiệm Ôm: Dòng êlectron trong mạch kín' };
-    }
-
-    function stopExpAnim() {
-      if (expAnimId) {
-        cancelAnimationFrame(expAnimId);
-        expAnimId = null;
-      }
-    }
-
-    function startExperimentVisual(part, q) {
-      stopExpAnim();
-      const info = pickScientistAndExperiment(part, q);
-      const sci = SCIENTISTS[info.scientistKey] || SCIENTISTS.galileo;
-
-      document.getElementById('scientistPortrait').src = sci.img;
-      document.getElementById('scientistName').textContent = sci.name;
-      document.getElementById('scientistYears').textContent = `(${sci.years})`;
-      document.getElementById('scientistTitle').textContent = sci.title;
-      document.getElementById('scientistFact').textContent = sci.fact;
-
-      const wrap = document.getElementById('expCanvasWrap');
-      if (q.graph) {
-        // Đồ thị sóng already shows its dedicated questionGraphCanvas
-        wrap.classList.add('hidden');
-        return;
-      }
-      wrap.classList.remove('hidden');
-      document.getElementById('expLabel').textContent = info.label;
-      expMode = info.mode;
-
-      const canvas = document.getElementById('expCanvas');
-      const ctx = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      let t = 0;
-
-      function frame() {
-        ctx.clearRect(0, 0, W, H);
-        t += 0.045;
-
-        if (expMode === 'pendulum') {
-          const px = 85, py = 16, L = 76;
-          const theta = 0.45 * Math.sin(t * 1.4);
-          const bx = px + L * Math.sin(theta);
-          const by = py + L * Math.cos(theta);
-          // pivot
-          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(px - 22, py); ctx.lineTo(px + 22, py); ctx.stroke();
-          // string
-          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
-          // bob
-          ctx.fillStyle = '#34d399';
-          ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
-          // live x-t sine curve on right
-          ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (let x = 0; x < 210; x += 3) {
-            const yy = H * 0.56 + 26 * Math.sin((x * 0.05) - t * 1.4);
-            if (x === 0) ctx.moveTo(185 + x, yy); else ctx.lineTo(185 + x, yy);
-          }
-          ctx.stroke();
-        } else if (expMode === 'spring') {
-          const cy = H * 0.62;
-          const disp = 34 * Math.sin(t * 1.8);
-          const bx = 190 + disp;
-          // wall
-          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(30, cy - 22); ctx.lineTo(30, cy + 22); ctx.stroke();
-          // zigzag spring
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(30, cy);
-          const coils = 10;
-          for (let i = 1; i <= coils; i++) {
-            const sx = 30 + ((bx - 46) * i) / coils;
-            const sy = cy + (i === coils ? 0 : (i % 2 === 0 ? -11 : 11));
-            ctx.lineTo(sx, sy);
-          }
-          ctx.stroke();
-          // mass block
-          ctx.fillStyle = '#10b981';
-          ctx.fillRect(bx - 16, cy - 16, 32, 32);
-          ctx.fillStyle = '#052e16'; ctx.font = 'bold 12px Inter'; ctx.fillText('m', bx - 5, cy + 4);
-          // velocity vector
-          const vx = 28 * Math.cos(t * 1.8);
-          drawArrow(ctx, bx, cy - 24, bx + vx, cy - 24, '#fbbf24', 2.2, 6);
-        } else if (expMode === 'prism') {
-          // White beam
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(20, 82); ctx.lineTo(165, 62); ctx.stroke();
-          // Prism triangle
-          ctx.fillStyle = 'rgba(186, 230, 253, 0.16)';
-          ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(195, 22); ctx.lineTo(145, 102); ctx.lineTo(245, 102); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Rainbow rays
-          const rainbow = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#6366f1', '#a855f7'];
-          rainbow.forEach((col, i) => {
-            const yOut = 48 + i * 9 + Math.sin(t + i * 0.4) * 1.2;
-            ctx.strokeStyle = col; ctx.lineWidth = 2.4;
-            ctx.beginPath(); ctx.moveTo(165, 62); ctx.lineTo(222, 58 + i * 4); ctx.lineTo(400, yOut); ctx.stroke();
-          });
-        } else if (expMode === 'young_slit') {
-          // Barrier with 2 slits
-          ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(95, 15); ctx.lineTo(95, 42);
-          ctx.moveTo(95, 52); ctx.lineTo(95, 72);
-          ctx.moveTo(95, 82); ctx.lineTo(95, 108);
-          ctx.stroke();
-          // Ripples from 2 slits
-          [47, 77].forEach(sy => {
-            for (let r = (t * 22) % 24; r < 230; r += 24) {
-              ctx.strokeStyle = `rgba(56, 189, 248, ${Math.max(0.05, 0.55 - r / 260)})`;
-              ctx.lineWidth = 1.5;
-              ctx.beginPath(); ctx.arc(95, sy, r, -Math.PI / 2.5, Math.PI / 2.5); ctx.stroke();
-            }
-          });
-          // Screen with fringes
-          ctx.fillStyle = '#0f172a'; ctx.fillRect(340, 14, 14, 94);
-          for (let i = -3; i <= 3; i++) {
-            const fy = 61 + i * 13;
-            ctx.fillStyle = i === 0 ? '#fef08a' : '#38bdf8';
-            ctx.fillRect(341, fy - 3, 12, 6);
-          }
-        } else if (expMode === 'em_wave') {
-          const cy = H * 0.58;
-          ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(25, cy); ctx.lineTo(395, cy); ctx.stroke();
-          // E wave (vertical)
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          for (let x = 30; x <= 385; x += 4) {
-            const y = cy - 28 * Math.sin(x * 0.045 - t * 2);
-            if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-          // B wave (tilted perspective)
-          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
-          ctx.beginPath();
-          for (let x = 30; x <= 385; x += 4) {
-            const v = 16 * Math.sin(x * 0.045 - t * 2);
-            const px = x + v * 0.45, py = cy + v * 0.55;
-            if (x === 30) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-        } else if (expMode === 'interference') {
-          const s1 = { x: 155, y: 66 }, s2 = { x: 265, y: 66 };
-          [s1, s2].forEach(s => {
-            for (let r = (t * 20) % 22; r < 140; r += 22) {
-              ctx.strokeStyle = `rgba(56, 189, 248, ${Math.max(0.05, 0.55 - r / 150)})`;
-              ctx.lineWidth = 1.5;
-              ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, Math.PI * 2); ctx.stroke();
-            }
-            ctx.fillStyle = '#fbbf24';
-            ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, Math.PI * 2); ctx.fill();
-          });
-        } else if (expMode === 'wave_prop') {
-          const cy = H * 0.58;
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          for (let x = 24; x <= 396; x += 4) {
-            const y = cy - 26 * Math.sin(x * 0.042 - t * 2);
-            if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.stroke();
-          const mx = 190, my = cy - 26 * Math.sin(mx * 0.042 - t * 2);
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI * 2); ctx.fill();
-        } else if (expMode === 'capacitor') {
-          // Two parallel plates
-          ctx.fillStyle = '#f43f5e'; ctx.fillRect(105, 24, 8, 76);
-          ctx.fillStyle = '#38bdf8'; ctx.fillRect(305, 24, 8, 76);
-          ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px Inter'; ctx.fillText('+Q', 82, 66);
-          ctx.fillStyle = '#7dd3fc'; ctx.fillText('-Q', 320, 66);
-          for (let y = 34; y <= 90; y += 14) {
-            drawArrow(ctx, 122, y, 294, y, 'rgba(251, 191, 36, 0.7)', 1.5, 6);
-          }
-          // moving test charge
-          const qx = 130 + ((t * 55) % 155);
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath(); ctx.arc(qx, 62, 5, 0, Math.PI * 2); ctx.fill();
-        } else if (expMode === 'coulomb') {
-          const x1 = 135, x2 = 285, cy = 64;
-          // Field lines
-          [-32, -16, 0, 16, 32].forEach(off => {
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)'; ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(x1, cy);
-            ctx.quadraticCurveTo(210, cy + off * 1.9, x2, cy);
-            ctx.stroke();
-          });
-          // + and - spheres
-          ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(x1, cy, 13, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(x2, cy, 13, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 15px Inter';
-          ctx.fillText('+', x1 - 5, cy + 5); ctx.fillText('−', x2 - 4, cy + 5);
-        } else if (expMode === 'circuit') {
-          const l = 70, r = 350, top = 28, bot = 96;
-          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.5;
-          ctx.strokeRect(l, top, r - l, bot - top);
-          // Resistor on top
-          ctx.fillStyle = '#1e293b'; ctx.fillRect(185, top - 9, 50, 18);
-          ctx.strokeStyle = '#a78bfa'; ctx.strokeRect(185, top - 9, 50, 18);
-          ctx.fillStyle = '#e9d5ff'; ctx.font = 'bold 11px Inter'; ctx.fillText('R', 206, top + 4);
-          // Battery on bottom
-          ctx.fillStyle = '#0f172a'; ctx.fillRect(195, bot - 8, 30, 16);
-          ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(203, bot - 11); ctx.lineTo(203, bot + 11); ctx.stroke();
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.moveTo(217, bot - 6); ctx.lineTo(217, bot + 6); ctx.stroke();
-          // Moving electrons around loop
-          const perim = 2 * ((r - l) + (bot - top));
-          for (let i = 0; i < 12; i++) {
-            let d = ((t * 48 + i * (perim / 12)) % perim);
-            let ex = l, ey = top;
-            const wLen = r - l, hLen = bot - top;
-            if (d < wLen) { ex = l + d; ey = top; }
-            else if (d < wLen + hLen) { ex = r; ey = top + (d - wLen); }
-            else if (d < 2 * wLen + hLen) { ex = r - (d - wLen - hLen); ey = bot; }
-            else { ex = l; ey = bot - (d - 2 * wLen - hLen); }
-            ctx.fillStyle = '#38bdf8';
-            ctx.beginPath(); ctx.arc(ex, ey, 3.5, 0, Math.PI * 2); ctx.fill();
-          }
-        }
-
-        expAnimId = requestAnimationFrame(frame);
-      }
-      frame();
-    }
-
-    // =========================================================================
-    // 3. WAVE GRAPH RENDERER FOR ĐỒ THỊ SÓNG
-    // =========================================================================
+    function stopExpAnim(){QuizView.stop()}
     function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 2.5, headLen = 9) {
       const angle = Math.atan2(y2 - y1, x2 - x1);
       ctx.save();
@@ -358,8 +118,8 @@
       card.classList.remove('hidden');
 
       const ctx = canvas.getContext('2d');
-      const W = canvas.width;
-      const H = canvas.height;
+      const W = 560, H = 205;
+      ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
       ctx.clearRect(0, 0, W, H);
 
       const padL = 44, padR = 32, padT = 36, padB = 26;
@@ -444,7 +204,7 @@
     // 4. ACCOUNT & PERSISTENT SESSION SYSTEM (AUTO-LOGIN VIA localStorage)
     // =========================================================================
     const ACCOUNTS_KEY = 'vl11_accounts_v1';
-    const SESSION_KEY = 'vl11_active_session_v1';
+    const SESSION_KEY = 'tt_session';
     let currentUser = null;
 
     function simpleHash(str) {
@@ -466,27 +226,29 @@
       try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accs)); } catch (e) {}
     }
 
-    function saveSession(username, persist = true) {
-      try {
-        if (persist) {
-          localStorage.setItem(SESSION_KEY, JSON.stringify({ username, savedAt: Date.now() }));
-        } else {
-          localStorage.removeItem(SESSION_KEY);
-        }
-      } catch (e) {}
-    }
 
-    function restoreSession() {
-      try {
-        const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-        if (sess && sess.username) {
-          const accs = loadAccounts();
-          if (accs[sess.username]) {
-            currentUser = accs[sess.username];
-          }
-        }
-      } catch (e) {}
+    function saveSession(username,persist=true){
+      const target=persist?localStorage:sessionStorage;
+      localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY);
+      if(!username)return;
+      const {fullName,className,email}=currentUser;
+      const identities=JSON.parse(localStorage.getItem('tt_students')||'{}');
+      identities[username]={username,fullName,className,email};
+      localStorage.setItem('tt_students',JSON.stringify(identities));
+      target.setItem(SESSION_KEY,JSON.stringify({username,savedAt:Date.now()}))
     }
+    function restoreSession(){
+      try{
+        const {username}=JSON.parse(localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY)||'{}');
+        const info=JSON.parse(localStorage.getItem('tt_students')||'{}')[username];
+        if(!username||!info||info.username!==username)return;
+        const users=loadAccounts();
+        currentUser=users[username]={...info,createdAt:users[username]?.createdAt||Date.now(),history:users[username]?.history||[]};
+        saveAccounts(users);
+      }catch{}
+    }
+    window.addEventListener('storage',e=>{if(e.key===SESSION_KEY)location.reload()});
+    window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
     function getUserStats(user) {
       const hist = (user && Array.isArray(user.history)) ? user.history : [];
@@ -690,7 +452,7 @@
 
 
 
-    let selectedGrade = localStorage.getItem('vatly_selected_grade') || "11";
+    let selectedGrade = localStorage.getItem('tt_grade') || "6";
     if (!GRADE_META.some(g => g.id === selectedGrade)) selectedGrade = "11";
     let selectedChapterFilter = "all";
 
@@ -823,6 +585,7 @@
     }
 
     async function submitScore(part, entry) {
+      if(!currentUser)return;
       saveLocalLeaderboard(part.quizId, entry);
       const totalQ = entry.total || activeQuestions.length || part.questions.length || 20;
       const pct = Math.round((entry.score / totalQ) * 100);
@@ -891,7 +654,7 @@ function choosePeriod(n,grade=selectedGrade,full=false){
   studyMode='periods';periodIndex=n;
   selectedGrade=grade;selectedPartId=part.id;selectedChapterFilter='all';
   currentBgTheme=part.chapter;
-  localStorage.setItem('vatly_selected_grade',grade);
+  localStorage.setItem('tt_grade',grade);
   ui('findLesson').value='';
   renderChapterTabs();renderParts();updateSelectedLeaderboard();
 }
@@ -946,7 +709,7 @@ function syncStudyMode(){
 function chooseUnit(grade,chapter='all'){
   studyMode='chapters';
   selectedGrade=grade;
-  localStorage.setItem('vatly_selected_grade',grade);
+  localStorage.setItem('tt_grade',grade);
   selectedChapterFilter=chapter;
   ui('findLesson').value='';
   currentBgTheme=chapter;
@@ -1052,6 +815,8 @@ function updateSelectedLeaderboard(){
       });
       document.getElementById('homeNavBtn').classList.toggle('hidden', id === 'startScreen');
       if (id !== 'quizScreen') stopExpAnim();
+      if(id==='resultScreen') QuizView.recap();
+      if(id==='quizScreen') QuizView.reset();
       if(id==='startScreen')ui('practice').scrollIntoView({behavior:'instant'}); else window.scrollTo({top:0,behavior:'instant'});
     }
 
@@ -1059,9 +824,10 @@ function updateSelectedLeaderboard(){
       const el = document.getElementById('livesDisplay');
       let html = '';
       for (let i = 0; i < MAX_LIVES; i++) {
-        html += `<span class="${i < lives ? 'opacity-100' : 'opacity-20 grayscale'}">❤️</span>`;
+        html += QuizView.heart(i<lives);
       }
       el.innerHTML = html;
+      el.setAttribute('aria-label','Còn '+lives+' lượt sai');
     }
 
     function stopTimer() {
@@ -1072,8 +838,7 @@ function updateSelectedLeaderboard(){
     }
 
     function startQuiz(shouldShuffle = false) {
-      if (!currentUser) { requireLoginPrompt(); return; }
-      if (!requireNotificationPermission()) return;
+      if(!currentUser)playerName='Luyện tập cá nhân';
       isWrongReviewMode = false;
       const part = getSelectedPart();
       currentBgTheme = part.chapter;
@@ -1089,7 +854,7 @@ function updateSelectedLeaderboard(){
     }
 
     function loadQuestion() {
-      stopTimer();if(window.scrollY>140)ui('quizScreen').scrollIntoView({behavior:'instant'});
+      stopTimer();window.scrollTo({top:0,behavior:'instant'});
       answered = false;
       const part = getSelectedPart();
       const q = activeQuestions[currentIndex];
@@ -1102,8 +867,6 @@ function updateSelectedLeaderboard(){
       renderLives();
       renderQuestionGraph(q.graph || null);
       const review=part.period!=null&&!isWrongReviewMode;
-      ui('labVisualCard').hidden=!!q.theory;
-      if(q.theory)stopExpAnim();else startExperimentVisual(part,q);
       ui('livesDisplay').hidden=review;
       ui('timerText').parentElement.hidden=review;
       ui('timerBar').parentElement.hidden=review;
@@ -1113,26 +876,18 @@ function updateSelectedLeaderboard(){
       q.options.forEach((opt, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'option-btn w-full text-left px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-slate-100 text-sm sm:text-base font-medium flex items-start gap-3';
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-sky-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-            ${LETTERS[idx]}
-          </span>
-          <span class="leading-snug">${escapeHtml(opt)}</span>
-        `;
+        btn.className='option-btn';
+        btn.innerHTML='<span class="q-letter">'+LETTERS[idx]+'</span><span class="q-answer">'+escapeHtml(opt)+'</span><span class="q-mark" aria-hidden="true"></span>';
         btn.addEventListener('click', () => handleAnswer(idx));
         container.appendChild(btn);
       });
 
       const diffInfo = getQuestionDifficultyAndTime(q);
       currentQuestionDuration = diffInfo.seconds;
-      const diffBadge = document.getElementById('diffTimeBadge');
-      diffBadge.textContent = `${diffInfo.label} • ${diffInfo.seconds}s`;
-      diffBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${diffInfo.badgeClass}`;
 
+      QuizView.load(q._origPart||part,q,review,diffInfo);
+      ui('totalElapsedText').textContent=((Date.now()-quizStartMs)/1000).toFixed(1)+'s';
       if(review){
-        diffBadge.textContent='Ôn lý thuyết · Không giới hạn thời gian';
-        ui('totalElapsedText').textContent=((Date.now()-quizStartMs)/1000).toFixed(1)+'s';
         timerInterval=setInterval(()=>ui('totalElapsedText').textContent=((Date.now()-quizStartMs)/1000).toFixed(1)+'s',500);
         return;
       }
@@ -1197,6 +952,7 @@ function updateSelectedLeaderboard(){
       const txt = document.getElementById('timerText');
       txt.textContent = `${timeLeft.toFixed(1)}s`;
       const warnThreshold = Math.max(3, currentQuestionDuration * 0.25);
+      ui('quizScreen').classList.toggle('q-alert',timeLeft<=warnThreshold);
       txt.className = timeLeft <= warnThreshold
         ? 'text-base font-black text-rose-400 tabular-nums'
         : 'text-base font-black text-amber-400 tabular-nums';
@@ -1209,17 +965,15 @@ function updateSelectedLeaderboard(){
 
       const q = activeQuestions[currentIndex];
       const buttons = Array.from(document.getElementById('optionsContainer').children);
+      const btnRect=buttons[selectedIdx]?.getBoundingClientRect();
       buttons.forEach((btn, idx) => {
         btn.disabled = true;
-        if (idx === q.correct) {
-          btn.classList.remove('bg-slate-900/90', 'border-slate-700/80');
-          btn.classList.add('bg-emerald-500/20', 'border-emerald-400', 'text-emerald-100');
-        } else if (idx === selectedIdx) {
-          btn.classList.remove('bg-slate-900/90', 'border-slate-700/80');
-          btn.classList.add('bg-rose-500/20', 'border-rose-400', 'text-rose-100', 'shake');
-        } else {
-          btn.classList.add('opacity-55');
-        }
+        if(idx===q.correct || idx===selectedIdx){
+          const ok=idx===q.correct;
+          btn.classList.add(ok?'q-yes':'q-no');
+          btn.querySelector('.q-mark').textContent=ok?'✓':'×';
+          btn.setAttribute('aria-label',btn.innerText+(ok?' · Đáp án đúng':' · Bạn chọn sai'));
+        }else btn.classList.add('q-other');
       });
 
       const fb = document.getElementById('feedbackBox');
@@ -1230,7 +984,7 @@ function updateSelectedLeaderboard(){
       if (selectedIdx === q.correct) {
         score++;
         playCorrectSfx();
-        spawnCorrectBurst();
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches)spawnCorrectBurst(btnRect);
         fb.classList.add('bg-emerald-500/10', 'border-emerald-500/30');
         fbTitle.className = 'font-extrabold text-sm mb-1 text-emerald-300';
         if (isWrongReviewMode) {
@@ -1259,7 +1013,7 @@ function updateSelectedLeaderboard(){
       }
 
       document.getElementById('scoreText').textContent = score;
-      if(!wrongAiLockActive && fb.getBoundingClientRect().bottom>window.innerHeight) requestAnimationFrame(()=>fb.scrollIntoView({block:'nearest'}));
+
       fbExplain.textContent = q.explanation || `Đáp án đúng là ${LETTERS[q.correct]}.`;
 
       if (lives <= 0) {
@@ -1267,8 +1021,9 @@ function updateSelectedLeaderboard(){
       } else if (currentIndex >= activeQuestions.length - 1) {
         document.getElementById('nextBtn').textContent = 'Hoàn thành';
       } else {
-        document.getElementById('nextBtn').textContent = 'Câu tiếp (Enter)';
+        document.getElementById('nextBtn').textContent = 'Câu tiếp';
       }
+      QuizView.answer(q,selectedIdx);
     }
 
     let wrongAiLockActive = false;
@@ -1287,6 +1042,12 @@ function updateSelectedLeaderboard(){
 
       if (wrongAiCountdownTimer) { clearInterval(wrongAiCountdownTimer); wrongAiCountdownTimer = null; }
       wrongAiLockActive = true;
+      ui('qWrongLabel').textContent=selectedIdx<0?'Hết giờ rồi!':'Chưa đúng rồi!';
+      ui('qBackToQuestion').disabled=true;
+      ui('qBackToQuestion').onclick=()=>{
+        if(wrongAiLockActive)return;
+        modal.classList.add('hidden');QuizView.review();
+      };
 
       const mainNextBtn = document.getElementById('nextBtn');
       if (mainNextBtn) mainNextBtn.disabled = true;
@@ -1305,24 +1066,25 @@ function updateSelectedLeaderboard(){
       let secsLeft = 5;
       btn.disabled = true;
       btn.className = 'w-full py-3 rounded-xl font-extrabold text-sm transition bg-slate-700 text-slate-300 cursor-not-allowed';
-      btn.textContent = `⏳ Hãy đọc kỹ giải thích (${secsLeft}s)...`;
+      btn.textContent = `Đọc lời giải (${secsLeft}s)`;
       if (bar) bar.style.width = '100%';
 
       modal.classList.remove('hidden');
-
+      modal.tabIndex=-1;modal.focus({preventScroll:true});
+      modal.querySelector('.overflow-y-auto').scrollTop=0;
       wrongAiCountdownTimer = setInterval(() => {
         secsLeft--;
         if (bar) bar.style.width = `${Math.max(0, (secsLeft / 5) * 100)}%`;
         if (secsLeft > 0) {
-          btn.textContent = `⏳ Hãy đọc kỹ giải thích (${secsLeft}s)...`;
+          btn.textContent = `Đọc lời giải (${secsLeft}s)`;
         } else {
           clearInterval(wrongAiCountdownTimer);
           wrongAiCountdownTimer = null;
           wrongAiLockActive = false;
           if (mainNextBtn) mainNextBtn.disabled = false;
-          btn.disabled = false;
+          btn.disabled = false;ui('qBackToQuestion').disabled=false;
           btn.className = 'w-full py-3 rounded-xl font-extrabold text-sm transition bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 shadow-lg cursor-pointer';
-          btn.textContent = (lives <= 0) ? '✅ Đã hiểu — Xem kết quả' : ((currentIndex >= activeQuestions.length - 1) ? '✅ Đã hiểu — Hoàn thành' : '✅ Đã hiểu — Chuyển câu tiếp →');
+          btn.textContent = (lives <= 0) ? 'Xem kết quả' : ((currentIndex >= activeQuestions.length - 1) ? 'Hoàn thành' : 'Câu tiếp →');
         }
       }, 1000);
 
@@ -1343,19 +1105,20 @@ function updateSelectedLeaderboard(){
             badge.textContent = '⚡ Gemini AI';
             bodyEl.innerHTML = escapeHtml(data.aiText).replace(/\n/g, '<br/>');
           } else {
-            badge.textContent = '🧠 Gia sư AI tích hợp';
-            bodyEl.innerHTML = `<p><strong>📌 Giải thích chuẩn:</strong> ${escapeHtml(fallbackExplain)}</p><p class="text-xs text-amber-300">💡 Mẹo ghi nhớ: So sánh kỹ từ khóa câu hỏi với đáp án đúng <strong>${escapeHtml(correctText)}</strong> trước khi chuyển câu.</p>`;
+            badge.textContent = 'Lời giải có sẵn';
+            bodyEl.textContent=fallbackExplain;TexView.hydrate(bodyEl);
           }
         })
         .catch(() => {
           if (activeQuestions[currentIndex] !== reqQuestion) return;
-          badge.textContent = '🧠 Gia sư AI tích hợp';
+          badge.textContent = 'Lời giải có sẵn';
           bodyEl.innerHTML = `<p><strong>📌 Giải thích chuẩn:</strong> ${escapeHtml(fallbackExplain)}</p><p class="text-xs text-amber-300">💡 Mẹo ghi nhớ: Hãy đọc kỹ công thức/định nghĩa ở trên để không nhầm lại câu này nhé.</p>`;
         });
     }
 
     function nextStep() {
       if (!answered || wrongAiLockActive) return;
+      ui('wrongAiModal').classList.add('hidden');
       if (lives <= 0 || currentIndex >= activeQuestions.length - 1) {
         finishQuiz();
       } else {
@@ -1446,7 +1209,7 @@ function updateSelectedLeaderboard(){
     document.getElementById('tabRegisterBtn').addEventListener('click', () => switchAuthTab('register'));
 
     // OTP State
-    let pendingDemoOtp = null;
+
     let pendingOtpEmail = "";
     let otpViaServer = false;
     let otpCooldownTimer = null;
@@ -1493,7 +1256,7 @@ function updateSelectedLeaderboard(){
 
       pendingOtpEmail = email;
       otpViaServer = false;
-      pendingDemoOtp = null;
+
 
       try {
         const url = `${GOOGLE_SCRIPT_URL}?action=send_otp&email=${encodeURIComponent(email)}&name=${encodeURIComponent(fullName)}&t=${Date.now()}`;
@@ -1508,11 +1271,8 @@ function updateSelectedLeaderboard(){
         }
       } catch (e) {}
 
-      // Fallback when new Apps Script Code.gs is not deployed yet
-      pendingDemoOtp = String(Math.floor(100000 + Math.random() * 900000));
-      msg.className = 'text-[11px] mt-1 font-medium text-amber-300';
-      msg.textContent = `⚠️ Google Apps Script chưa cập nhật hàm gửi mail mới. Mã dùng thử ngay: ${pendingDemoOtp} (cập nhật Code.gs để gửi thật về Gmail).`;
-      startOtpCooldown();
+      msg.textContent='Chưa gửi được mã xác thực. Hãy kiểm tra kết nối rồi thử lại.';
+      btn.disabled=false;btn.textContent='Gửi mã';
     });
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -1525,29 +1285,6 @@ function updateSelectedLeaderboard(){
       const pwHash = simpleHash(pw);
       const accs = loadAccounts();
 
-      // Check local first
-      let matchedKey = null;
-      if (accs[uname] && accs[uname].passHash === pwHash) {
-        matchedKey = uname;
-      } else {
-        for (const k of Object.keys(accs)) {
-          if ((accs[k].email || '').toLowerCase() === uname && accs[k].passHash === pwHash) {
-            matchedKey = k;
-            break;
-          }
-        }
-      }
-
-      if (matchedKey) {
-        currentUser = accs[matchedKey];
-        saveSession(matchedKey, remember);
-        document.getElementById('authModal').classList.add('hidden');
-        document.getElementById('loginForm').reset();
-        syncAuthUI();
-        return;
-      }
-
-      // Fallback: check Google Sheet accounts (cross-device login)
       try {
         const url = `${GOOGLE_SCRIPT_URL}?action=login&username=${encodeURIComponent(uname)}&passHash=${encodeURIComponent(pwHash)}&t=${Date.now()}`;
         const res = await fetch(url);
@@ -1557,11 +1294,11 @@ function updateSelectedLeaderboard(){
           accs[u.username] = {
             username: u.username,
             fullName: u.fullName,
-            className: u.className || '11A1',
+            className: u.className || '',
             email: u.email || '',
-            passHash: pwHash,
+
             createdAt: Date.now(),
-            history: []
+            history: Array.isArray(accs[u.username]?.history)?accs[u.username].history:[]
           };
           saveAccounts(accs);
           currentUser = accs[u.username];
@@ -1580,7 +1317,7 @@ function updateSelectedLeaderboard(){
     document.getElementById('registerForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fullName = document.getElementById('regFullName').value.trim();
-      const className = document.getElementById('regClassName').value.trim() || '11A1';
+      const className = document.getElementById('regClassName').value.trim() || '';
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const otpInput = document.getElementById('regOtpCode').value.trim();
       const uname = document.getElementById('regUsername').value.trim().toLowerCase().replace(/\s+/g, '');
@@ -1636,7 +1373,7 @@ function updateSelectedLeaderboard(){
           return;
         }
       } else {
-        if (!pendingDemoOtp || otpInput !== pendingDemoOtp) {
+        if (!otpViaServer) {
           err.textContent = 'Mã OTP chưa đúng. Vui lòng nhập đúng mã 6 số vừa nhận.';
           err.classList.remove('hidden');
           submitBtn.disabled = false;
@@ -1651,7 +1388,7 @@ function updateSelectedLeaderboard(){
         className,
         email,
         emailVerified: true,
-        passHash: pwHash,
+
         createdAt: Date.now(),
         history: []
       };
@@ -1723,10 +1460,10 @@ function updateSelectedLeaderboard(){
     });
 
     document.getElementById('startBtn').addEventListener('click', () => {
-      if (!requireLoginPrompt('Đăng nhập hoặc tạo tài khoản để bắt đầu làm bài.')) return;
-      if (!requireNotificationPermission()) return;
+
+      
       document.getElementById('nameError').classList.add('hidden');
-      playerName = currentUser.fullName || currentUser.username;
+      playerName=currentUser?.fullName||currentUser?.username||'Luyện tập cá nhân';
       startQuiz(false);
     });
 
@@ -1749,7 +1486,7 @@ function updateSelectedLeaderboard(){
     document.getElementById('refreshLbBtn').addEventListener('click', () => { const p = getSelectedPart(); fetchLeaderboard(p.quizId, 'startLeaderboard', 'lbSyncStatus', true); });
 
     document.getElementById('muteBtn').addEventListener('click', () => {
-      isMuted = !isMuted;
+      isMuted = !isMuted;QuizView.sound();
       ui('muteBtn').innerHTML=isMuted?ico('volume-off')+' Âm thanh đang tắt':ico('volume-2')+' Âm thanh đang bật';
     });
 
@@ -1757,7 +1494,15 @@ function updateSelectedLeaderboard(){
       if (document.getElementById('quizScreen').classList.contains('hidden') || document.body.classList.contains('modalOpen') || document.activeElement?.closest('header')) return;
       if (!document.getElementById('authModal').classList.contains('hidden')) return;
       if (!document.getElementById('profileModal').classList.contains('hidden')) return;
-      if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+      if (document.activeElement?.matches('input:not(#qSeek),textarea,[contenteditable]')) return;
+      if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+      if(!ui('wrongAiModal').classList.contains('hidden')){
+        if((e.key==='Enter'||e.key===' ')&&!wrongAiLockActive&&e.target===ui('wrongAiModal')){
+          e.preventDefault();ui('wrongAiContinueBtn').click()
+        }
+        return
+      }
+      if(e.target?.closest?.('button')&&!e.target.closest('.option-btn,#nextBtn')&&['Enter',' '].includes(e.key))return;
       const key = e.key.toLowerCase();
       if (!answered) {
         const map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
@@ -1946,8 +1691,8 @@ function updateSelectedLeaderboard(){
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=list_homework&t=${Date.now()}`);
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.items)) {
-          hwCachedRemoteList = data.items;
-          stEl.textContent = `✅ Đã đồng bộ ${data.items.length} bài nộp từ Google Sheets / Drive.`;
+          hwCachedRemoteList=CourseScope.rows(data.items,false).filter(h=>currentUser&&(h.username?h.username===currentUser.username:h.name===currentUser.fullName&&h.className===currentUser.className));
+          stEl.textContent = `✅ Đã đồng bộ ${hwCachedRemoteList.length} bài nộp từ Google Sheets / Drive.`;
           renderHomeworkSubmissions();
           return;
         }
@@ -1958,7 +1703,7 @@ function updateSelectedLeaderboard(){
 
     document.getElementById('openHomeworkBtn').addEventListener('click', () => {
       if (!requireLoginPrompt('🔒 Vui lòng đăng nhập tài khoản để chụp ảnh nộp bài tập!')) return;
-      if (!requireNotificationPermission()) return;
+      
       if (currentUser) {
         document.getElementById('hwName').value = currentUser.fullName || '';
         document.getElementById('hwClass').value = currentUser.className || '11A1';
@@ -2150,7 +1895,7 @@ function updateSelectedLeaderboard(){
     <div class="tq-tot" hidden></div><div class="tq-map"></div><div class="tq-main"></div><div class="tq-foot"><button id="tqBack">‹ Trước</button><span id="tqCount"></span><button id="tqNext">Tiếp ›</button><button class="tq-finish">Nộp bài</button></div>`;
     const $=s=>dialog.querySelector(s);
     const close=()=>{if(graded||!responses.some((r,j)=>complete(qs[j],r))||confirm('Rời đề và bỏ các câu vừa làm?'))dialog.close()};
-    dialog.oncancel=ev=>{ev.preventDefault();close()};dialog.onclose=()=>dialog.remove();$('#tqClose').onclick=close;
+    dialog.oncancel=ev=>{ev.preventDefault();close()};dialog.onclose=()=>{QuizView.clearPaper(dialog)};$('#tqClose').onclick=close;
     function status(){
       const done=qs.filter((q,j)=>complete(q,responses[j])).length;
       $('#tqCount').textContent=done+' / '+qs.length+' câu';
@@ -2168,7 +1913,7 @@ function updateSelectedLeaderboard(){
         controls=q.statements.map((s,j)=>`<div class="tq-tf"><span>${String.fromCharCode(97+j)}) ${safe(s)}</span>${pick(1,'Đúng',r[j]===true,j)}${pick(0,'Sai',r[j]===false,j)}</div>`).join('');
         answer=q.answers.map((x,j)=>String.fromCharCode(97+j)+') '+(x?'Đúng':'Sai')).join(' · ');
       }else{
-        controls=q.options.map((o,j)=>pick(j,String.fromCharCode(65+j)+'. '+o,r===j)).join('');
+        controls=q.options.map((o,j)=>pick(j,o,r===j)).join('');
         answer=String.fromCharCode(65+q.correct)+'. '+q.options[q.correct];
       }
       const ok=right(q,r);
@@ -2176,6 +1921,7 @@ function updateSelectedLeaderboard(){
       ${q.figure&&/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(q.figure)?'<img alt="Hình trong đề" src="'+q.figure+'">':''}
       ${controls}${graded?`<div class="tq-result ${ok?'answered':'missed'}"><b>${ok?'Đúng':'Chưa đúng'} · Đáp án ${safe(answer)}</b><br>${safe(q.explanation)}</div>`:''}`;
       TexView.hydrate($('.tq-main'));
+      QuizView.paper(dialog,q,i,graded);
       $('#tqBack').disabled=!i;$('#tqNext').disabled=i===qs.length-1;
       status();
     }
@@ -2211,7 +1957,7 @@ function updateSelectedLeaderboard(){
     function isAssignmentForCurrentUser(a) {
       const raw = String(a.targetStudents || 'ALL').trim();
       if (!raw || raw.toUpperCase() === 'ALL' || raw.toLowerCase() === 'tất cả') {
-        if(!isTeacherQuiz(a))return true;
+        
         if(!currentUser)return false;
         const normalize=x=>String(x||'').toLowerCase().replace(/^lớp\s*/,'').replace(/\s+/g,'');
         const group=normalize(a.className),studentClass=normalize(currentUser.className);
@@ -2232,7 +1978,7 @@ function updateSelectedLeaderboard(){
       try {
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=list_assignments&t=${Date.now()}`);
         const data = await res.json();
-        const allItems = (data && data.ok && Array.isArray(data.assignments)) ? data.assignments : [];
+        const allItems=CourseScope.rows(data?.assignments,false).filter(a=>a.status!=='Đã đóng');
         const items = allItems.filter(isAssignmentForCurrentUser);
         ui('showAssignments').classList.toggle('hidden',!items.length);
         ui('assignLabel').textContent=items.length+' bài được giao';
@@ -2280,7 +2026,7 @@ function updateSelectedLeaderboard(){
             } else {
               if(isTeacherQuiz(a)){
                 if(!requireLoginPrompt('Đăng nhập để làm đề giáo viên giao.'))return;
-                if(!requireNotificationPermission())return;
+                
                 if(!a.customQuestionsJson){alert('Chưa nhận được nội dung đề. Hãy báo giáo viên đồng bộ lại.');return}
                 let questions;
                 try{questions=await QuizPaper.unpack(a.customQuestionsJson)}
@@ -2395,7 +2141,7 @@ function updateSelectedLeaderboard(){
         }
       } catch (e) {}
 
-      badge.textContent = '🧠 Gia sư AI tích hợp';
+      badge.textContent = 'Lời giải có sẵn';
     }
 
     async function handleAiFollowup() {
@@ -2604,14 +2350,14 @@ function updateSelectedLeaderboard(){
       document.body.classList.toggle('light-theme', isLight);
       const btn = document.getElementById('themeToggleBtn');
       if(btn){btn.innerHTML=ico(isLight?'moon':'sun')+(isLight?' Nền tối':' Nền sáng');btn.title=isLight?'Dùng giao diện tối':'Dùng giao diện sáng';btn.setAttribute('aria-label',btn.title)}
-      try { localStorage.setItem('vl11_theme_mode', isLight ? 'light' : 'dark'); } catch (e) {}
+      try { localStorage.setItem('tt_theme', isLight ? 'light' : 'dark'); } catch (e) {}
     }
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const next = document.body.classList.contains('light-theme') ? 'dark' : 'light';
       applyTheme(next);
     });
     try {
-      const savedTheme = localStorage.getItem('vl11_theme_mode');
+      const savedTheme = localStorage.getItem('tt_theme');
       applyTheme(savedTheme || 'light');
     } catch (e) { applyTheme('light'); }
 
@@ -2821,7 +2567,7 @@ function updateSelectedLeaderboard(){
       score = 0;
       lives = MAX_LIVES;
       quizStartMs = Date.now();
-      playerName = currentUser.fullName || currentUser.username;
+      playerName=currentUser?.fullName||currentUser?.username||'Luyện tập cá nhân';
       document.getElementById('quizPartBadge').textContent = `📕 Ôn Tập Sổ Tay Câu Sai (${activeQuestions.length} câu)`;
       document.getElementById('qTotalText').textContent = activeQuestions.length;
       showScreen('quizScreen');
@@ -2931,7 +2677,7 @@ function updateSelectedLeaderboard(){
       const btn = document.getElementById('notifToggleBtn');
       const gate = document.getElementById('notifGateBanner');
       const sub = document.getElementById('notifGateSubtext');
-      const satisfied = isNotificationSatisfied();
+      const satisfied = true;
 
       if (gate) {
         gate.classList.toggle('hidden', !currentUser || satisfied);
@@ -3076,7 +2822,7 @@ function updateSelectedLeaderboard(){
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
   }
 

@@ -88,6 +88,7 @@
     }
 
     function stopVlabAnim() {
+      if(bookStop){bookStop();bookStop=null}
       if (vlabAnimId) { cancelAnimationFrame(vlabAnimId); vlabAnimId = null; }
     }
 
@@ -155,6 +156,17 @@
       ]
     };
 
+    // Một bài thực hành có thể được mở trong cả sách và phòng thí nghiệm.
+    for(const item of VLBooks){
+      const grade=+item.grade<8?'6-7':item.grade;
+      const groups=VLAB_CURRICULUM_TREE[grade];
+      const label=(grade==='6-7'?'Lớp '+item.grade+' · ':'')+'Thực hành SGK';
+      let group=groups.find(g=>g.ch===label);
+      if(!group){group={ch:label,items:[]};groups.push(group)}
+      group.items.push({id:item.id,lbl:item.title});
+      VLAB_EXPS.push({id:item.id,label:item.title,title:item.title,desc:item.ask,lesson:item});
+    }
+    let bookStop;
     let activeVlabGrade = '11';
 
     function getVlabFlatIdsForGrade(gId) {
@@ -178,9 +190,20 @@
         else if(vlabParams.fieldMode==='magnet')vlabParams.fieldMode='dipole';
       }
       renderVlabTabs(source);
-      renderVlabControls();
+      stopVlabAnim();
+      const lesson=VLBooks.find(x=>x.id===activeVlabId);
+      ui('vlabReadouts').classList.toggle('bookMeters',!!lesson);
+      if(lesson){
+        ui('vlabTitle').textContent=lesson.title;
+        ui('vlabDesc').textContent=lesson.ask;
+        ui('vlabFormulaBox').innerHTML=TexView.render('$'+lesson.tex+'$');
+        const guide=ui('vlabGuideBox');
+        guide.classList.remove('hidden');
+        guide.innerHTML='<div>Gợi ý quan sát</div><p>'+TexView.esc(lesson.example)+'</p>';
+        bookStop=LessonLab.mount(lesson,ui('vlabCanvas'),ui('vlabControls'),ui('vlabReadouts'));
+      }else renderVlabControls();
       for(const node of lab.querySelectorAll('.labConsole,.labContent,.labDesk'))node.scrollTop=0;
-      startVlabLoop();
+      if(!lesson)startVlabLoop();
     }
     function renderVlabTabs(source) {
       const grades = ui('vlabGradeTabs'), list=ui('vlabTabs');

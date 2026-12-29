@@ -1,0 +1,1553 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vật Lý 6–12 · Không gian giáo viên</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="design.css?v=25">
+<style>
+#stepReview{display:inline-flex;align-items:center;gap:8px;color:inherit;font:inherit;opacity:1}
+#stepReview:disabled{cursor:default;text-decoration:none}
+#stepReview:enabled{color:var(--link);font-weight:700}
+.repairBar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:0 0 14px;border:1px solid #da9638;border-radius:13px;background:color-mix(in srgb,#ffce63 17%,var(--paper));color:var(--text);font:650 .89rem/1.55 var(--font)}
+.repairBar button{font-size:.83rem}
+.repairSource{font-size:.85rem;color:var(--link);margin:8px 0}
+.repairSource pre{background:var(--soft);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:220px;overflow:auto;border-radius:9px;font:500 .83rem/1.6 var(--mono)}
+#editQuestion{scroll-margin-top:18px}
+#issue.bad,#reviewStatus.bad,#readStatus.bad,#txStatus.bad,#summary.bad{color:var(--error)}
+#questionList button[aria-pressed=true].flag{background:color-mix(in srgb,#ffce63 21%,var(--paper));border-color:#da9638;color:var(--text)}
+#keySheet{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--paper);margin-bottom:14px}
+#keySheet summary{font:800 .94rem var(--font);color:var(--link)}
+#keySheet p,#keySheet label{font-size:.82rem;color:var(--muted)}
+#keySheet label b{color:var(--text)}
+#keyMsg,#keyResult{font-size:.83rem;margin-left:8px;color:var(--green)}
+#keyMsg.bad{color:var(--error)}
+.keyFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;margin:12px 0}
+#keySheet textarea{display:block;width:100%;margin:6px 0;font:600 .93rem/1.6 var(--mono)}
+#questionList button.needsKey b{color:var(--link);border:1px solid var(--line);border-radius:50%;min-width:1.35em}
+#sourceView .pageCrop{position:relative;line-height:0}
+#sourceView .pageCrop img{display:block}
+#sourceView .pageCrop.drawing,#sourceView .pageCrop.drawing img{cursor:crosshair;touch-action:none;user-select:none}
+.pageCrop span{position:absolute;pointer-events:none;border:2px solid #5e3ce5;background:#7855ff30}
+#sourceView>.pg+button{width:100%;margin:8px 0;color:var(--link);position:sticky;top:0;z-index:2;background:var(--paper)}
+#editQuestion .crop{max-width:100%;object-fit:contain;cursor:zoom-in}
+#issue.keyOnly,#summary.keyOnly{color:var(--link)}
+
+</style><link rel="stylesheet" href="author.css?v=26.3">
+<style>
+ .course-switch{display:flex;width:fit-content;border:1px solid #938cbf70;padding:3px;gap:3px;border-radius:14px;flex-shrink:0}
+ .course-switch a{padding:8px 16px;border-radius:10px;color:inherit;font-size:14px;font-weight:800;text-decoration:none}
+ .course-switch a:hover{background:#8464ed26}.course-switch a[aria-current]{color:white!important;background:#6544d9}
+ .loginPaper .course-switch{margin:12px 0}
+ @media(max-width:1000px){.bar{flex-wrap:wrap}.bar .course-switch{order:3;width:100%;justify-content:center;margin:3px 0}.bar .course-switch a{flex:1;text-align:center}}
+ </style></head><body class="light-theme"><div id="adminLoginScreen">
+ <main class="gate">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58" aria-hidden="true">
+     <g transform="rotate(-10 29 29)" stroke="#191833" stroke-width="2.8"><rect x="6" y="6" width="46" height="46" rx="14" fill="#191833"/><rect x="4" y="3" width="46" height="46" rx="14" fill="#ffda4a"/>
+     <g transform="rotate(15 27 26)" fill="none" stroke-width="2.2">
+     <ellipse cx="27" cy="26" rx="7" ry="18"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(60 27 26)"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(-60 27 26)"/>
+     <circle cx="27" cy="26" r="2.6" fill="#191833"/></g></g>
+    </svg> Vật Lý <em>6–12</em></div>
+  <div class="loginArt">
+    <div class="doodle">E = mc²</div><span class="doodle second">F = ma</span>
+    <span class="star"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg>
+</span><span class="star second"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg>
+</span>
+    <canvas id="labAtom" aria-label="Mô hình nguyên tử"></canvas>
+    <div class="tag"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+ Không gian giáo viên</div>
+    <h1>Vật lý <em>trực quan.</em></h1>
+  </div>
+  <div class="loginPaper">
+   <div class="paperTag"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg>
+</div>
+   <h2>Đăng nhập</h2><p>Quản lý lớp học, soạn đề và theo dõi tiến độ.</p>
+<nav class="course-switch" aria-label="Đổi môn"><a href="../" aria-label="Trang chủ">⌂ Trang chủ</a><a href="./index.html" aria-current="page">Vật lý</a><a href="./toan.html">Toán học</a></nav>   <form id="adminLoginForm">
+    <label>Tài khoản<input id="adminUserInput" autocomplete="username" required value="admin"></label>
+    <label>Mật khẩu<span class="passBox"><input id="adminPassInput" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"><button type="button" id="eye" aria-label="Hiện mật khẩu"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</button></span></label>
+    <label class="remember"><input id="adminRememberCb" type="checkbox"> Ghi nhớ trên máy này</label>
+    <p id="adminLoginErr" class="hidden bad"></p>
+    <button type="submit" class="primary wide">Vào lớp học <svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</button>
+   </form>
+  </div>
+ </main>
+</div>
+<div id="adminApp" class="hidden">
+<header class="mast">
+ <div class="shell bar">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58" aria-hidden="true">
+     <g transform="rotate(-10 29 29)" stroke="#191833" stroke-width="2.8"><rect x="6" y="6" width="46" height="46" rx="14" fill="#191833"/><rect x="4" y="3" width="46" height="46" rx="14" fill="#ffda4a"/>
+     <g transform="rotate(15 27 26)" fill="none" stroke-width="2.2">
+     <ellipse cx="27" cy="26" rx="7" ry="18"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(60 27 26)"/><ellipse cx="27" cy="26" rx="7" ry="18" transform="rotate(-60 27 26)"/>
+     <circle cx="27" cy="26" r="2.6" fill="#191833"/></g></g>
+    </svg> Vật Lý <em>6–12</em><small>Giáo viên</small></div>
+<nav class="course-switch" aria-label="Đổi môn"><a href="../" aria-label="Trang chủ">⌂ Trang chủ</a><a href="./index.html" aria-current="page">Vật lý</a><a href="./toan.html">Toán học</a></nav>  <div class="tools"><button id="refreshAllBtn" title="Đồng bộ Google Sheets"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>
+<span>Đồng bộ</span></button>
+   <button class="primary" id="composeNow"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 8h8" />
+  <path d="M7 12h10" />
+  <path d="M7 16h6" />
+</svg>
+ Soạn LaTeX</button>
+   <details class="prefs"><summary aria-label="Cài đặt"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</summary><div>
+    <button id="adminThemeBtn">Nền tối</button>
+    <button id="demoDataBtn">Dùng dữ liệu mẫu</button>
+    <a href="../vatly/" rel="noopener" target="_blank">Trang học sinh <svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
+    <button id="changePassBtn">Đổi mật khẩu</button>
+    <button id="adminLogoutBtn">Đăng xuất</button>
+   </div></details>
+  </div>
+ </div>
+ <nav class="shell adminNav" aria-label="Chức năng quản trị">
+  <button data-tab="overview" class="nav-tab active"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" />
+</svg>
+ Tổng quan</button>
+  <button data-tab="scan" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 12h10" />
+</svg>
+ Soạn &amp; chuyển đề</button>
+  <button data-tab="exambank" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+ Kho đề <span id="examBankCountBadge">0</span></button>
+  <button data-tab="assignments" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg>
+ Giao bài</button>
+  <button data-tab="aiexam" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+ AI soạn đề</button>
+  <button data-tab="homework" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="m16 12 2 2 4-4" />
+  <path d="M22 6V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2h4.001A2 2 0 0 0 22 17v-1.344" />
+</svg>
+ Chấm bài <span id="hwPendingBadge">0</span></button>
+  <button data-tab="history" class="nav-tab"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+  <path d="M12 7v5l4 2" />
+</svg>
+ Nhật ký</button>
+ </nav>
+</header>
+<main class="shell content">
+<section id="tab-scan" class="hidden">
+<div class="scan-intro">
+<div><p class="tag"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 8h8" />
+  <path d="M7 12h10" />
+  <path d="M7 16h6" />
+</svg>
+ PDF · Word · LaTeX</p>
+<h1>Soạn đề <em>LaTeX</em></h1>
+<p>Soạn trực tiếp hoặc nhập tệp, rà soát đáp án rồi lưu và giao bài.</p></div>
+<ol class="steps"><li class="now"><b>1</b> Tệp gốc</li><li><b>2</b> LaTeX</li><li><button class="link" type="button" id="stepReview" disabled><b>3</b> Rà soát</button></li><li><b>4</b> Kho đề</li></ol>
+</div>
+<div id="sourcePanel" class="sheet">
+ <div class="source-left">
+  <div class="modes"><button id="fileMode" aria-pressed="true"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M12 12v6" />
+  <path d="m15 15-3-3-3 3" />
+</svg>
+ Tải tệp</button><button id="pasteMode" aria-pressed="false"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14h8" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />
+  <path d="m17 17 3-3-3-3" />
+  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />
+  <rect x="8" y="2" width="8" height="4" rx="1" />
+</svg>
+ Dán nội dung</button></div>
+  <label id="dropzone" for="sourceFile" tabindex="0">
+   <input id="sourceFile" type="file" accept=".docx,.pdf,.txt,.tex" hidden>
+   <span class="stamp"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M12 12v6" />
+  <path d="m15 15-3-3-3 3" />
+</svg>
+</span><b id="sourceName">Kéo đề vào đây hoặc chọn tệp</b><span id="sourceInfo">PDF, DOCX, TXT, TEX · Tối đa 20 MB</span>
+   <span class="pick" id="pickLabel">Chọn tệp đề</span>
+  </label>
+  <textarea id="sourcePaste" hidden placeholder="Dán nội dung đề kèm đáp án hoặc mã LaTeX theo mẫu…" aria-label="Văn bản đề"></textarea>
+  <div class="sampleline"><button id="txResume" hidden>Về bản nháp</button><span>Chưa có tệp?</span><button class="link" id="useSample">Thử đề mẫu 3 phần <svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</button></div>
+ </div>
+ <div class="source-right">
+   <div class="tx-example">
+    <div class="tx-example-top"><b>Ví dụ chuyển đổi</b><span>.tex</span></div>
+    <div id="txExample"></div>
+    <code>$T=2\pi\sqrt{\frac{\ell}{g}}$</code>
+   </div>
+   <p class="tx-info">Đưa cả bảng đáp án vào tệp. Mỗi câu nên bắt đầu bằng “Câu 1.”, các lựa chọn ghi A. B. C. D. hoặc a) b) c) d).</p>
+   <p class="tx-info">Tệp được xử lý trên máy. PDF cần có lớp chữ. Với Word, hãy lưu dưới dạng .docx.</p>
+   <button class="primary wide" id="scanRun">Chuyển sang LaTeX <span aria-hidden="true">→</span></button>
+   <button id="stopRead" hidden>Hủy chuyển đổi</button>
+   <button id="writeNew">+ Soạn đề mới bằng LaTeX</button>
+   <p class="feedback" id="readStatus" role="status"></p>
+ </div>
+</div>
+<div id="txPanel" hidden>
+ <div class="tx-actions">
+   <button id="txBack">← Nhập đề</button>
+   <input id="txTitle" aria-label="Tên đề khi biên tập" placeholder="Tên đề kiểm tra">
+   <select id="txGrade" aria-label="Khối lớp của đề"><option value="">Chọn lớp</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select>
+   <button id="txDownload">Tải .tex</button>
+   <button class="primary" id="txApply">Rà soát quiz →</button>
+ </div>
+ <div id="txAlert" class="repairBar" role="alert" tabindex="-1" hidden></div>
+ <div class="tx-layout sheet">
+   <div class="tx-left">
+    <div class="tx-head"><h2><span class="tx-symbol">T<sub>E</sub>X</span> Mã LaTeX</h2><small id="txLine"></small></div>
+    <div class="auTools">
+      <button data-author="formula"><b>Σ</b> Công thức</button>
+      <button data-author="field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-40 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(40 12 12)"/></svg>Đường sức</button>
+      <button data-author="tikz">△ Hình TikZ</button></div>
+    <div class="tx-tools">
+      <select id="txInsert" aria-label="Chèn câu hoặc đề mục"><option value="">+ Chèn câu</option><option value="mcq">Trắc nghiệm</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option><option value="part">Tiêu đề phần</option></select>
+      <button data-frag="frac" title="Phân số" aria-label="Phân số">a⁄b</button>
+      <button data-frag="sqrt" title="Căn bậc hai" aria-label="Căn bậc hai">√x</button>
+      <button data-frag="power" title="Số mũ" aria-label="Số mũ">x²</button>
+      <button data-frag="sub" title="Chỉ số dưới" aria-label="Chỉ số dưới">x₁</button>
+      <button data-frag="vec" title="Vectơ" aria-label="Vectơ"><span id="vecGlyph"></span></button>
+      <button data-frag="correct" title="Đặt trước nội dung phương án đúng">\True</button>
+    </div>
+    <textarea id="txCode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã nguồn LaTeX"></textarea>
+    <div id="txStatus" role="status"></div>
+    <div class="auExamples"><button id="txSample" class="link">Dùng đề mẫu 3 phần</button><button id="txNew" class="link">+ Đề mới</button></div>
+   </div>
+   <div class="tx-right">
+    <div class="tx-head"><h2>Xem trước</h2><div class="modes"><button id="txShow" aria-pressed="true">Bản đề</button><button id="txCompare" aria-pressed="false">Bản gốc</button></div></div>
+    <div class="auSwitch">
+     <label><input id="txAnswers" type="checkbox" checked> Đáp án</label>
+     <label><input id="txSolutions" type="checkbox" checked> Lời giải</label>
+     <button id="txTry" type="button">▷ Làm thử</button></div>
+    <div id="txPreview" tabindex="0"></div>
+    <div id="txOriginal" hidden><button id="txFixRaw" class="link" hidden>Sửa văn bản trích xuất</button><div id="txPages"><button id="txPrev">‹ Trước</button><small id="txPg"></small><button id="txNext">Sau ›</button></div><div id="txText"></div></div>
+   </div>
+ </div>
+ <details class="tx-help sheet"><summary>Quy ước nhập đề LaTeX</summary>
+  <p>Mỗi câu nằm trong <code>\begin{ex}[1]</code> và <code>\end{ex}</code>. Số trong ngoặc vuông là số câu gốc. Dùng <code>\section*{PHẦN I}</code> để đặt tiêu đề phần.</p>
+  <p>Dùng <code>\choice</code> cho trắc nghiệm và <code>\choiceTF</code> cho đúng/sai. Mỗi phương án nằm trong <code>{…}</code>. Viết <code>{\True Nội dung}</code> cho ý đúng. Với đúng/sai, ý không có dấu là sai. Bỏ <code>\ChuaRo</code> sau khi đã xác định đáp án.</p>
+  <p>Dùng <code>\shortans{2,5}</code> cho câu trả lời ngắn, <code>\donvi{Hz}</code> cho đơn vị và <code>\loigiai{…}</code> cho lời giải. Đặt công thức trong <code>$…$</code>. Hình được đính kèm khi rà soát. Chỉ hỗ trợ mẫu đề này và các lệnh toán học thông dụng.</p>
+ </details>
+</div>
+<div id="review" hidden>
+ <div class="reviewActions"><button id="backSource"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+ Sửa LaTeX</button><input id="scanTitle" aria-label="Tên đề" placeholder="Nhập tên đề"><select id="scanGrade" aria-label="Khối lớp"><option value="">Chọn lớp</option><option>Lớp 6</option><option>Lớp 7</option><option>Lớp 8</option><option>Lớp 9</option><option>Lớp 10</option><option>Lớp 11</option><option>Lớp 12</option></select><button id="newQuestion"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+ Thêm câu</button></div>
+ <div id="summary" role="status"></div>
+ <details id="keySheet">
+  <summary>Nhập nhanh đáp án <span id="keyResult" role="status"></span></summary>
+  <p>Nhập theo thứ tự từng dạng câu trong đề, kể cả câu đang ẩn do bộ lọc. Dấu ? giữ nguyên đáp án hiện tại.</p>
+  <div class="keyFields">
+   <label><b></b><textarea id="key_mcq" rows="3" spellcheck="false"></textarea>Ví dụ A C B D</label>
+   <label><b></b><textarea id="key_tf" rows="3" spellcheck="false"></textarea>Mỗi câu một nhóm, ví dụ ĐSSĐ SĐSĐ</label>
+   <label><b></b><textarea id="key_short" rows="3" spellcheck="false"></textarea>Mỗi dòng một kết quả, giữ dấu phẩy thập phân.</label>
+  </div>
+  <button id="applyKeys" type="button">Áp dụng đáp án</button> <span id="keyMsg" role="alert"></span>
+ </details>
+
+ <div id="reviewIssues" class="repairBar" hidden><span id="issueLabel" role="status"></span><button type="button" id="jumpIssue">Câu cần sửa tiếp theo →</button></div>
+ <div class="reviewCols">
+  <aside class="listPane sheet"><select id="scanFilter" aria-label="Lọc câu hỏi"><option value="all">Tất cả câu</option><option value="needs">Cần kiểm tra</option><option value="key">Thiếu đáp án</option><option value="content">Kiểm tra nội dung</option><option value="mcq">Chọn đáp án</option><option value="tf">Đúng / Sai</option><option value="short">Trả lời ngắn</option></select><div id="questionList"></div></aside>
+  <div class="sheet editorPane"><div class="auTools">
+      <button data-author="formula"><b>Σ</b> Công thức</button>
+      <button data-author="field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-40 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(40 12 12)"/></svg>Đường sức</button>
+      <button data-author="tikz">△ Hình TikZ</button></div><div id="editQuestion"></div><details id="questionProof" open><summary>Xem trước câu hỏi</summary><div id="proof"></div></details><div class="stepBar"><button id="prevQuestion"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 18-6-6 6-6" />
+</svg>
+ Trước</button><button id="nextQuestion">Tiếp <svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</button></div></div>
+  <aside class="sheet original"><h3><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+ Đề gốc</h3><div id="sourceView"></div></aside>
+ </div>
+ <div class="savebar"><label><input type="checkbox" id="checkedExam"> Tôi đã kiểm tra nội dung, hình và đáp án.</label><button id="saveBank"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 10v6" />
+  <path d="M9 13h6" />
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg>
+ Lưu vào kho đề</button><button id="saveAndPush" class="primary">Lưu &amp; giao bài →</button></div>
+ <div id="reviewStatus" class="feedback" role="status"></div>
+</div>
+<div id="donePanel" class="sheet" hidden><span class="stamp"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+</span><h2 id="doneTitle"></h2><p id="doneMeta"></p><div class="toolbar"><button id="again">Nhập đề khác</button><button id="toBank"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+ Mở kho đề</button><button class="primary" id="toPush"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg>
+ Xem và giao bài</button></div></div>
+</section>
+
+
+    <section id="tab-overview" class="space-y-5">
+      <div class="welcome"><div><p class="tag"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg>
+ Lớp học Vật lý</p><h1>Tiến độ <em>học sinh</em></h1><p id="syncMetaText" role="status">Đang đồng bộ với Google Sheets…</p></div><button onclick="switchTab('assignments')"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg>
+ Giao bài mới</button></div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Học sinh hoạt động</div>
+          <div id="kpiStudents" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+          <div id="kpiAccounts" class="text-[11px] text-sky-300 mt-0.5">0 tài khoản đăng ký</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tổng lượt làm Quiz</div>
+          <div id="kpiAttempts" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Lớp 6 đến lớp 12</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Bài tập ảnh đã nộp</div>
+          <div id="kpiHomework" class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">0</div>
+          <div id="kpiHomeworkUnchecked" class="text-[11px] text-rose-300 mt-0.5">0 bài chưa chấm</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-xs text-slate-400">Tiến độ trung bình</div>
+          <div id="kpiAvgProgress" class="text-2xl sm:text-3xl font-black text-violet-300 mt-1">0%</div>
+          <div id="kpiAssignmentsCount" class="text-[11px] text-slate-400 mt-0.5">0 nhiệm vụ đang mở</div>
+        </div>
+      </div>
+
+      <!-- Progress Chart -->
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-white">Lượt luyện tập theo khối</h2>
+          <span class="text-xs text-slate-400">Lớp 6–12</span>
+        </div>
+        <div class="relative h-60">
+          <canvas id="chapterChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Student Progress Table -->
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Tiến độ từng học sinh</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="studentGradeFilter" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold">
+              <option value="all">Tất cả khối</option>
+              <option value="6">Khối 6</option>
+              <option value="7">Khối 7</option>
+              <option value="8">Khối 8</option>
+              <option value="9">Khối 9</option>
+              <option value="10">Khối 10</option>
+              <option value="11">Khối 11</option>
+              <option value="12">Khối 12</option>
+            </select>
+            <input id="studentSearchInput" type="text" placeholder="Tìm tên, lớp, email..."
+              class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />
+            <button id="exportCsvBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/30 transition">
+              ⬇ Xuất Excel (CSV)
+            </button>
+          </div>
+        </div>
+        <div id="studentProgressTable" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ASSIGNMENTS & TESTS -->
+    <section id="tab-assignments" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h2 class="text-base font-black text-white mb-1">Giao bài tập hoặc bài kiểm tra</h2>
+        <p class="text-xs text-slate-400 mb-4">Bài giao xong sẽ hiện ngay ở mục <strong>"Nhiệm Vụ Giáo Viên Giao"</strong> trên trang web của học sinh.</p>
+
+        <form id="assignmentForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Kiểu gửi cho học sinh</label>
+              <select id="assignType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-sky-400">
+                <option value="pdf">1. Chỉ gửi file PDF đề bài</option>
+                <option value="quiz">⚡ 2. Chỉ gửi bài Quiz trên web</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Tiêu đề bài tập / bài kiểm tra</label>
+              <input id="assignTitle" type="text" required maxlength="100" placeholder="VD: Đề kiểm tra giữa kỳ 1 hoặc Luyện Quiz Chương 2"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Áp dụng cho lớp</label>
+              <input id="assignClass" type="text" value="Tất cả" placeholder="Tất cả hoặc 6A1, 9A2, 11A1, 12A1"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+            <div id="assignQuizFieldWrap" class="hidden">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Chọn Khối Lớp (lọc nhanh bài)</label>
+              <select id="assignGradeFilter" class="w-full px-3 py-2 mb-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold">
+                <option value="all">Tất cả khối (Lớp 6 – 12)</option>
+                <option value="11" selected>Lớp 11</option>
+                <option value="12">Lớp 12</option>
+                <option value="10">Lớp 10</option>
+                <option value="9">Lớp 9</option>
+                <option value="8">Lớp 8</option>
+                <option value="7">Lớp 7</option>
+                <option value="6">Lớp 6</option>
+              </select>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Chương / Đợt kiểm tra (Quiz)</label>
+              <select id="assignPartSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                <optgroup label="Vật Lý 11 (GDPT 2018)">
+                  <option value="ch1_p1|Lớp 11 - Chương 1: Dao động">Lớp 11 • Chương 1: Dao động</option>
+                  <option value="song_co|Lớp 11 - Chương 2: Sóng">Lớp 11 • Chương 2: Sóng</option>
+                  <option value="ch3_p1|Lớp 11 - Chương 3: Điện trường">Lớp 11 • Chương 3: Điện trường</option>
+                  <option value="ch4_p1|Lớp 11 - Chương 4: Dòng điện - Mạch điện">Lớp 11 • Chương 4: Dòng điện - Mạch điện</option>
+                </optgroup>
+                <optgroup label="Vật Lý 12 (GDPT 2018)">
+                  <option value="g12_p1|Lớp 12 - Chương 1: Vật lí nhiệt">Lớp 12 • Chương 1: Vật lí nhiệt</option>
+                  <option value="g12_p3|Lớp 12 - Chương 2: Khí lí tưởng">Lớp 12 • Chương 2: Khí lí tưởng</option>
+                  <option value="g12_p4|Lớp 12 - Chương 3: Từ trường & Cảm ứng">Lớp 12 • Chương 3: Từ trường & Cảm ứng</option>
+                  <option value="g12_p6|Lớp 12 - Chương 4: Vật lí hạt nhân">Lớp 12 • Chương 4: Vật lí hạt nhân</option>
+                </optgroup>
+                <optgroup label="Vật Lý 10 (GDPT 2018)">
+                  <option value="g10_p1|Lớp 10 - Chương 1: Động học">Lớp 10 • Chương 1: Động học</option>
+                  <option value="g10_p3|Lớp 10 - Chương 2: Động lực học (Newton)">Lớp 10 • Chương 2: Động lực học</option>
+                  <option value="g10_p4|Lớp 10 - Chương 3: Công, Năng lượng & Động lượng">Lớp 10 • Chương 3: Năng lượng & Động lượng</option>
+                  <option value="g10_p6|Lớp 10 - Chương 4: Chuyển động tròn & Biến dạng">Lớp 10 • Chương 4: Chuyển động tròn & Hooke</option>
+                </optgroup>
+                <optgroup label="KHTN 9 (Phần Vật lí)">
+                  <option value="g9_p1|Lớp 9 - Chương 1: Năng lượng cơ học">Lớp 9 • Chương 1: Năng lượng cơ học</option>
+                  <option value="g9_p2|Lớp 9 - Chương 2: Khúc xạ & Thấu kính">Lớp 9 • Chương 2: Khúc xạ & Thấu kính</option>
+                  <option value="g9_p4|Lớp 9 - Chương 3: Điện học & Cảm ứng điện từ">Lớp 9 • Chương 3: Điện học & Điện từ</option>
+                </optgroup>
+                <optgroup label="KHTN 8 (Phần Vật lí)">
+                  <option value="g8_p1|Lớp 8 - Chương 1: Khối lượng riêng & Áp suất">Lớp 8 • Chương 1: KLR, Áp suất & Archimedes</option>
+                  <option value="g8_p2|Lớp 8 - Chương 2: Moment lực & Đòn bẩy">Lớp 8 • Chương 2: Moment lực & Đòn bẩy</option>
+                  <option value="g8_p3|Lớp 8 - Chương 3: Điện học & Nhiệt học">Lớp 8 • Chương 3: Điện học & Nhiệt học</option>
+                </optgroup>
+                <optgroup label="KHTN 7 (Phần Vật lí)">
+                  <option value="g7_p1|Lớp 7 - Chương 1: Tốc độ">Lớp 7 • Chương 1: Tốc độ</option>
+                  <option value="g7_p2|Lớp 7 - Chương 2: Âm thanh">Lớp 7 • Chương 2: Âm thanh</option>
+                  <option value="g7_p3|Lớp 7 - Chương 3: Ánh sáng & Từ trường">Lớp 7 • Chương 3: Ánh sáng & Từ trường</option>
+                </optgroup>
+                <optgroup label="KHTN 6 (Phần Vật lí)">
+                  <option value="g6_p1|Lớp 6 - Chương 1: Đo lường & Lực">Lớp 6 • Chương 1: Đo lường & Lực</option>
+                  <option value="g6_p3|Lớp 6 - Chương 2: Năng lượng & Thiên văn">Lớp 6 • Chương 2: Năng lượng & Thiên văn</option>
+                </optgroup>
+                <optgroup label="Đợt Kiểm Tra Chung">
+                  <option value="gk|Kiểm tra Giữa kỳ">Kiểm tra Giữa kỳ</option>
+                  <option value="ck|Kiểm tra Cuối kỳ">Kiểm tra Cuối kỳ</option>
+                  <option value="ks|Khảo sát chất lượng">Khảo sát chất lượng</option>
+                </optgroup>
+              </select>
+            </div>
+            <div id="assignDeadlineWrap" class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Hạn nộp</label>
+              <input id="assignDeadline" type="datetime-local"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <!-- Target Student Selector -->
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-700 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label class="text-xs font-bold text-sky-300">Gửi cho học sinh nào?</label>
+              <div class="flex items-center gap-3 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                  <input type="radio" name="assignTargetMode" value="all" checked class="accent-sky-500" /> Tất cả học sinh
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                  <input type="radio" name="assignTargetMode" value="specific" class="accent-sky-500" /> Chọn riêng từng học sinh
+                </label>
+              </div>
+            </div>
+            <div id="specificStudentsPanel" class="hidden space-y-2 pt-2 border-t border-slate-800">
+              <div id="studentPickerCheckboxes" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto"></div>
+              <input id="assignManualStudents" type="text" placeholder="Hoặc gõ tên / username / email học sinh (cách nhau bằng dấu phẩy)..."
+                class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Yêu cầu chi tiết / Dặn dò</label>
+            <textarea id="assignDesc" rows="2" placeholder="VD: Làm hết câu 1-10 ra giấy rồi chụp ảnh nộp rõ nét..."
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400"></textarea>
+          </div>
+
+          <!-- PDF Attachment Upload (Shown ONLY in PDF mode) -->
+          <div id="assignPdfSection" class="rounded-2xl border border-dashed border-sky-500/40 bg-slate-900/75 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label class="text-xs font-bold text-sky-300">Chọn file PDF đề bài gửi học sinh (tối đa 8 MB)</label>
+              <label class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 text-xs font-bold transition">
+                Chọn file PDF
+                <input id="assignPdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+              </label>
+            </div>
+            <div id="assignPdfChip" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-200 mb-2">
+              <span id="assignPdfName" class="font-bold truncate"></span>
+              <button type="button" id="clearAssignPdfBtn" class="px-2 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 font-bold">✕ Bỏ file</button>
+            </div>
+            <input id="assignPdfUrlInput" type="url" placeholder="Hoặc dán sẵn link PDF Google Drive (nếu có)..."
+              class="w-full px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-slate-200 text-xs focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <p id="assignStatusMsg" class="text-xs font-semibold text-emerald-400"></p>
+            <button type="submit" id="assignSubmitBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-600 hover:from-emerald-400 hover:to-sky-500 text-white font-extrabold text-sm shadow-lg transition">
+              Đăng giao bài ngay
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5">
+        <h2 class="text-sm sm:text-base font-extrabold text-white mb-4">Bài đã giao</h2>
+        <div id="assignmentsListContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2B: AI EXAM GENERATOR (AI RA ĐỀ) -->
+    <section id="tab-aiexam" class="hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h2 class="text-base sm:text-lg font-black text-white">Soạn đề mới theo chủ đề</h2>
+          <span id="aiExamSourceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/25">Sẵn sàng tạo đề</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">Chọn chương hoặc đợt kiểm tra (Giữa kỳ / Cuối kỳ), số câu và mức độ — AI sẽ tự tạo trọn bộ đề có đáp án & giải thích để bạn <strong>giao thẳng làm Quiz cho học sinh</strong> hoặc <strong>in ra file PDF</strong>.</p>
+
+        <form id="aiExamForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Chọn Khối Lớp (6 – 12)</label>
+              <select id="aiGradeFilter" class="w-full px-3 py-2 mb-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold">
+                <option value="all">Tất cả khối (Lớp 6 – 12)</option>
+                <option value="11" selected>Lớp 11</option>
+                <option value="12">Lớp 12</option>
+                <option value="10">Lớp 10</option>
+                <option value="9">Lớp 9</option>
+                <option value="8">Lớp 8</option>
+                <option value="7">Lớp 7</option>
+                <option value="6">Lớp 6</option>
+              </select>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Tiêu đề của đề *</label>
+              <input id="aiExamScope" type="text" maxlength="120" placeholder="VD: Đề kiểm tra 15 phút Sóng điện từ..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Số lượng câu hỏi</label>
+              <select id="aiExamCount" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold focus:outline-none focus:border-sky-400">
+                <option value="10">10 câu (Kiểm tra 15 phút)</option>
+                <option value="15">15 câu (Luyện tập nhanh)</option>
+                <option value="20" selected>20 câu (Kiểm tra 1 tiết / Giữa kỳ)</option>
+                <option value="30">30 câu (Đề tổng ôn)</option>
+                <option value="40">40 câu (Đề thi Cuối kỳ chuẩn)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Mức độ đề</label>
+              <select id="aiExamDiff" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+                <option value="Cơ bản (Nhận biết - Thông hiểu)">Cơ bản (Nhận biết - Thông hiểu)</option>
+                <option value="Chuẩn kiểm tra (60% cơ bản - 40% vận dụng)" selected>Chuẩn kiểm tra (Cân bằng)</option>
+                <option value="Nâng cao (Nhiều câu vận dụng & tính toán)">Nâng cao (Vận dụng & Bẫy lý thuyết)</option>
+                <option value="Form 2025+ (Trắc nghiệm + Đúng/Sai + Trả lời ngắn)">Form 2025+ (Có Đúng/Sai & Trả lời ngắn)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Yêu cầu thêm cho AI (tùy chọn)</label>
+              <input id="aiExamNote" type="text" maxlength="120" placeholder="VD: Tập trung nhiều vào giao thoa Y-âng, tụ điện và định luật Ôm toàn mạch..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" id="aiGenerateBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 hover:from-violet-500 hover:to-sky-400 text-white font-extrabold text-sm shadow-lg transition">
+                ✨ Nhờ AI tạo đề ngay
+              </button>
+            </div>
+          </div>
+          <p id="aiExamStatus" class="text-xs font-semibold text-sky-300"></p>
+        </form>
+      </div>
+
+      <!-- Generated Exam Preview & Actions -->
+      <div id="aiExamResultCard" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <h3 id="aiExamPreviewTitle" class="text-base font-black text-white">Đề kiểm tra</h3>
+            <p id="aiExamPreviewMeta" class="text-xs text-slate-400"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="aiPrintNoAnsBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              In / Lưu PDF (Đề trắng)
+            </button>
+            <button id="aiPrintWithAnsBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/35 transition">
+              In PDF (Kèm đáp án)
+            </button>
+            <button id="aiCopyExamBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35 transition">
+              Sao chép đề
+            </button>
+            <button type="button" id="aiSaveToBankBtn" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/35 font-bold text-xs transition">
+              Lưu vào Kho Đề
+            </button>
+          </div>
+        </div>
+
+        <!-- 1-Click Assign AI Exam to Students (With Student Picker + Deadline) -->
+        <div class="rounded-2xl bg-slate-900/85 border border-emerald-400/35 p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-emerald-300 mb-1">Tiêu đề khi giao lên Web Học Sinh</label>
+              <input id="aiAssignTitleInput" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Áp dụng cho lớp</label>
+              <input id="aiAssignClassInput" type="text" value="Tất cả" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Hạn nộp (tùy chọn)</label>
+              <input id="aiAssignDeadlineInput" type="datetime-local" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+          </div>
+
+          <!-- Choose which students receive this AI Exam -->
+          <div class="rounded-xl bg-slate-950/75 border border-slate-700 p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold text-sky-300">Gửi đề AI này cho học sinh nào?</span>
+              <div class="flex items-center gap-3 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                  <input type="radio" name="aiTargetMode" value="all" checked class="accent-sky-500" /> Tất cả học sinh
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                  <input type="radio" name="aiTargetMode" value="specific" class="accent-sky-500" /> Chọn riêng từng học sinh
+                </label>
+              </div>
+            </div>
+            <div id="aiSpecificStudentsPanel" class="hidden space-y-2 pt-2 border-t border-slate-800">
+              <div id="aiStudentPickerCheckboxes" class="flex flex-wrap gap-2 max-h-32 overflow-y-auto"></div>
+              <input id="aiAssignTargetInput" type="text" placeholder="Hoặc gõ thêm tên / username / email học sinh (cách nhau bằng dấu phẩy)..."
+                class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="aiPushToStudentsBtn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-600 hover:from-emerald-400 hover:to-sky-500 text-white font-extrabold text-xs sm:text-sm shadow-lg transition">
+              Giao đề này cho Học Sinh làm Quiz
+            </button>
+          </div>
+        </div>
+        <p id="aiPushMsg" class="hidden text-xs font-bold text-emerald-400"></p>
+
+        <!-- Question Cards List -->
+        <div id="aiExamQuestionsList" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRADE PHOTO HOMEWORK -->
+    <!-- TAB 3B: KHO ĐỀ CỦA GIÁO VIÊN -->
+    <section id="tab-exambank" class="hidden space-y-5">
+<div class="toolbar"><h1>Kho <em>đề</em></h1><div><button id="bankCompose" class="primary">+ Soạn LaTeX</button><button id="bankImport"><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M7 8h8" />
+  <path d="M7 12h10" />
+  <path d="M7 16h6" />
+</svg>
+ Nhập PDF, Word hoặc LaTeX</button></div></div>
+<details id="bankBuilder"><summary><svg
+  class="ico" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg>
+ Soạn thủ công, nhập PDF và sao lưu</summary>
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-white">Soạn đề và quản lý kho</h2>
+            <p class="text-xs text-slate-400">Dán nhanh đề từ Word/TXT, nhập từng câu hoặc lưu trực tiếp từ tab AI Ra Đề để tái sử dụng & giao cho học sinh bất cứ lúc nào.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="ebRestorePresetsBtn" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 text-xs font-bold transition">
+              Khôi phục đề mẫu còn thiếu
+            </button>
+            <button type="button" id="ebSeedBuiltinBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/40 text-xs font-bold transition">Nạp đủ Kho chuẩn 6–12</button>
+            <button type="button" id="ebExportJsonBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition">
+              ⬇Sao lưu Kho (.JSON)
+            </button>
+            <label class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/40 text-xs font-bold cursor-pointer transition">
+              ⬆Khôi phục (.JSON)
+              <input id="ebImportJsonInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Tên đề lưu vào Kho *</label>
+            <input id="ebTitleInput" type="text" placeholder="VD: Đề kiểm tra 15 phút Lớp 10 - Động học (Mã 101)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Khối lớp</label>
+            <select id="ebGradeSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-sky-400">
+              <option value="Lớp 6">Lớp 6 (KHTN 6)</option>
+              <option value="Lớp 7">Lớp 7 (KHTN 7)</option>
+              <option value="Lớp 8">Lớp 8 (KHTN 8)</option>
+              <option value="Lớp 9">Lớp 9 (KHTN 9)</option>
+              <option value="Lớp 10">Lớp 10 (Vật Lý 10)</option>
+              <option value="Lớp 11" selected>Lớp 11 (Vật Lý 11)</option>
+              <option value="Lớp 12">Lớp 12 (Vật Lý 12)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mode Tabs inside Exam Bank Creator -->
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="ebModeStdBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45 hover:bg-emerald-500/30 transition">
+            Đề Chuẩn GDPT 2018 (3 Phần)
+          </button>
+          <button type="button" id="ebModeBulkBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-500 text-slate-950 shadow">
+            Dán hàng loạt (Từ Word / TXT)
+          </button>
+          <button type="button" id="ebModeManualBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700">
+            ➕ Nhập từng câu thủ công
+          </button>
+          <button type="button" id="ebModePdfBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40 hover:bg-rose-500/30">
+            Gửi / Lưu Đề PDF
+          </button>
+          <button type="button" id="ebFillSampleBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35 hover:bg-amber-500/30">
+            Dán mẫu chuẩn
+          </button>
+          <label class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 hover:bg-emerald-500/30 cursor-pointer">
+            Đọc file .TXT
+            <input id="ebReadTxtInput" type="file" accept=".txt" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Standard GDPT 2018 3-Part Exam Builder Panel -->
+        <div id="ebStdPanel" class="hidden space-y-3 p-4 rounded-2xl bg-slate-900/80 border border-emerald-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-300">Cấu Trúc Đề Chuẩn Chương Trình Mới (GDPT 2018)</div>
+              <p class="text-[11px] text-slate-400">Gồm đủ 3 phần theo chuẩn Bộ GD&amp;ĐT: <b>Phần I (Trắc nghiệm ABCD)</b> • <b>Phần II (Đúng/Sai 4 ý)</b> • <b>Phần III (Trả lời ngắn)</b>.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="eb-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/35" data-mcq="18" data-tf="4" data-short="6" data-label="Đề Chuẩn THPT (18-4-6)">
+                Chuẩn Bộ (18-4-6)
+              </button>
+              <button type="button" class="eb-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35" data-mcq="12" data-tf="2" data-short="4" data-label="Kiểm tra 45p (12-2-4)">
+                Giữa/Cuối kỳ (12-2-4)
+              </button>
+              <button type="button" class="eb-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-violet-500/20 text-violet-300 border border-violet-400/35" data-mcq="8" data-tf="1" data-short="2" data-label="Kiểm tra 15p (8-1-2)">
+                15 phút (8-1-2)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3">
+              <label class="block text-[11px] font-bold text-sky-300 mb-1">Phần I • Trắc nghiệm (ABCD)</label>
+              <input id="ebStdMcqCount" type="number" min="0" max="40" value="18"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold" />
+              <span class="text-[10px] text-slate-400">Chuẩn 0,25 đ / câu</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3">
+              <label class="block text-[11px] font-bold text-amber-300 mb-1">Phần II • Đúng / Sai (4 ý a-d)</label>
+              <input id="ebStdTfCount" type="number" min="0" max="10" value="4"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold" />
+              <span class="text-[10px] text-slate-400">Chuẩn 1,0 đ / câu (4 ý)</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3">
+              <label class="block text-[11px] font-bold text-emerald-300 mb-1">Phần III • Trả lời ngắn (TLN)</label>
+              <input id="ebStdShortCount" type="number" min="0" max="15" value="6"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm font-bold" />
+              <span class="text-[10px] text-slate-400">Chuẩn 0,25 đ / câu</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="ebStdMsg" class="text-xs text-slate-300">Chọn khối lớp ở trên rồi bấm nút để rút đề chuẩn 3 phần vào danh sách đang soạn.</span>
+            <button type="button" id="ebGenStdExamBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-slate-950 font-extrabold text-xs shadow transition">
+              ⚡ Sinh Đề Chuẩn 3 Phần (GDPT 2018)
+            </button>
+          </div>
+        </div>
+
+        <!-- Bulk Paste Panel -->
+        <div id="ebBulkPanel" class="space-y-2.5">
+          <textarea id="ebBulkTextarea" rows="7" placeholder="Hỗ trợ cả 3 dạng (dán lẫn lộn tự động nhận diện):&#10;1) Trắc nghiệm: Câu 1: ... A. ... B. ... C. ... D. ... Đáp án: B&#10;2) Đúng/Sai: Câu 2: ... a) ... b) ... c) ... d) ... Đáp án: Đ - S - Đ - S&#10;3) Trả lời ngắn: Câu 3: Tính tốc độ... Đáp án: 15"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-sky-400"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="ebBulkParseMsg" class="text-xs text-slate-400">Hỗ trợ tự tách câu hỏi dạng Câu 1 / 1. + A. B. C. D. + Đáp án: A/B/C/D.</span>
+            <button type="button" id="ebParseBulkBtn" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow transition">
+              ⚡ Tách câu hỏi vào danh sách
+            </button>
+          </div>
+        </div>
+
+        <!-- Manual Single Question Panel -->
+        <div id="ebManualPanel" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-slate-900/75 border border-slate-800">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">Dạng câu hỏi</label>
+              <select id="ebManType" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold">
+                <option value="mcq">Trắc nghiệm (A, B, C, D)</option>
+                <option value="tf">✅❌ Đúng / Sai (4 ý a, b, c, d)</option>
+                <option value="short">✏Trả lời ngắn (Nhập đáp án)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-400 mb-1">Nội dung câu hỏi / Đề bài *</label>
+              <input id="ebManQ" type="text" placeholder="Nhập nội dung câu hỏi..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <!-- MCQ inputs -->
+          <div id="ebManMcqWrap" class="space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ebManA" type="text" placeholder="Đáp án A" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <input id="ebManB" type="text" placeholder="Đáp án B" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <input id="ebManC" type="text" placeholder="Đáp án C" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <input id="ebManD" type="text" placeholder="Đáp án D" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            </div>
+            <select id="ebManCorrect" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
+              <option value="0">Đáp án đúng: A</option>
+              <option value="1">Đáp án đúng: B</option>
+              <option value="2">Đáp án đúng: C</option>
+              <option value="3">Đáp án đúng: D</option>
+            </select>
+          </div>
+
+          <!-- True/False 4-statement inputs -->
+          <div id="ebManTfWrap" class="hidden space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+              <input id="ebManTf1" type="text" placeholder="Ý a) ..." class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <select id="ebManTf1Ans" class="px-2 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs"><option value="true">Đúng</option><option value="false">Sai</option></select>
+              <input id="ebManTf2" type="text" placeholder="Ý b) ..." class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <select id="ebManTf2Ans" class="px-2 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs"><option value="true">Đúng</option><option value="false">Sai</option></select>
+              <input id="ebManTf3" type="text" placeholder="Ý c) ..." class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <select id="ebManTf3Ans" class="px-2 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs"><option value="true">Đúng</option><option value="false">Sai</option></select>
+              <input id="ebManTf4" type="text" placeholder="Ý d) ..." class="sm:col-span-3 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+              <select id="ebManTf4Ans" class="px-2 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs"><option value="true">Đúng</option><option value="false">Sai</option></select>
+            </div>
+          </div>
+
+          <!-- Short Answer inputs -->
+          <div id="ebManShortWrap" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="ebManShortAns" type="text" placeholder="Đáp án đúng (VD: 2,5 hoặc 420)" class="sm:col-span-2 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            <input id="ebManShortUnit" type="text" placeholder="Đơn vị (VD: m/s, J) - tùy chọn" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+          </div>
+
+          <input id="ebManExp" type="text" placeholder="Giải thích ngắn (tùy chọn)..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+          <button type="button" id="ebAddManualQBtn" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow">
+            ➕ Thêm câu này vào đề đang soạn
+          </button>
+        </div>
+
+        <!-- Upload & Send PDF Exam Panel inside Kho Đề -->
+        <div id="ebPdfPanel" class="hidden space-y-3 p-4 rounded-2xl bg-slate-900/80 border border-rose-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-rose-300">Tải File PDF Đề Thi Lên Kho Đề &amp; Gửi Học Sinh</div>
+              <p class="text-[11px] text-slate-400">Chọn file PDF từ máy (tối đa 8 MB) hoặc dán link Google Drive để lưu vào Kho Đề và giao cho lớp/học sinh.</p>
+            </div>
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 text-xs font-extrabold transition">
+              Chọn file PDF
+              <input id="ebPdfFileInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+            </label>
+          </div>
+
+          <div id="ebPdfChip" class="hidden flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-emerald-200">
+            <span id="ebPdfFileName" class="font-bold truncate"></span>
+            <button type="button" id="ebClearPdfBtn" class="px-2 py-0.5 rounded bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 font-bold">✕ Bỏ</button>
+          </div>
+
+          <input id="ebPdfUrlInput" type="url" placeholder="Hoặc dán sẵn link PDF Google Drive (nếu có)..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="ebPdfClassInput" type="text" value="Tất cả" placeholder="Áp dụng cho lớp (VD: 11A1 hoặc Tất cả)"
+              class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            <input id="ebPdfStudentsInput" type="text" placeholder="Tài khoản HS cụ thể (để trống = cả lớp)"
+              class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+            <input id="ebPdfDeadlineInput" type="datetime-local"
+              class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="ebSavePdfToBankBtn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-400/40 font-extrabold text-xs transition">
+              Lưu PDF vào Kho Đề
+            </button>
+            <button type="button" id="ebSendPdfNowBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 text-white font-extrabold text-xs shadow transition">
+              Tải PDF lên Drive &amp; Giao học sinh ngay
+            </button>
+          </div>
+          <p id="ebPdfStatusMsg" class="hidden text-xs font-bold"></p>
+        </div>
+
+        <!-- Draft Questions Queue & Save Button -->
+        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-sky-300">
+            Đề đang soạn: <span id="ebDraftCount" class="text-white">0</span> câu hỏi
+            <button type="button" id="ebClearDraftBtn" class="ml-2 text-rose-400 hover:underline font-semibold">Xóa nháp</button>
+          </div>
+          <button type="button" id="ebSaveExamBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+            Lưu Đề Vào Kho
+          </button>
+        </div>
+        <p id="ebStatusMsg" class="hidden mt-2 text-xs font-bold text-emerald-400"></p>
+      </div>
+
+</details>
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-sm sm:text-base font-black text-white">Đề đã lưu trên máy này</h3>
+          <div class="flex flex-wrap gap-2">
+            <select id="ebFilterGrade" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold">
+              <option value="all">Tất cả các lớp</option>
+              <option value="Lớp 6">Lớp 6</option>
+              <option value="Lớp 7">Lớp 7</option>
+              <option value="Lớp 8">Lớp 8</option>
+              <option value="Lớp 9">Lớp 9</option>
+              <option value="Lớp 10">Lớp 10</option>
+              <option value="Lớp 11">Lớp 11</option>
+              <option value="Lớp 12">Lớp 12</option>
+            </select>
+            <input id="ebSearchInput" type="text" placeholder="Tìm tên đề..."
+              class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+
+        <div id="ebListContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- Quick Push / Preview Modal for Exam Bank -->
+      <div id="ebPreviewModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4">
+        <div class="glass-card rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col p-5 sm:p-6 border border-sky-400/35">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800 shrink-0">
+            <div>
+              <h3 id="ebPreviewTitle" class="text-base font-black text-white">Xem đề</h3>
+              <p id="ebPreviewMeta" class="text-xs text-slate-400"></p>
+            </div>
+            <button type="button" onclick="document.getElementById('ebPreviewModal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold">✕</button>
+          </div>
+          <div id="ebPreviewBody" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs sm:text-sm"></div>
+          <div class="pt-3 mt-3 border-t border-slate-800 shrink-0 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ebPushClass" type="text" placeholder="Nhập lớp, ví dụ 10A1 hoặc Tất cả" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs" />
+              <input id="ebPushDeadline" type="datetime-local" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs" />
+            </div>
+            <div class="rounded-xl bg-slate-950/75 border border-slate-700 p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold text-sky-300">Giao đề này cho học sinh nào?</span>
+                <div class="flex items-center gap-3 text-xs">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                    <input type="radio" name="ebTargetMode" value="all" checked class="accent-sky-500" /> Tất cả học sinh
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-slate-200">
+                    <input type="radio" name="ebTargetMode" value="specific" class="accent-sky-500" /> Chọn riêng từng học sinh
+                  </label>
+                </div>
+              </div>
+              <div id="ebSpecificStudentsPanel" class="hidden space-y-2 pt-2 border-t border-slate-800">
+                <div id="ebStudentPickerCheckboxes" class="flex flex-wrap gap-2 max-h-28 overflow-y-auto"></div>
+                <input id="ebPushStudents" type="text" placeholder="Hoặc gõ thêm tên / username / email học sinh (cách nhau bằng dấu phẩy)..."
+                  class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="editBankTex">Sửa LaTeX</button><button type="button" id="tryPaper">Làm thử</button><button type="button" id="ebPrintNoAnsBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">In đề</button>
+                <button type="button" id="ebPrintAnsBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold">In + Đáp án</button>
+              </div>
+              <button type="button" id="ebPushNowBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 text-slate-950 font-extrabold text-xs shadow">
+                Giao đề này cho học sinh ngay
+              </button>
+            </div>
+            <p id="ebPushMsg" class="hidden text-xs font-bold text-emerald-400"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-homework" class="hidden space-y-4">
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Bài tập ảnh đã nộp</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="hwFilterInput" type="text" placeholder="Tìm học sinh, lớp, chương..."
+              class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />
+            <select id="hwStatusFilter" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chưa chấm</option>
+              <option value="graded">Đã chấm</option>
+            </select>
+          </div>
+        </div>
+        <div id="adminHwContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RECENT QUIZ HISTORY (SEPARATED BY CHAPTER) -->
+    <section id="tab-history" class="hidden">
+      <div class="glass-card rounded-3xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <h2 class="text-sm sm:text-base font-extrabold text-white">Nhật ký làm bài</h2>
+          <input id="histSearchInput" type="text" placeholder="Lọc theo tên, lớp, bài học..."
+            class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-sky-400" />
+        </div>
+        <div id="histGradeTabs" class="flex flex-wrap gap-1.5 mb-2 pb-2 border-b border-slate-800/60"></div>
+        <div id="histChapterTabs" class="flex flex-wrap gap-1.5 mb-4"></div>
+        <div id="adminHistoryTable" class="overflow-x-auto"></div>
+      </div>
+    </section>
+  </main></div>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="passModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl w-full max-w-sm p-6 border border-sky-400/25">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-black text-white">Đổi Mật Khẩu Admin</h3>
+        <button id="closePassModalBtn" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+      <form id="changePassForm" class="space-y-3">
+        <input id="newAdminPass" type="password" required minlength="4" placeholder="Mật khẩu mới (≥4 ký tự)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm" />
+        <p id="passChangeMsg" class="hidden text-xs text-emerald-400 font-semibold"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm">
+          Lưu mật khẩu mới
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[60] bg-black/90 flex flex-col items-center justify-center p-4">
+    <button id="closeLightboxBtn" class="mb-3 px-4 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold border border-slate-600">
+      ✕ Đóng ảnh
+    </button>
+    <img id="lightboxImg" src="" alt="Bài làm học sinh" class="max-w-full max-h-[82vh] rounded-2xl border border-slate-700 object-contain" />
+  </div>
+
+<dialog id="authorDialog" aria-labelledby="authorTitle">
+ <div class="auBox">
+  <header class="auBar">
+   <h2 id="authorTitle"><span>∑</span> Công cụ LaTeX</h2>
+   <div class="modes" role="group" aria-label="Công cụ">
+    <button data-tool="formula">Công thức</button><button data-tool="field">Đường sức</button><button data-tool="tikz">Hình TikZ</button>
+   </div>
+   <button id="auClose" aria-label="Đóng">✕</button>
+  </header>
+  <div id="auFormula">
+   <div class="auFilter">
+    <select id="auGrade" aria-label="Lọc theo lớp"><option value="">Tất cả các lớp</option></select>
+    <input type="search" id="auSearch" placeholder="Tìm theo tên, chủ đề hoặc ký hiệu…" aria-label="Tìm công thức">
+    <span id="auTotal" role="status"></span>
+   </div>
+   <div id="auResults"></div>
+   <div class="auFilter auSelection">
+    <label><input type="checkbox" id="auNames"> Kèm tên công thức</label>
+    <button id="auClear" class="link">Bỏ chọn</button>
+    <button id="auCopy">Chép mã</button>
+   </div>
+  </div>
+  <div id="auDraw" hidden>
+   <div id="auArt"></div>
+   <div class="auControls">
+    <div id="auField">
+     <h3>Điện trường và từ trường</h3>
+     <label>Mô hình<select id="auModel"></select></label>
+     <label>Số đường sức <output id="auCount"></output><input type="range" id="auLines" min="4" max="28" step="2" value="12"></label>
+     <label><input type="checkbox" id="auArrows" checked> Mũi tên chỉ chiều</label>
+     <p id="auNote"></p>
+    </div>
+    <div id="auTikz" hidden>
+     <h3>Hình học TikZ cơ bản</h3>
+     <div class="modes"><button id="auTriangle">Trung tuyến</button><button id="auRect">Hình chữ nhật</button></div>
+     <textarea id="auCode" spellcheck="false" rows="9" maxlength="8000" aria-label="Mã TikZ"></textarea>
+     <p>Dùng \coordinate, \draw, đoạn thẳng, điểm chia đoạn và cycle. Hình được đính kèm dưới dạng ảnh.</p>
+    </div>
+   </div>
+  </div>
+  <div class="auBar auBottom">
+   <div><b id="auTarget"></b><p id="auMessage" role="status"></p></div>
+   <button id="auInsert" class="primary">Chèn vào đề</button>
+  </div>
+ </div>
+</dialog>
+
+<script src="chart.js"></script>
+<script src="jszip.js"></script>
+<script src="vl-math.js?v=25"></script>
+<script src="latex.js?v=26.3"></script>
+<script src="paper.js?v=25"></script>
+<script src="reader.js?v=25.2"></script>
+<script src="source.js?v=25.2"></script>
+<script src="admin.js?v=27"></script>
+<script src="data-formulas.js?v=26.3"></script>
+<script src="notebook-figures.js?v=26.3"></script>
+<script src="author-tools.js?v=26.3"></script>
+<script src="studio.js?v=26.3"></script>
+<script src="atom.js"></script>
+</body></html>
