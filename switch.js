@@ -10,13 +10,20 @@
     if(!$('quizScreen').classList.contains('hidden')&&!confirm('Rời bài đang làm? Kết quả chưa nộp sẽ không được lưu.'))e.preventDefault();
  };
  const action=new URLSearchParams(window.PREVIEW_QUERY??location.search).get('open');
- if(!action)return;
+ if(!action||action==='so-tay')return;
  requestAnimationFrame(()=>{
  if(action==='login'){
    if(!currentUser)$('openAuthBtn').click();else $('openProfileBtn').click()
  }else if(action==='lab')$('openLabBtn').click();
  else if(action==='calc')MathDesk.open('calc');
- else document.querySelector('.learnQuick [data-learn="'+(['studio','map','plot','book'].includes(action)?action:'book')+'"]')?.click()
+ else document.querySelector('.learnQuick [data-learn="'+(['studio','map','formulas','plot','book'].includes(action)?action:'book')+'"]')?.click()
  });
 })();
 
+
+// Sổ tay chỉ dùng trên trang Vật lý. Sách và PDF được tải khi người đọc chọn lớp.
+if (document.querySelector('#learnModal #learnGrade') && document.getElementById('openLabBtn')) {
+  const shelf = document.createElement('script');
+  shelf.src = './so-tay/menu.js';
+  document.head.appendChild(shelf);
+}
