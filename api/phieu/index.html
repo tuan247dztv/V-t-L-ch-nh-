@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Lịch học, nhận xét và học phí của tháng do giáo viên chia sẻ.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;font-src 'self' data:;style-src 'self' 'unsafe-inline';connect-src 'none';object-src 'none';base-uri 'none';form-action 'none'">
+<link rel="icon" href="./logo.svg" type="image/svg+xml"><title>Phiếu học phí · Thanh Tuấn Edu</title>
+<link rel="stylesheet" href="./fonts.css"><link rel="stylesheet" href="./style.css">
+<script defer src="./view.js"></script></head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="./logo.svg" alt="">Thanh Tuấn <span>Edu</span></div>
+<button id="pdf" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Tải PDF</button></div></header>
+<main class="wrap">
+<div id="notice" role="status">Đang mở phiếu…</div>
+<div id="bill" hidden>
+<div class="heading"><div><h1>Phiếu học phí</h1><span id="sample" hidden>Phiếu mẫu · Không chuyển tiền</span></div><strong id="month"></strong></div>
+<div class="layout">
+<article>
+<div class="identity"><div><h2 id="student"></h2><p id="group"></p></div><span id="count"></span></div>
+<table><thead><tr><th>Buổi</th><th>Ngày học</th><th id="label">Nhận xét</th></tr></thead><tbody id="rows"></tbody></table>
+<section id="comment" hidden><h3>Nhận xét chung</h3><p id="remarks"></p></section>
+<div id="photos"></div>
+<div class="sum"><div><h3>Tổng học phí</h3><p id="summary"></p></div><strong id="total"></strong></div>
+</article>
+<aside id="pay" hidden>
+<button id="poster" aria-label="Phóng to mã QR"><img alt="Mã QR kèm phông" id="card"><canvas aria-hidden="true"></canvas></button>
+<div class="actions"><button id="zoom"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Phóng to</button><button id="png"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Tải ảnh QR</button></div>
+<div id="details"></div>
+<p class="help" id="help"></p>
+</aside>
+</div><footer id="thanks"></footer>
+</div>
+</main>
+<dialog><form method="dialog"><button aria-label="Đóng">×</button></form><img alt="Xem ảnh lớn" id="enlarged"></dialog>
+</body></html>
