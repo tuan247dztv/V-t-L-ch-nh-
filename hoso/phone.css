@@ -1,0 +1,166 @@
+.tt-dock,.tt-tex,.tt-sheet:not([open]){display:none}
+@media screen and (max-width:760px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:84px}
+ body{--phone-space:calc(68px + env(safe-area-inset-bottom,0px));--ui-border:color-mix(in srgb,currentColor 15%, transparent)}
+ .tt-portal{--p-paper:var(--paper);--p-ink:var(--ink);--p-active:var(--accent);--p-dim:var(--dim)}
+ .tt-subject{--p-paper:var(--surface);--p-ink:var(--ink);--p-active:var(--blue);--p-dim:var(--muted)}
+ .tt-teacher{--p-paper:var(--paper);--p-ink:var(--text);--p-active:var(--link);--p-dim:var(--muted)}
+ body.tt-portal,.tt-subject #startScreen,.tt-teacher #adminApp{padding-bottom:var(--phone-space)}
+ .tt-dock{display:flex;position:fixed;z-index:39;inset:auto 0 0;justify-content:center;gap:1px;padding:5px 3px calc(5px + env(safe-area-inset-bottom,0px));background:var(--p-paper);border-top:1px solid var(--ui-border);color:var(--p-dim)}
+ .tt-dock>button,.tt-dock>a,.tt-sheet button,.tt-sheet a{display:flex;align-items:center;justify-content:center;border:0;background:none;box-shadow:none;color:inherit;touch-action:manipulation;text-decoration:none;transform:none;margin:0;min-width:0;min-height:44px;padding:0;cursor:pointer;position:relative}
+ .tt-dock>button,.tt-dock>a{font:700 clamp(10px,2.94vw,13px)/1.4 'Be Vietnam Pro',sans-serif;letter-spacing:-.02em;flex:1 1 0;flex-direction:column;gap:3px;min-height:54px;max-width:130px;white-space:nowrap}
+ .tt-dock [aria-current=page],.tt-sheet [aria-current=page]{color:var(--p-active)}
+ .tt-dock [aria-current=page]:before,.tt-dock > :active:before{content:'';position:absolute;inset:1px auto auto;width:50px;height:29px;border-radius:18px;background:color-mix(in srgb,var(--p-active) 13%,transparent)}
+ .tt-dock svg{display:block;margin:3px 0;position:relative}
+ .tt-sheet[open]{margin:auto auto 0;position:fixed;inset:0;width:100%;max-width:560px;max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--ui-border);border-radius:24px 24px 0 0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));background:var(--p-paper);color:var(--p-ink)}
+ .tt-sheet::backdrop{background:#100f2f90}
+ .tt-sheet>div{display:flex;justify-content:space-between;align-items:center;font:950 21px var(--round);margin-bottom:6px}
+ .tt-sheet>div button{width:44px;border:1px solid var(--ui-border);border-radius:14px}
+ .tt-sheet>[data-key]{width:100%;gap:14px;justify-content:start;font:600 15px 'Be Vietnam Pro',sans-serif;min-height:54px;border-top:1px solid var(--ui-border)}
+ .tt-sheet>[data-key] svg{color:var(--p-active)}
+ .tt-sheet>[data-key]:after{content:'›';font-size:22px;margin-left:auto;color:var(--p-dim)}
+ body:has(.tt-sheet[open]){overflow:hidden}
+ .tt-typing .tt-dock,.tt-subject:not(:has(#startScreen:not(.hidden))) .tt-dock,.tt-subject:has(div.fixed.inset-0:not(.hidden,#download-app-modal)) .tt-dock,.tt-portal header nav,.tt-teacher .adminNav{display:none}
+ body:is(.tt-portal,.tt-subject,.tt-teacher) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select){font-size:16px!important;min-width:0}
+ button,a,summary{touch-action:manipulation}
+ .tt-portal header .top{padding:8px 0;min-height:60px;gap:2px;flex-wrap:nowrap}
+ .tt-portal .actions>*{min-height:42px}
+ .tt-portal .welcome{padding:24px 0 18px}
+ .tt-portal #grades{margin-top:18px;gap:5px}
+ .tt-portal #grades button{min-height:46px}
+ .tt-portal .short{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tt-portal .short a{flex-direction:column;gap:4px;padding:8px 1px;line-height:1.3;font-size:clamp(10px,3vw,14px);white-space:normal;min-height:57px;text-align:center}
+ .tt-portal .short a .ic{display:block;width:20px;height:20px}
+ .tt-portal .go,.tt-portal .join{min-height:44px}
+ .tt-portal .scene{min-height:186px}
+ .tt-portal .books{gap:18px}
+ .tt-portal .notes p{font-size:clamp(12px,3.38vw,16px);line-height:1.55}
+ .tt-portal dialog:not(.tt-sheet) .bar{position:sticky;top:0;z-index:2}
+ .tt-subject .mast .bar{gap:4px;height:60px}
+ .tt-subject #startScreen .hero{padding:20px 0 18px;gap:12px}
+ .tt-subject #startScreen .hero h1{font-size:clamp(38px,11.6vw,56px);margin:14px 0 10px}
+ .tt-subject #startScreen .heroCopy p{font-size:14px;line-height:1.57}
+ .tt-subject #startScreen .heroActions{gap:9px;margin:14px auto;max-width:480px}
+ .tt-subject #startScreen .heroActions .btn{flex:1;padding:10px 3px;min-height:46px;gap:5px;font-size:clamp(12px,3.42vw,15px)}
+ .tt-subject #startScreen .learnQuick{margin:0 auto;display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:480px}
+ .tt-subject #startScreen .learnQuick:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tt-subject #startScreen .learnQuick button{font-size:clamp(12px,3.2vw,14px);gap:5px;border:1px solid var(--line);color:var(--ink);background:var(--surface);padding:6px 3px;border-radius:12px;min-height:44px;display:flex;justify-content:center;line-height:1.35}
+ .tt-subject #startScreen .learnQuick button .ic{display:block;color:var(--blue);width:18px;height:18px}
+ .tt-subject #startScreen .learnQuick:not(:has(>:nth-child(4))) button{flex-direction:column}
+ .tt-subject #modelHome .modelView{height:clamp(182px,50vw,270px)}
+ .tt-subject .modelControls button,.tt-subject .mast .iconBtn,.tt-subject #openAuthBtn{min-height:41px}
+ .tt-subject #practice .goLesson{min-height:44px;min-width:66px;border:1px solid color-mix(in srgb,var(--blue) 26%,transparent);padding:5px}
+ .tt-subject #chapterTabs button,.tt-subject #gradeTabs button,.tt-subject #learnTabs button,.tt-subject #deskTabs button,.labTools button,.labTopic button,.labTopic select{min-height:42px}
+ .tt-subject #chapterTabs,.tt-subject #deskTabs,.tt-subject #learnTabs{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
+ .tt-subject #chapterTabs button,.tt-subject #deskTabs button,.tt-subject #learnTabs button{scroll-snap-align:center;flex-shrink:0}
+ .tt-subject #learnTabs button{font-size:13px;flex:1 0 auto;max-width:112px;padding:5px 9px;line-height:1.25}
+ .tt-subject #learnModal .learnFilter{display:flex;flex-wrap:wrap;gap:6px}
+ .tt-subject #learnGrade{max-width:100px}
+ .tt-subject #learnQuery{width:100%}
+ .tt-subject .learnFilter label{flex:1;min-width:128px}
+ .tt-subject #learnModes:empty{display:none}
+ .tt-subject #deskWork .inputs button,.tt-subject #optionsContainer button{min-height:45px}
+ .tt-subject #quizScreen .q-trail{min-height:46px;padding-block:4px}
+ .tt-subject #quizScreen .q-head{padding-block:10px}
+ .tt-subject #quizScreen #qMute,.tt-subject #quizScreen #qPlay,.tt-subject #quizScreen .q-tools button{min-width:37px;min-height:37px}
+ .tt-subject #quizScreen #nextBtn{min-height:48px}
+ .tt-subject #quizScreen #questionText,.tt-subject #quizScreen #optionsContainer{overflow-wrap:anywhere}
+ .tt-subject #quizScreen #questionText{overflow-x:auto}
+ .tt-subject #quizScreen{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ .tt-subject #quizScreen .q-responses{min-width:0}
+ .tt-subject :is(#startLeaderboard,.labConsole,#deskWork,#learnBody){overscroll-behavior:contain}
+ .tt-teacher .shell.bar{padding:9px 0;gap:6px}
+ .tt-teacher .mast .course-switch,.tt-teacher .loginPaper .course-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:2px 0 0}
+ .tt-teacher .loginPaper .course-switch{margin:12px 0}
+ .tt-teacher .course-switch a{display:grid;place-items:center;font-size:13px;white-space:nowrap;padding:5px 0;min-height:40px}
+ .tt-teacher .mast .tools button,.tt-teacher .mast .tools summary{min-height:40px}
+ .tt-teacher .shell.content{padding-top:14px}
+ .tt-teacher .content :is(.sheet,.glass-card,.reviewCols,.editorPane,.tx-left,.tx-right,.tx-layout){min-width:0;max-width:100%}
+ .tt-teacher .content :is(input:not([type=radio],[type=checkbox],[type=range]),select,.primary,button:not(.link),textarea){min-height:42px;max-width:100%}
+ .tt-teacher .content :is(input[type=checkbox],input[type=radio]){width:19px;height:19px;flex-shrink:0}
+ .tt-teacher #tab-scan .scan-intro{padding:14px;gap:9px}
+ .tt-teacher #tab-scan .steps{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:space-between;width:100%;gap:3px}
+ .tt-teacher .steps li,.tt-teacher #stepReview{flex-direction:column;gap:4px;justify-content:center;align-items:center;font-size:12px;white-space:nowrap}
+ .tt-teacher #tab-scan .steps li{flex:1}
+ .tt-teacher .tx-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .tt-teacher #txTitle{grid-column:1/-1;grid-row:1}
+ .tt-teacher .tx-actions>*{width:100%;min-width:0;padding-inline:4px}
+ .tt-teacher .tt-tex{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:15px;margin:10px 0;padding:4px}
+ .tt-teacher .tt-tex button{border:none;background:none;font-weight:700;color:var(--text);border-radius:11px}
+ .tt-teacher .tt-tex button[aria-pressed=true]{background:var(--purple);color:white}
+ .tt-teacher .tt-tex+.tx-layout:not(.tt-right) .tx-right,.tt-teacher .tt-right .tx-left{display:none}
+ .tt-teacher #txCode,.tt-teacher #txPreview{height:clamp(270px,54dvh,520px);max-height:none;overflow:auto}
+ .tt-teacher .content #questionList{scrollbar-width:thin;overscroll-behavior-x:contain}
+ .tt-teacher .content #questionList button{min-height:44px}
+ .tt-teacher .content :is(.reviewActions,.savebar,.editHead,.auTools,.toolbar,.stepBar){flex-wrap:wrap;gap:7px}
+ .tt-teacher .content :is(.reviewActions,.savebar,.editHead,.auTools,.toolbar,.stepBar)>*{max-width:100%}
+ .tt-teacher .tx-tools{gap:5px}
+ .tt-teacher .content .scan-intro h1{font-size:1.62rem}
+ .tt-teacher .loginPaper input:not([type=checkbox]){min-height:46px}
+ .tt-teacher #labAtom{height:clamp(95px,19dvh,158px)}
+ .tt-teacher .gate{padding-bottom:24px}
+}
+@media screen and (max-width:370px){
+ .tt-subject .mast .bar .brand{font-size:16px;gap:3px}
+ .tt-subject .mast .bar #openAuthBtn{font-size:12px;padding:8px 6px}
+ .tt-subject .mast #navUserName{max-width:50px}
+ .tt-teacher .bar .brand{font-size:16px}
+ .tt-teacher .bar .tools button#composeNow{padding-inline:5px;font-size:11px}
+ .tt-teacher .course-switch a{font-size:12px}
+ .tt-portal header .brand{font-size:16px}
+ .tt-portal #night{padding-inline:6px}
+ .tt-portal .actions .login{max-width:93px}
+ .tt-portal .short a{font-size:10px}
+ .tt-teacher .loginPaper{padding-inline:15px}
+}
+@media screen and (max-height:490px) and (max-width:760px){
+ .tt-dock>button,.tt-dock>a{flex-direction:row;gap:4px;min-height:38px}
+ .tt-dock svg{width:16px}
+ .tt-subject #learnModal .learnHead{padding-block:3px;gap:2px}
+ .tt-teacher #labAtom{height:80px}
+}
+@media (prefers-reduced-motion:reduce){html:root{scroll-behavior:auto!important}.tt-sheet,.tt-dock *{transition:none!important;animation:none!important}}
+.tt-pad{display:none}
+@media screen and (max-width:760px){
+ #chapterChart{max-width:100%!important}
+ #adminApp .tt-dock>button{background:transparent;border:0}
+ #adminApp .tt-dock>button[aria-current=page]{color:var(--p-active)}
+ #adminApp .tt-tex button[aria-pressed=true]{background:#6544d9;color:#fff}
+ #adminApp .tt-tex button[aria-pressed=false]{color:var(--text)}
+ .tt-teacher #tab-overview .welcome h1{font-size:clamp(24px,7.5vw,32px)}
+ .tt-subject #desk .tt-pad{display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:5px 10px;min-height:40px;margin:0 0 0 auto}
+ #desk #deskWork .inputs:has(#expr) .hrow{flex-wrap:wrap}
+ #desk #deskWork .inputs:has(#expr) .hrow h3{font-size:18px}
+ #desk #deskWork .inputs:has(#expr) label{margin:9px 0}
+ #desk #deskWork .inputs:has(#expr) #keys button{min-height:44px}
+ #desk #deskWork .bench:has(#graph){display:flex;flex-direction:column;gap:8px;padding:12px}
+ #desk #deskWork .bench:has(#graph) .inputs{display:contents}
+ #desk #deskWork .bench:has(#graph) :is(label,.pills,output){margin:0}
+ #desk #deskWork .bench:has(#graph) .outputs{padding:0 0 4px}
+ #desk #deskWork .bench:has(#graph) .inputs>:is(label:has(#pos),#slide,.check,p,#toolOut){order:2}
+ #desk #deskWork .bench:has(#graph) .inputs>label:has(#fx,#gx){display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;gap:4px;font-size:14px;line-height:1.4}
+ #desk #deskWork .bench:has(#graph) .inputs>label input{margin:0}
+ #desk #deskWork .bench:has(#graph) :is(button,.pills button){min-height:42px;padding:7px 10px}
+ #desk #deskWork .bench:has(#graph) #graph{margin:9px 0}
+ #desk #deskWork #slide{min-height:40px}
+ #desk #deskWork .mRow{min-height:42px}
+ .tt-subject .labHeader :is(#vlabGradeTabs,#hbGradeTabs) button{min-height:41px}
+ .tt-subject .labTopic{flex-wrap:wrap}
+ .tt-subject #learnGrade{max-width:110px;width:106px}
+ .tt-subject #learnModes{margin-left:auto}
+ .tt-subject #learnModal #learnTabs button{font-size:13px;max-width:112px;min-height:43px;flex:1 0 73px;padding:5px 7px}
+ .tt-subject #learnModal #learnTabs{justify-content:flex-start}
+ .tt-subject #learnModal .learnHead{padding-bottom:6px}
+ .tt-subject :is(.learnTools,.labTools) button{min-width:39px;min-height:39px}
+ .tt-subject #deskTabs button,.tt-subject #learnTabs button,.tt-subject #chapterTabs button{scroll-snap-align:none}
+ .tt-subject .tt-sheet [data-key]{font-size:16px}
+}
+@media screen and (max-width:378px){
+ #desk #deskWork .inputs:has(#expr) .hrow h3{flex-basis:100%}
+ #desk #deskWork .inputs .hrow .tt-pad{margin:0}
+ #desk #deskWork .bench:has(#graph) .outputs .hrow{flex-wrap:wrap}
+}
+@media screen and (min-width:350px) and (max-width:760px) {
+ .tt-subject #learnModal #learnTabs{display:grid;grid-template-columns:.88fr 1.18fr 1.12fr .84fr 1.08fr;gap:2px}
+ .tt-subject #learnModal #learnTabs button{min-width:0;max-width:none;padding:4px 1px;line-height:1.32;font-size:clamp(11.5px,3.2vw,14px);text-wrap:balance}
+}

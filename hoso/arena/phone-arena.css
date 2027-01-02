@@ -1,0 +1,19 @@
+@media screen and (max-width:760px){
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ #app #form :is(input,select),#app input:not([type=radio]){font-size:16px;min-width:0}
+ #app #form #source{font-size:16px}
+ #app #form>*{min-width:0}
+ #roster button,#forms button,#setup button,#back,#exit,#zoom{min-height:42px;touch-action:manipulation}
+ #app:not(.play) #ring{min-height:210px;height:clamp(210px,32dvh,315px)}
+ #lessonList{max-height:45dvh;overscroll-behavior:contain}
+ #app #heroMenu{padding:8px}
+ #heroMenu #forms{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}
+ #app #setup{min-width:0;padding:12px}
+ #setup #form[hidden]{display:none}
+ #setup #form input,#setup #form select{width:100%;min-height:44px}
+}
+@media(max-width:420px){
+ #settings .pair{display:grid;grid-template-columns:1fr;gap:8px}
+ #classList button{min-width:0}
+ #form .steps{gap:5px}
+}
